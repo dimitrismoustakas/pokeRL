@@ -411,15 +411,7 @@ def _append_validated_team(
     curated_entry = _published_manifest_entry(team, file_value=curated_file)
     manifest["curated"].append(curated_entry)
 
-    if team.source.split == "training":
-        pool_path = manifest_path.parent / "pool" / filename
-        pool_path.parent.mkdir(parents=True, exist_ok=True)
-        pool_path.write_text(team.team_text, encoding="utf-8")
-        pool_file = pool_path.relative_to(root).as_posix()
-        pool_entry = _published_manifest_entry(team, file_value=pool_file)
-    else:
-        pool_entry = dict(curated_entry)
-    manifest["pool"].append(pool_entry)
+    manifest["pool"].append(dict(curated_entry))
 
 
 def _refresh_manifest_stats(manifest: dict[str, object]) -> None:

@@ -1,0 +1,69 @@
+Flutter Mane @ Choice Specs
+Ability: Protosynthesis
+Level: 84
+Tera Type: Fairy
+EVs: 116 HP / 124 Def / 116 SpA / 4 SpD / 148 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Shadow Ball
+- Dazzling Gleam
+- Power Gem
+
+Cresselia @ Safety Goggles
+Ability: Levitate
+Level: 74
+Shiny: Yes
+Tera Type: Steel
+EVs: 252 HP / 116 Def / 4 SpA / 20 SpD / 116 Spe
+Bold Nature
+IVs: 0 Atk
+- Psychic
+- Icy Wind
+- Lunar Blessing
+- Trick Room
+
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+Level: 55
+Tera Type: Fire
+EVs: 236 HP / 156 Def / 4 SpA / 100 SpD / 12 Spe
+Bold Nature
+IVs: 0 Atk
+- Sludge Bomb
+- Spore
+- Rage Powder
+- Protect
+
+Ursaluna @ Flame Orb
+Ability: Guts
+Level: 50
+Tera Type: Ghost
+EVs: 52 HP / 204 Atk / 252 Spe
+Adamant Nature
+- Facade
+- Headlong Rush
+- Earthquake
+- Protect
+
+Incineroar @ Assault Vest
+Ability: Intimidate
+Level: 69
+Tera Type: Grass
+EVs: 228 HP / 36 Atk / 4 Def / 44 SpD / 196 Spe
+Adamant Nature
+- Flare Blitz
+- Knock Off
+- U-turn
+- Fake Out
+
+Urshifu-Rapid-Strike @ Mystic Water
+Ability: Unseen Fist
+Level: 50
+Tera Type: Steel
+EVs: 4 HP / 156 Atk / 4 Def / 164 SpD / 180 Spe
+Adamant Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- Protect

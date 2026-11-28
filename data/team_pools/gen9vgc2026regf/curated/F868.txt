@@ -1,0 +1,63 @@
+Romeo (Tornadus) @ Sharp Beak
+Ability: Prankster
+Tera Type: Ghost
+EVs: 164 HP / 36 Def / 116 SpA / 4 SpD / 188 Spe
+Modest Nature
+IVs: 17 Atk
+- Tailwind
+- Bleakwind Storm
+- Taunt
+- Protect
+
+Juliet (Smeargle) (F) @ Focus Sash
+Ability: Moody
+Level: 69
+Tera Type: Ghost
+EVs: 76 HP / 4 Atk / 124 Def / 52 SpD / 252 Spe
+Jolly Nature
+- Fake Out
+- Spore
+- Follow Me
+- Decorate
+
+67! (Landorus) @ Life Orb
+Ability: Sheer Force
+Level: 99
+Tera Type: Poison
+EVs: 4 HP / 4 Def / 244 SpA / 4 SpD / 252 Spe
+Modest Nature
+- Earth Power
+- Sandsear Storm
+- Sludge Bomb
+- Protect
+
+the darkness (Urshifu) @ Choice Band
+Ability: Unseen Fist
+Level: 50
+Tera Type: Poison
+EVs: 4 HP / 236 Atk / 4 Def / 60 SpD / 204 Spe
+Jolly Nature
+- Wicked Blow
+- Sucker Punch
+- Close Combat
+- Poison Jab
+
+Sam (Chi-Yu) @ Choice Specs
+Ability: Beads of Ruin
+Tera Type: Ghost
+EVs: 140 HP / 212 Def / 36 SpA / 4 SpD / 116 Spe
+Modest Nature
+- Heat Wave
+- Overheat
+- Dark Pulse
+- Snarl
+
+Shakespeare (Raging Bolt) @ Assault Vest
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 196 HP / 68 Def / 180 SpA / 44 SpD / 20 Spe
+Modest Nature
+- Thunderbolt
+- Thunderclap
+- Dragon Pulse
+- Snarl

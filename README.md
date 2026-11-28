@@ -1,6 +1,6 @@
 # pokeRL
 
-pokeRL trains a recurrent policy to play Pokémon Regulation F doubles. Pikapro runs the battles in Rust. The policy learns from wins and losses on 170 published level-50 teams.
+pokeRL trains a recurrent policy to play Pokémon Regulation F doubles. Pikapro runs the battles in Rust. The policy learns from wins and losses on 270 published level-50 teams.
 
 ## Install
 

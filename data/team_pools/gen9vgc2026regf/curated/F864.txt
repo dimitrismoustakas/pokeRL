@@ -1,0 +1,63 @@
+Iron Crown @ Booster Energy
+Ability: Quark Drive
+Tera Type: Psychic
+EVs: 76 HP / 4 Def / 172 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 20 Atk
+- Protect
+- Tachyon Cutter
+- Expanding Force
+- Calm Mind
+
+Indeedee-F @ Rocky Helmet
+Ability: Psychic Surge
+Tera Type: Dragon
+EVs: 252 HP / 204 Def / 52 Spe
+Bold Nature
+IVs: 0 Atk
+- Follow Me
+- Helping Hand
+- Imprison
+- Trick Room
+
+Tornadus @ Covert Cloak
+Ability: Prankster
+Tera Type: Steel
+EVs: 196 HP / 236 Def / 28 SpA / 44 SpD / 4 Spe
+Bold Nature
+IVs: 0 Atk
+- Tailwind
+- Bleakwind Storm
+- Sunny Day
+- Protect
+
+Ogerpon-Hearthflame @ Hearthflame Mask
+Ability: Mold Breaker
+Tera Type: Fire
+EVs: 4 HP / 252 Atk / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Wood Hammer
+- Follow Me
+- Spiky Shield
+
+Flutter Mane @ Choice Specs
+Ability: Protosynthesis
+Tera Type: Fairy
+EVs: 84 HP / 204 Def / 68 SpA / 4 SpD / 148 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Shadow Ball
+- Dazzling Gleam
+- Perish Song
+
+Urshifu-Rapid-Strike @ Choice Scarf
+Ability: Unseen Fist
+Tera Type: Water
+EVs: 12 HP / 252 Atk / 4 Def / 76 SpD / 164 Spe
+Adamant Nature
+- Surging Strikes
+- Close Combat
+- Aqua Jet
+- U-turn

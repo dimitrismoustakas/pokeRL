@@ -1,0 +1,68 @@
+Lilligant-Hisui @ Focus Sash
+Ability: Chlorophyll
+Shiny: Yes
+Tera Type: Stellar
+EVs: 252 Atk / 4 Def / 252 Spe
+Adamant Nature
+- Solar Blade
+- Close Combat
+- Encore
+- Sleep Powder
+
+Torkoal (M) @ Heat Rock
+Ability: Drought
+Shiny: Yes
+Tera Type: Dark
+EVs: 252 HP / 4 Atk / 4 Def / 52 SpA / 196 SpD
+Relaxed Nature
+IVs: 0 Spe
+- Heat Wave
+- Gyro Ball
+- Helping Hand
+- Yawn
+
+Walking Wake @ Life Orb
+Ability: Protosynthesis
+Tera Type: Fire
+EVs: 28 HP / 4 Def / 252 SpA / 4 SpD / 220 Spe
+Timid Nature
+IVs: 0 Atk
+- Draco Meteor
+- Hydro Steam
+- Flamethrower
+- Protect
+
+Farigiraf @ Throat Spray
+Ability: Armor Tail
+Shiny: Yes
+Tera Type: Fire
+EVs: 172 HP / 172 Def / 12 SpA / 140 SpD / 12 Spe
+Bold Nature
+IVs: 0 Atk
+- Hyper Voice
+- Psychic
+- Protect
+- Trick Room
+
+Raging Bolt @ Assault Vest
+Ability: Protosynthesis
+Tera Type: Fire
+EVs: 196 HP / 92 Def / 196 SpA / 20 SpD / 4 Spe
+Modest Nature
+IVs: 20 Atk
+- Dragon Pulse
+- Thunderbolt
+- Thunderclap
+- Weather Ball
+
+Flutter Mane @ Choice Specs
+Ability: Protosynthesis
+Shiny: Yes
+Tera Type: Fairy
+EVs: 76 HP / 76 Def / 100 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Moonblast
+- Dazzling Gleam
+- Shadow Ball
+- Mystical Fire

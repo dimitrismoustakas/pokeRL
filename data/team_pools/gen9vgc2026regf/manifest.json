@@ -6,9 +6,9 @@
   "showdown_dir": "C:\\Users\\mouts\\AppData\\Local\\pokeRL\\pokemon-showdown",
   "stats": {
     "archive_rows": 83,
-    "curated_valid": 170,
+    "curated_valid": 270,
     "generated_valid": 0,
-    "pool_valid": 170,
+    "pool_valid": 270,
     "generated_requested": 0,
     "target_team_count": null,
     "unsupported_links": 1,
@@ -3695,6 +3695,1306 @@
       "published_by": "Zach Knight",
       "owner_source": "https://x.com/gworfvgc/status/2028590553198407739?s=46",
       "event": "Seattle Regional 2026"
+    },
+    {
+      "title": "Samuel Pereira's Seville SPE 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F927.txt",
+      "vgcpastes_id": "F927",
+      "published_by": "SamuVGC_",
+      "event": "Seville SPE 2026",
+      "source_links": [
+        "https://pokepast.es/442731890acb4501"
+      ],
+      "publication": "https://x.com/SamuVGC_/status/2038271718272139315",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Carson's Houston Regional 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F908.txt",
+      "vgcpastes_id": "F908",
+      "published_by": "CarsonConfer",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/39a2038918c92923"
+      ],
+      "publication": "https://x.com/CarsonConfer/status/2037179805561454929",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "428_dom's Houston Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F893.txt",
+      "vgcpastes_id": "F893",
+      "published_by": "428_dom",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/a57b96d1e974aeb1"
+      ],
+      "publication": "https://x.com/428_dom/status/2035782564552618018?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kotori's Houston Regional 2026 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F888.txt",
+      "vgcpastes_id": "F888",
+      "published_by": "wkotori_",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/f208ee34a437510d"
+      ],
+      "publication": "https://x.com/wkotori_/status/2035539602757366043?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "StandProud's Curitiba Regional 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F886.txt",
+      "vgcpastes_id": "F886",
+      "published_by": "lucianobegot",
+      "event": "Curitiba Regional",
+      "source_links": [
+        "https://pokepast.es/48ca16cb9373560f"
+      ],
+      "publication": "https://x.com/lucianobegot/status/2034114727400415490",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Leland S.'s EUIC 2026 (Seniors) Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F868.txt",
+      "vgcpastes_id": "F868",
+      "published_by": "fairteew",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/5daf7dbd689645d6"
+      ],
+      "publication": "https://x.com/fairteew/status/2034427966323663148?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "HupuMetapod's Grand Challenge V 2026 77th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F867.txt",
+      "vgcpastes_id": "F867",
+      "published_by": "hupumetapod",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/e950c107bfb584c2"
+      ],
+      "publication": "https://x.com/hupumetapod/status/2032536484360954023?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "SlycedBread's Sneasler Flutter Harc Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F865.txt",
+      "vgcpastes_id": "F865",
+      "published_by": "SlycedBread",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/a976c084a5c20c1c"
+      ],
+      "publication": "https://x.com/SlycedBread/status/2036088706012938271?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "_epom_'s Showdown Ladder Bo3 Peak 14th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F864.txt",
+      "vgcpastes_id": "F864",
+      "published_by": "_epom_",
+      "event": "Showdown Ladder (BO3)",
+      "source_links": [
+        "https://pokepast.es/532a149fa34bcb3b"
+      ],
+      "publication": "https://x.com/_epom_/status/2035886265006977418?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "seawolfmikes' Raging Bolt Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F862.txt",
+      "vgcpastes_id": "F862",
+      "published_by": "seawolfmikes",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/4a6f843da80c3f3e"
+      ],
+      "publication": "https://x.com/seawolfmikes/status/2034749919991386324?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Molina's San Juan SPE 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F854.txt",
+      "vgcpastes_id": "F854",
+      "published_by": "molinavgc_",
+      "event": "San Juan SPE 2026",
+      "source_links": [
+        "https://pokepast.es/6c6ac773e0cb2237"
+      ],
+      "publication": "https://x.com/molinavgc_/status/2032640138493231149?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sudoz's VR March Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F849.txt",
+      "vgcpastes_id": "F849",
+      "published_by": "SudozZ",
+      "event": "VR March Challenge",
+      "source_links": [
+        "https://pokepast.es/968ef7feab4a9082"
+      ],
+      "publication": "https://x.com/SudozZ/status/2030693012091678844",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Logan Hall's VR March Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F848.txt",
+      "vgcpastes_id": "F848",
+      "published_by": "wogan_vgc",
+      "event": "VR March Challenge",
+      "source_links": [
+        "https://pokepast.es/5550e8d26e2e4b0e"
+      ],
+      "publication": "https://x.com/wogan_vgc/status/2030786340409823710",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BattleRoom's Seattle Regional 2026 Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F838.txt",
+      "vgcpastes_id": "F838",
+      "published_by": "BattleRoom",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/4689987321cd9dfc"
+      ],
+      "publication": "https://x.com/BattleRoom/status/2028271086966903057",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Dominic Vogel's Seattle Regional 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F834.txt",
+      "vgcpastes_id": "F834",
+      "published_by": "exdominic",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/041f202618d6fe10"
+      ],
+      "publication": "https://x.com/exdominic/status/2028270989549936729?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's Seattle Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F823.txt",
+      "vgcpastes_id": "F823",
+      "published_by": "isastarter",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/4df2cc03aa7d83cf"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Michael's Seattle Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F821.txt",
+      "vgcpastes_id": "F821",
+      "published_by": "eternalsnowman",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/8aae9e06f7188253"
+      ],
+      "publication": "https://x.com/eternalsnowman/status/2028227729271984446?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sunoru's Seattle Regional 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F819.txt",
+      "vgcpastes_id": "F819",
+      "published_by": "sunoru_sidw",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/c6956f88198e69e8"
+      ],
+      "publication": "https://x.com/sunoru_sidw/status/2028727444891451890?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's EUIC 2026 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F804.txt",
+      "vgcpastes_id": "F804",
+      "published_by": "isastarter",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/0fbc1b19a712e6e4"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's Toronto Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F803.txt",
+      "vgcpastes_id": "F803",
+      "published_by": "isastarter",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/3d7c8da6641d6058"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "agnivgc's Showdown Ladder Peak 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F802.txt",
+      "vgcpastes_id": "F802",
+      "published_by": "agnivgc",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/3996c0fb002ec25b"
+      ],
+      "publication": "https://x.com/agnivgc/status/2029006691443114007?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Radiant's Showdown Ladder Peak 7th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F801.txt",
+      "vgcpastes_id": "F801",
+      "published_by": "radiantwf",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/1af0302dadb7c7b8"
+      ],
+      "publication": "https://x.com/radiantwf/status/2029379443425243336?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "DaWoblefet's Grand Challenge V 2026 19th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F799.txt",
+      "vgcpastes_id": "F799",
+      "published_by": "dawoblefet",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/173bd582f57b1cac"
+      ],
+      "publication": "https://x.com/dawoblefet/status/2025749893927555164?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "eeveeiynn's Grand Challenge V 2026 52nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F796.txt",
+      "vgcpastes_id": "F796",
+      "published_by": "eeveeiynn",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/62a70b8bb88fc17f"
+      ],
+      "publication": "https://x.com/eeveeiynn/status/2025747369258578041?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "ksunfr's Grand Challenge V Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F793.txt",
+      "vgcpastes_id": "F793",
+      "published_by": "ksunfr",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/737591978fd84a67"
+      ],
+      "publication": "https://x.com/ksunfr/status/2025761117247508677?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Cicciott's EUIC 2026 Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F790.txt",
+      "vgcpastes_id": "F790",
+      "published_by": "pero_francesco",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/81f5e0a976b452cc"
+      ],
+      "publication": "https://x.com/pero_francesco/status/2023793453927182765",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Finabas' EUIC 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F774.txt",
+      "vgcpastes_id": "F774",
+      "published_by": "1finabas",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/78867d8e2714c5b7"
+      ],
+      "publication": "https://x.com/1finabas/status/2023143721915633984?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Slushi2k's EUIC 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F766.txt",
+      "vgcpastes_id": "F766",
+      "published_by": "slushi2k",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/3e60da3dbc3f9f78"
+      ],
+      "publication": "https://x.com/slushi2k/status/2025692348773196257?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sit-in's EUIC 2026 Top 256 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F758.txt",
+      "vgcpastes_id": "F758",
+      "published_by": "sylve_nine",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/23cb6ce07c8c172f"
+      ],
+      "publication": "https://x.com/sylve_nine/status/2022734490725158947?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "breloom3912's EUIC 2026 Top 256 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F757.txt",
+      "vgcpastes_id": "F757",
+      "published_by": "breloom3912",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/9e9eb1555c744e94"
+      ],
+      "publication": "https://x.com/breloom3912/status/2023359056371429491?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's EUIC 2026 (Seniors) Top 10 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F747.txt",
+      "vgcpastes_id": "F747",
+      "published_by": "conner138382472",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/8629b4ab9ef57f01"
+      ],
+      "publication": "https://x.com/conner138382472/status/2026070926932992505?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "zacmoretos' EUIC 2026 (Seniors) Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F746.txt",
+      "vgcpastes_id": "F746",
+      "published_by": "zacmoretos",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/ac301a86ac59a558"
+      ],
+      "publication": "https://x.com/zacmoretos/status/2023959078448296397?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sian0230's EUIC 2026 (Seniors) Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F745.txt",
+      "vgcpastes_id": "F745",
+      "published_by": "sian0230",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/0f6f5b873a71f024"
+      ],
+      "publication": "https://x.com/sian0230/status/2022698471388778832?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BigFrogStatus' Showdown Ladder Peak 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F744.txt",
+      "vgcpastes_id": "F744",
+      "published_by": "hiscribble",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/22ca4de96ee15970"
+      ],
+      "publication": "https://x.com/hiscribble/status/2026635167025012842?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Drew Bliss' Sydney Regional 2026 Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F736.txt",
+      "vgcpastes_id": "F736",
+      "published_by": "clearmomdotcom",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/aa28ccfa7ecf7c70"
+      ],
+      "publication": "https://x.com/clearmomdotcom/status/2020398248478011740?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Tin Tin Nguyen's Sydney Regional 2026 Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F727.txt",
+      "vgcpastes_id": "F727",
+      "published_by": "Manual Entry",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/3ee26721d39e44cf"
+      ],
+      "publication": "No Tweet",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Magicalarcher57's Sydney Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F726.txt",
+      "vgcpastes_id": "F726",
+      "published_by": "maggie57alt",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/5cfb84a345cb8f5d"
+      ],
+      "publication": "https://x.com/maggie57alt/status/2021840964688744574?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Lewis & Kiran's Sydney Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F725.txt",
+      "vgcpastes_id": "F725",
+      "published_by": "mevlad552",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/ef97538adf389b2e"
+      ],
+      "publication": "https://x.com/mevlad552/status/2020288960376049685?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "scooteezyvgc's Sydney Regional 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F724.txt",
+      "vgcpastes_id": "F724",
+      "published_by": "scooteezyvgc",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/52278523084f85ed"
+      ],
+      "publication": "https://x.com/scooteezyvgc/status/2020378019026878524?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Arash Ommati's VR February Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F720.txt",
+      "vgcpastes_id": "F720",
+      "published_by": "Mean_vgc",
+      "event": "VR February Challenge",
+      "source_links": [
+        "https://pokepast.es/ae1a1b3944820a70"
+      ],
+      "publication": "https://x.com/Mean_vgc/status/2022765070346789269",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Wowyang's Gouging Fire Orthworm Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F713.txt",
+      "vgcpastes_id": "F713",
+      "published_by": "wowyang4",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2e956aa8c93a488c"
+      ],
+      "publication": "https://x.com/wowyang4/status/2021561338561224783?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "billtram6's Vietnamese Grassroots Tour Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F709.txt",
+      "vgcpastes_id": "F709",
+      "published_by": "billtram6",
+      "event": "Paldea Last Dance Vietnamese Grassroots",
+      "source_links": [
+        "https://pokepast.es/36c988cfb9391fba"
+      ],
+      "publication": "https://x.com/billtram6/status/2020188252511301776?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "pat_con5's Local Challenge Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F707.txt",
+      "vgcpastes_id": "F707",
+      "published_by": "pat_con5",
+      "event": "Local Challenge",
+      "source_links": [
+        "https://pokepast.es/8ec5a4b1b0d8684e"
+      ],
+      "publication": "https://x.com/pat_con5/status/2020579838403428721?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Michael Anzevino's VR January Challenge #2 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F692.txt",
+      "vgcpastes_id": "F692",
+      "published_by": "michaelanzevin2",
+      "event": "VR January Challenge #2",
+      "source_links": [
+        "https://pokepast.es/d097dc890f98a706"
+      ],
+      "publication": "https://x.com/michaelanzevin2/status/2018002003528441964",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Brian's Peak 4th Place Ladder Wellspring Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F689.txt",
+      "vgcpastes_id": "F689",
+      "published_by": "playmakeryoum",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/5f5d10457d6a3a72"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2018839165937516768?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Brian's Peak 4th Place Ladder Urshifu Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F688.txt",
+      "vgcpastes_id": "F688",
+      "published_by": "playmakeryoum",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/3436d6ef1809e878"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2018839165937516768?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Guilherme Schilling's Auckland SPE 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F646.txt",
+      "vgcpastes_id": "F646",
+      "published_by": "gmanz02",
+      "event": "Auckland SPE 2026",
+      "source_links": [
+        "https://pokepast.es/9c220a98eceb681b"
+      ],
+      "publication": "https://x.com/gmanz02/status/2015548618082811944",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Darth_AaronVGC's SmogonVGC Fall Seasonal Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F639.txt",
+      "vgcpastes_id": "F639",
+      "published_by": "Darth_AaronVGC",
+      "event": "SmogonVGC Fall Seasonal",
+      "source_links": [
+        "https://pokepast.es/78de211f5eea4825"
+      ],
+      "publication": "https://x.com/Darth_AaronVGC/status/2015417248043934008?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kylan Van Severen's Toronto Regional 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F633.txt",
+      "vgcpastes_id": "F633",
+      "published_by": "PizzaGreedent",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/7c8787b8f6e13b29"
+      ],
+      "publication": "https://x.com/PizzaGreedent/status/2014161132689199310",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Norah Bowman's Toronto Regional 2026 Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F624.txt",
+      "vgcpastes_id": "F624",
+      "published_by": "ShadowPuppyVGC",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/d491fa2819a862a1"
+      ],
+      "publication": "https://x.com/ShadowPuppyVGC/status/2014519776689668328",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kosta Daidimos' Toronto Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F623.txt",
+      "vgcpastes_id": "F623",
+      "published_by": "Manual Entry",
+      "event": "Toronto Regioanl 2026",
+      "source_links": [
+        "https://pokepast.es/b416a5b686528172"
+      ],
+      "publication": "https://x.com/TheGreekKoala",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "SableyeVGC's Baxcalibur Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F619.txt",
+      "vgcpastes_id": "F619",
+      "published_by": "Manual Entry",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/fec5544732053b4b"
+      ],
+      "publication": "https://x.com/SableyeVGC",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AldrichYan's Snow-Sand-Dozogiri Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F605.txt",
+      "vgcpastes_id": "F605",
+      "published_by": "aldrichyan",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/61dbc4fbe5dc0896"
+      ],
+      "publication": "https://x.com/aldrichyan/status/2014938855422755089?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Thiagol's 2026 Grand Challenge IV 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F602.txt",
+      "vgcpastes_id": "F602",
+      "published_by": "vovomaxben10",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/b75fd1c43b0e12b6"
+      ],
+      "publication": "https://x.com/vovomaxben10/status/2010527803192836209",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "mev lad's 2026 Grand Challenge IV 2nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F600.txt",
+      "vgcpastes_id": "F600",
+      "published_by": "mevlad552",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/2c38edde48730ef4"
+      ],
+      "publication": "https://x.com/mevlad552/status/2011026299205402983?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "th3nd_vg's 2026 Grand Challenge IV Peak 133rd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F595.txt",
+      "vgcpastes_id": "F595",
+      "published_by": "th3nd_vg",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/6dd22a217bfd421d"
+      ],
+      "publication": "https://x.com/th3nd_vg/status/2010516302352580666?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "playmakeryoum's Porygon-2 Ursaluna Tailroom Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F591.txt",
+      "vgcpastes_id": "F591",
+      "published_by": "playmakeryoum",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/42652d8ce2d5961d"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2011964688641217015?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Volcarona Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F582.txt",
+      "vgcpastes_id": "F582",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f2b7d99efda5192a"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Entei Raging Bolt HO Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F580.txt",
+      "vgcpastes_id": "F580",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2e1f951244629aa1"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Articuno Heatran Snow Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F575.txt",
+      "vgcpastes_id": "F575",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/a9a2dae778752ce4"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Flutter Harc Moltres Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F573.txt",
+      "vgcpastes_id": "F573",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/aaebe48a7ef2fdda"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "billtram6's Showdown Ladder Bo3 Peak Top 200 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F560.txt",
+      "vgcpastes_id": "F560",
+      "published_by": "billtram6",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/d8653efbdab0648e"
+      ],
+      "publication": "https://x.com/billtram6/status/2003440226883318263?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Yeetawheat's SD Ladder Top 500 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F535.txt",
+      "vgcpastes_id": "F535",
+      "published_by": "Manual Entry",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/ff87f8b559b57dc8"
+      ],
+      "publication": "Discord Submission",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Diego Gutiérrez's EUIC 2024 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F510.txt",
+      "vgcpastes_id": "F510",
+      "published_by": "skypillarvg",
+      "event": "EUIC 2024",
+      "source_links": [
+        "https://pokepast.es/dadd27ce4fd539d8"
+      ],
+      "publication": "https://x.com/skypillarvg/status/1996728377638617542?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Dimsunlight's Archaludon Sinistcha Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F464.txt",
+      "vgcpastes_id": "F464",
+      "published_by": "dimsunlight",
+      "event": "Orlando Regionals",
+      "source_links": [
+        "https://pokepast.es/630f8b274c5d8f94"
+      ],
+      "publication": "https://twitter.com/dimsunlight/status/1779994647646888051?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "soonftw's Protosynthesis Sun Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F460.txt",
+      "vgcpastes_id": "F460",
+      "published_by": "soonftw",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/b82c61134636f3b1"
+      ],
+      "publication": "https://x.com/soonftw/status/1784686217964986534?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kaguya's Bombirdier Hydrapple Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F458.txt",
+      "vgcpastes_id": "F458",
+      "published_by": "kaguyafalls",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/4eded308240fe9fd"
+      ],
+      "publication": "https://twitter.com/kaguyafalls/status/1782126433579479064?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "venicevgc's Kaosiung Side Event Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F448.txt",
+      "vgcpastes_id": "F448",
+      "published_by": "venicevgc",
+      "event": "Kaohsiung Side Event",
+      "source_links": [
+        "https://pokepast.es/952534b4f39999e3"
+      ],
+      "publication": "https://twitter.com/venicevgc/status/1768191012877541669?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "MoxieBoosted's Pikachu Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F446.txt",
+      "vgcpastes_id": "F446",
+      "published_by": "MoxieBoosted",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/bd8614dc28516a83"
+      ],
+      "publication": "https://youtu.be/p73yVjU-8Us?si=Sb00_XIrNSuWhOIB",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Aure's Wartortle Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F445.txt",
+      "vgcpastes_id": "F445",
+      "published_by": "foxbalthier",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f21fbecd500c8d68"
+      ],
+      "publication": "https://twitter.com/foxbalthier/status/1767201386339443058",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Aure's Primarina Bloodmoon Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F444.txt",
+      "vgcpastes_id": "F444",
+      "published_by": "foxbalthier",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/18b663c383901c17"
+      ],
+      "publication": "https://twitter.com/foxbalthier/status/1768091532094009658",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "venicevgc's Kaohsiung Side Event Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F440.txt",
+      "vgcpastes_id": "F440",
+      "published_by": "venicevgc",
+      "event": "Kaohsiung Side Event",
+      "source_links": [
+        "https://pokepast.es/1b2e86ad829a3786"
+      ],
+      "publication": "https://twitter.com/venicevgc/status/1767031444936011972?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "TomH's BrookLAN Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F436.txt",
+      "vgcpastes_id": "F436",
+      "published_by": "tomhayden27",
+      "event": "BrookLAN",
+      "source_links": [
+        "https://pokepast.es/081cb564f11ad856"
+      ],
+      "publication": "https://twitter.com/tomhayden27/status/1766973884513857917?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "l0y's Toxapex Rain Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F391.txt",
+      "vgcpastes_id": "F391",
+      "published_by": "Manual Entry",
+      "event": "Discord",
+      "source_links": [
+        "https://pokepast.es/9f6fd6c8194e7a65"
+      ],
+      "publication": "Discord Submission",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "teru's Ting-Lu Porygon2 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F387.txt",
+      "vgcpastes_id": "F387",
+      "published_by": "terupoke9",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2ea2e71ae33995dc"
+      ],
+      "publication": "https://twitter.com/terupoke9/status/1762092202279436555?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ssaancheez's Valladolid MSS Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F355.txt",
+      "vgcpastes_id": "F355",
+      "published_by": "ssaancheez",
+      "event": "Valladolid MSS",
+      "source_links": [
+        "https://pokepast.es/482a4007aac56889"
+      ],
+      "publication": "https://twitter.com/ssaancheez/status/1759312612364370258?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AndyBakes' Gouging Fire Corviknight Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F346.txt",
+      "vgcpastes_id": "F346",
+      "published_by": "andybakesyt",
+      "event": "Team Report",
+      "source_links": [
+        "https://pokepast.es/710f75a2e2205963"
+      ],
+      "publication": "https://twitter.com/andybakesyt/status/1758241221233803541?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BravadoVGC's Melbourne Regionals Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F310.txt",
+      "vgcpastes_id": "F310",
+      "published_by": "that_bravado",
+      "event": "Melbourne Regionals",
+      "source_links": [
+        "https://pokepast.es/a1123867fbffef6d"
+      ],
+      "publication": "https://twitter.com/that_bravado/status/1753944479650959408?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Mareeoh8's Melbourne Regionals Seniors Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F309.txt",
+      "vgcpastes_id": "F309",
+      "published_by": "mareeohramsay",
+      "event": "Melbourne Regionals (Seniors)",
+      "source_links": [
+        "https://pokepast.es/3944b7ef263e6779"
+      ],
+      "publication": "https://twitter.com/mareeohramsay/status/1754021396135784589?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Global Challenge I Top 500 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F237.txt",
+      "vgcpastes_id": "F237",
+      "published_by": "ZeBanded",
+      "event": "Global Challenge I",
+      "source_links": [
+        "https://pokepast.es/64dbd6e2a0879b35"
+      ],
+      "publication": "https://twitter.com/ZeBanded/status/1754068261543751947?t=A6Z1fF2JcwhEFpourUxKew&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Plopy's VGC Trainer School Tour Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F214.txt",
+      "vgcpastes_id": "F214",
+      "published_by": "plopy141",
+      "event": "VGC Trainer School Tour",
+      "source_links": [
+        "https://pokepast.es/4edd446ad09dc1da"
+      ],
+      "publication": "https://twitter.com/plopy141/status/1754319342727049521?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "KantoClark's Gloom Muk-Alola Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F206.txt",
+      "vgcpastes_id": "F206",
+      "published_by": "kantoclark",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/c36186aadd0837f9"
+      ],
+      "publication": "https://twitter.com/kantoclark/status/1754212638140014791?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Tommy Tuesdays Tour Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F196.txt",
+      "vgcpastes_id": "F196",
+      "published_by": "zebanded",
+      "event": "Tommy Tuesdays Tour",
+      "source_links": [
+        "https://pokepast.es/cec27cf227b0ee72"
+      ],
+      "publication": "https://twitter.com/zebanded/status/1751486321783369921?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Nash's Smeargle Bloodmoon Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F194.txt",
+      "vgcpastes_id": "F194",
+      "published_by": "NashVGC",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/b7814aba45a38ee9"
+      ],
+      "publication": "https://twitter.com/NashVGC/status/1751282022633652683?t=HgGWaDtrssjIPzJmqRohcA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "VikxkVGC_'s Priority Spam Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F182.txt",
+      "vgcpastes_id": "F182",
+      "published_by": "vikxkvgc_",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/be904160948da36a"
+      ],
+      "publication": "https://twitter.com/vikxkvgc_/status/1749137689428013403?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Rene's MSS Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F166.txt",
+      "vgcpastes_id": "F166",
+      "published_by": "renecuajo_mx",
+      "event": "MSS",
+      "source_links": [
+        "https://pokepast.es/4b64d712907d6c4f"
+      ],
+      "publication": "https://twitter.com/renecuajo_mx/status/1746940266743730347?t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "LookItUp's Portland Regionals Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F135.txt",
+      "vgcpastes_id": "F135",
+      "published_by": "LookItUpGamer",
+      "event": "Portland Regionals",
+      "source_links": [
+        "https://pokepast.es/f3d8ff1656fb573b"
+      ],
+      "publication": "https://twitter.com/LookItUpGamer/status/1744107440155840994",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "ScrletBelvedere's Portland Regionals Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F130.txt",
+      "vgcpastes_id": "F130",
+      "published_by": "ScrletBelvedere",
+      "event": "Portland Regionals",
+      "source_links": [
+        "https://pokepast.es/86075a8c3c4ca161"
+      ],
+      "publication": "https://twitter.com/ScrletBelvedere/status/1751666805121466870?t=3ClBrCyLvf1U9ig5H7SIRA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "FloristtheBudew's Kingdra Scrafty Rain Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F118.txt",
+      "vgcpastes_id": "F118",
+      "published_by": "FloristtheBudew",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/13b0f9f3f64475b8"
+      ],
+      "publication": "https://twitter.com/FloristtheBudew/status/1745412507467182255",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Bruxish Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F116.txt",
+      "vgcpastes_id": "F116",
+      "published_by": "ZeBanded",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/7ad37591051214da"
+      ],
+      "publication": "https://twitter.com/ZeBanded/status/1744764103711924380?t=Xt5zxAbTqXzW2GXxKrrfkA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Archaludon Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F115.txt",
+      "vgcpastes_id": "F115",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/6f3b2d63b394a1a7"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1744663370362482774?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NikyuAlex's Dondozo-Perish Song Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F110.txt",
+      "vgcpastes_id": "F110",
+      "published_by": "NikyuAlex",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/952020a4921eff71"
+      ],
+      "publication": "https://twitter.com/NikyuAlex/status/1744070522999087479?t=IJe5ny99PbprKOTlNIgexw&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "LittlerootLessons' Plusle + Minun Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F87.txt",
+      "vgcpastes_id": "F87",
+      "published_by": "LRLessons",
+      "event": "Youtube",
+      "source_links": [
+        "https://pokepast.es/8bcf60421ecdabd0"
+      ],
+      "publication": "https://www.youtube.com/watch?v=PWmGFXUC_vo",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Lando-I Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F76.txt",
+      "vgcpastes_id": "F76",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/c21ad12bde126d38"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1743037219248406714?t=c4deRa-QUQC8pVHSQfJTzA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Dragonite-Chien Pao Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F74.txt",
+      "vgcpastes_id": "F74",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/3510fba91f724751"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1743037219248406714?t=c4deRa-QUQC8pVHSQfJTzA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Chaldavgc's Gouging Fire Trick Room Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F63.txt",
+      "vgcpastes_id": "F63",
+      "published_by": "Chaldavgc",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f4ec0999069821ff"
+      ],
+      "publication": "https://twitter.com/Chaldavgc/status/1742425609421431254?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "TomH's Pomelo Late Night Practice Tour Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F51.txt",
+      "vgcpastes_id": "F51",
+      "published_by": "TomHayden27",
+      "event": "Pomelo Late Night Practice Tour",
+      "source_links": [
+        "https://pokepast.es/773ff3df2a5c6125"
+      ],
+      "publication": "https://twitter.com/TomHayden27/status/1741672845015392330",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AmazeMaker's Ladder Tour 2nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F43.txt",
+      "vgcpastes_id": "F43",
+      "published_by": "AmazeMaker",
+      "event": "Ladder Tour",
+      "source_links": [
+        "https://pokepast.es/5044420b16175a8a"
+      ],
+      "publication": "https://twitter.com/AmazeMaker/status/1740803622756372565",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "w1ll0ww1sp_'s Tommy Tuesdays Christmas Tour Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F14.txt",
+      "vgcpastes_id": "F14",
+      "published_by": "w1ll0ww1sp_",
+      "event": "Tommy Tuesdays Christmas Tour",
+      "source_links": [
+        "https://pokepast.es/14b72f496946ea31"
+      ],
+      "publication": "https://twitter.com/w1ll0ww1sp_/status/1740244345046102278?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "florianVGC's Latias Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F1.txt",
+      "vgcpastes_id": "F1",
+      "published_by": "florianVGC",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/57c509e9518cca41"
+      ],
+      "publication": "https://twitter.com/florianVGC/status/1739790803466121401",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
     }
   ],
   "generated": [],
@@ -3702,7 +5002,7 @@
     {
       "title": "0722poke_teku's Battle Stadium S15 9th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/001_0722poke-teku-s-battle-stadium-s15-9th-place-team_72a45526.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/001_0722poke-teku-s-battle-stadium-s15-9th-place-team_72a45526.txt",
       "source_links": [
         "https://pokepast.es/345e5681d1b2bd12"
       ],
@@ -3734,7 +5034,7 @@
     {
       "title": "15th at Portland",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/002_15th-at-portland_7a7ee6fe.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/002_15th-at-portland_7a7ee6fe.txt",
       "source_links": [
         "https://pokepast.es/8715a9643f82bcf0"
       ],
@@ -3765,7 +5065,7 @@
     {
       "title": "2024 Portland 10-4 13th +80CP",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/003_2024-portland-10-4-13th-80cp_a52dc8c5.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/003_2024-portland-10-4-13th-80cp_a52dc8c5.txt",
       "source_links": [
         "https://pokepast.es/dd1bc1003cb6b384"
       ],
@@ -3796,7 +5096,7 @@
     {
       "title": "222",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/004_222_c25e9a52.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/004_222_c25e9a52.txt",
       "source_links": [
         "https://pokepast.es/6110eb3f2e1dd429"
       ],
@@ -3827,7 +5127,7 @@
     {
       "title": "36th / 664 Liverpool Regionals",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/005_36th-664-liverpool-regionals_a9f209fd.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/005_36th-664-liverpool-regionals_a9f209fd.txt",
       "source_links": [
         "https://pokepast.es/f7ab633199125a5d"
       ],
@@ -3858,7 +5158,7 @@
     {
       "title": "37th 2024 Orlando Regional",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/006_37th-2024-orlando-regional_12ee98fa.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/006_37th-2024-orlando-regional_12ee98fa.txt",
       "source_links": [
         "https://pokepast.es/c2b4e3c02eca4684"
       ],
@@ -3889,7 +5189,7 @@
     {
       "title": "Alta's Global Challenge I 46th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/007_alta-s-global-challenge-i-46th-place-team_fdfef86c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/007_alta-s-global-challenge-i-46th-place-team_fdfef86c.txt",
       "source_links": [
         "https://pokepast.es/d54e96d627081e40"
       ],
@@ -3920,7 +5220,7 @@
     {
       "title": "Arch Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/008_arch-team_167c99d2.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/008_arch-team_167c99d2.txt",
       "source_links": [
         "https://pokepast.es/c5844ad84c3817af"
       ],
@@ -3951,7 +5251,7 @@
     {
       "title": "BattleRoom's Portland Regionals Top 4 Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/009_battleroom-s-portland-regionals-top-4-team_53f418b1.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/009_battleroom-s-portland-regionals-top-4-team_53f418b1.txt",
       "source_links": [
         "https://pokepast.es/4afccee6244b72a7"
       ],
@@ -3982,7 +5282,7 @@
     {
       "title": "Baxcalibur Redux v2",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/010_baxcalibur-redux-v2_fe4e1484.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/010_baxcalibur-redux-v2_fe4e1484.txt",
       "source_links": [
         "https://pokepast.es/c54728cfe1387c5b"
       ],
@@ -4013,7 +5313,7 @@
     {
       "title": "blue's Battle Stadium S14 25th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/011_blue-s-battle-stadium-s14-25th-place-team_97529c78.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/011_blue-s-battle-stadium-s14-25th-place-team_97529c78.txt",
       "source_links": [
         "https://pokepast.es/bc96e7bba408292d"
       ],
@@ -4045,7 +5345,7 @@
     {
       "title": "bubs' Latias Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/012_bubs-latias-team_2853ce0d.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/012_bubs-latias-team_2853ce0d.txt",
       "source_links": [
         "https://pokepast.es/de3742b26d9da241"
       ],
@@ -4076,7 +5376,7 @@
     {
       "title": "Copy of Chien-Pao Torn",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/013_copy-of-chien-pao-torn_04996cb1.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/013_copy-of-chien-pao-torn_04996cb1.txt",
       "source_links": [
         "https://pokepast.es/1b71291956611fa8"
       ],
@@ -4107,7 +5407,7 @@
     {
       "title": "Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of UTRECHT WINNING TEAM",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/014_utrecht-winning-team_2bb60816.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/014_utrecht-winning-team_2bb60816.txt",
       "source_links": [
         "https://pokepast.es/24dcf5e568ffa85e"
       ],
@@ -4138,7 +5438,7 @@
     {
       "title": "Copy of Copy of Copy of Copy of Copy of Copy of Copy of Copy of Testing Liverpoolada",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/015_testing-liverpoolada_b10211d2.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/015_copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-copy-of-testing-liverpoolada_b10211d2.txt",
       "source_links": [
         "https://pokepast.es/a4926977eadb521c"
       ],
@@ -4169,7 +5469,7 @@
     {
       "title": "Copy of Untitled 1089",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/016_untitled-1089_4f69cbdc.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/016_copy-of-untitled-1089_4f69cbdc.txt",
       "source_links": [
         "https://pokepast.es/92cd2d135946bd95"
       ],
@@ -4200,7 +5500,7 @@
     {
       "title": "CritDra",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/017_critdra_2496d5a8.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/017_critdra_2496d5a8.txt",
       "source_links": [
         "https://pokepast.es/d751af8fb0db3183"
       ],
@@ -4231,7 +5531,7 @@
     {
       "title": "dengo v1.1 -- mc",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/018_dengo-v1-1-mc_48223523.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/018_dengo-v1-1-mc_48223523.txt",
       "source_links": [
         "https://pokepast.es/3675d96625ad0b36"
       ],
@@ -4262,7 +5562,7 @@
     {
       "title": "dlc blob",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/019_dlc-blob_e25b6222.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/019_dlc-blob_e25b6222.txt",
       "source_links": [
         "https://pokepast.es/545d7f02c0923752"
       ],
@@ -4293,7 +5593,7 @@
     {
       "title": "dlc cat",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/020_dlc-cat_757e96e7.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/020_dlc-cat_757e96e7.txt",
       "source_links": [
         "https://pokepast.es/603f3f6b859a1d0e"
       ],
@@ -4324,7 +5624,7 @@
     {
       "title": "dlc cotton",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/021_dlc-cotton_369b40ac.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/021_dlc-cotton_369b40ac.txt",
       "source_links": [
         "https://pokepast.es/cb9315fbcd4a9c8c"
       ],
@@ -4355,7 +5655,7 @@
     {
       "title": "dlc lei",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/022_dlc-lei_8610e9df.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/022_dlc-lei_8610e9df.txt",
       "source_links": [
         "https://pokepast.es/b66c43bbfa67d9cb"
       ],
@@ -4386,7 +5686,7 @@
     {
       "title": "dlc tank",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/023_dlc-tank_e178e369.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/023_dlc-tank_e178e369.txt",
       "source_links": [
         "https://pokepast.es/51f91db8f0341564"
       ],
@@ -4417,7 +5717,7 @@
     {
       "title": "dlc tree",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/024_dlc-tree_84698084.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/024_dlc-tree_84698084.txt",
       "source_links": [
         "https://pokepast.es/a54bdf12f2fd3e96"
       ],
@@ -4448,7 +5748,7 @@
     {
       "title": "Dragonite - ChienPao LenVGC",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/025_dragonite-chienpao-lenvgc_82d7ea8c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/025_dragonite-chienpao-lenvgc_82d7ea8c.txt",
       "source_links": [
         "https://pokepast.es/43fcc3dea73515d9"
       ],
@@ -4479,7 +5779,7 @@
     {
       "title": "EUIC",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/026_euic_ca7dc4da.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/026_euic_ca7dc4da.txt",
       "source_links": [
         "https://pokepast.es/220df76357eb4304"
       ],
@@ -4510,7 +5810,7 @@
     {
       "title": "EUIC",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/027_euic_6634416e.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/027_euic_6634416e.txt",
       "source_links": [
         "https://pokepast.es/f6223c3ae3b06a5d"
       ],
@@ -4541,7 +5841,7 @@
     {
       "title": "EUIC Squad mejorado",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/028_euic-squad-mejorado_f5eb9a63.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/028_euic-squad-mejorado_f5eb9a63.txt",
       "source_links": [
         "https://pokepast.es/e7b2100ab93144ad"
       ],
@@ -4572,7 +5872,7 @@
     {
       "title": "FuiYnb's Battle Stadium S15 17th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/029_fuiynb-s-battle-stadium-s15-17th-place-team_8b883179.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/029_fuiynb-s-battle-stadium-s15-17th-place-team_8b883179.txt",
       "source_links": [
         "https://pokepast.es/a74e079f4e948e26"
       ],
@@ -4605,7 +5905,7 @@
     {
       "title": "gc final?",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/030_gc-final_087e9f7f.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/030_gc-final_087e9f7f.txt",
       "source_links": [
         "https://pokepast.es/07ef4ccda742ba60"
       ],
@@ -4636,7 +5936,7 @@
     {
       "title": "Gouging Fire 1.6.3",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/031_gouging-fire-1-6-3_b33684c1.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/031_gouging-fire-1-6-3_b33684c1.txt",
       "source_links": [
         "https://pokepast.es/60695bcf37fb28f1"
       ],
@@ -4667,7 +5967,7 @@
     {
       "title": "hakushu_t's Global Challenge I 39th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/032_hakushu-t-s-global-challenge-i-39th-place-team_390e7e47.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/032_hakushu-t-s-global-challenge-i-39th-place-team_390e7e47.txt",
       "source_links": [
         "https://pokepast.es/8e2fd5afe59ed578"
       ],
@@ -4699,7 +5999,7 @@
     {
       "title": "Hatterene - F",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/033_hatterene-f_62522355.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/033_hatterene-f_62522355.txt",
       "source_links": [
         "https://pokepast.es/c8a292de72a0a96d"
       ],
@@ -4730,7 +6030,7 @@
     {
       "title": "hydrapple",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/034_hydrapple_7ab9ac71.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/034_hydrapple_7ab9ac71.txt",
       "source_links": [
         "https://pokepast.es/4bb5d746e5b7c7ea"
       ],
@@ -4761,7 +6061,7 @@
     {
       "title": "Knoxville",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/035_knoxville_3753a30c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/035_knoxville_3753a30c.txt",
       "source_links": [
         "https://pokepast.es/65bb0f92cc7c24a6"
       ],
@@ -4792,7 +6092,7 @@
     {
       "title": "Knoxville 2024",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/036_knoxville-2024_cadf17c4.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/036_knoxville-2024_cadf17c4.txt",
       "source_links": [
         "https://pokepast.es/1e1da624a640fec2"
       ],
@@ -4823,7 +6123,7 @@
     {
       "title": "LUCK2222",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/037_luck2222_b459b31a.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/037_luck2222_b459b31a.txt",
       "source_links": [
         "https://pokepast.es/4ac42cdcdc499411"
       ],
@@ -4854,7 +6154,7 @@
     {
       "title": "NikolajHoej's Dortmund Regionals Top 16 Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/038_nikolajhoej-s-dortmund-regionals-top-16-team_2a4315d0.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/038_nikolajhoej-s-dortmund-regionals-top-16-team_2a4315d0.txt",
       "source_links": [
         "https://pokepast.es/b8e09de1cec487ab"
       ],
@@ -4885,7 +6185,7 @@
     {
       "title": "Orlando (17th)",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/039_orlando-17th_073036d3.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/039_orlando-17th_073036d3.txt",
       "source_links": [
         "https://pokepast.es/119511ed13e6d06d"
       ],
@@ -4916,7 +6216,7 @@
     {
       "title": "Orlando 2024",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/040_orlando-2024_f40494af.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/040_orlando-2024_f40494af.txt",
       "source_links": [
         "https://pokepast.es/15bc2cd76307c48b"
       ],
@@ -4947,7 +6247,7 @@
     {
       "title": "Orlando 9-6 50 of 824",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/041_orlando-9-6-50-of-824_de4aa710.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/041_orlando-9-6-50-of-824_de4aa710.txt",
       "source_links": [
         "https://pokepast.es/e5efcafa95a990ac"
       ],
@@ -4978,7 +6278,7 @@
     {
       "title": "Orlando Regional (12-3, 10th of 824)",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/042_orlando-regional-12-3-10th-of-824_fe8dcd13.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/042_orlando-regional-12-3-10th-of-824_fe8dcd13.txt",
       "source_links": [
         "https://pokepast.es/1779c9edb0557f94"
       ],
@@ -5009,7 +6309,7 @@
     {
       "title": "PlayestVGC's Portland Regionals Top 32 Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/043_playestvgc-s-portland-regionals-top-32-team_f9ccb120.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/043_playestvgc-s-portland-regionals-top-32-team_f9ccb120.txt",
       "source_links": [
         "https://pokepast.es/112d8c1932305cde"
       ],
@@ -5040,7 +6340,7 @@
     {
       "title": "Portland",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/044_portland_ab7fd1ae.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/044_portland_ab7fd1ae.txt",
       "source_links": [
         "https://pokepast.es/821aa56584db716e"
       ],
@@ -5071,7 +6371,7 @@
     {
       "title": "Portland Regional Finals",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/045_portland-regional-finals_9e508f7c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/045_portland-regional-finals_9e508f7c.txt",
       "source_links": [
         "https://pokepast.es/39d6e24b136f1ffd"
       ],
@@ -5102,7 +6402,7 @@
     {
       "title": "Portland Regionals Final Copy January 6-7 2024",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/046_portland-regionals-final-copy-january-6-7-2024_a761e9e6.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/046_portland-regionals-final-copy-january-6-7-2024_a761e9e6.txt",
       "source_links": [
         "https://pokepast.es/7ca11c280e284b86"
       ],
@@ -5133,7 +6433,7 @@
     {
       "title": "Reg F?",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/047_reg-f_a9f8a787.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/047_reg-f_a9f8a787.txt",
       "source_links": [
         "https://pokepast.es/9a073131d4e10c50"
       ],
@@ -5164,7 +6464,7 @@
     {
       "title": "Rosenkreutz's Global Challenge I 64th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/048_rosenkreutz-s-global-challenge-i-64th-place-team_ababb35c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/048_rosenkreutz-s-global-challenge-i-64th-place-team_ababb35c.txt",
       "source_links": [
         "https://pokepast.es/1bb353a56ae517c6"
       ],
@@ -5195,7 +6495,7 @@
     {
       "title": "s6 balance - Chatlotte Top 32",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/049_s6-balance-chatlotte-top-32_152a8293.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/049_s6-balance-chatlotte-top-32_152a8293.txt",
       "source_links": [
         "https://pokepast.es/c2d3074886cef2de"
       ],
@@ -5226,7 +6526,7 @@
     {
       "title": "Sarapoke0914's Global Challenge I 11th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/050_sarapoke0914-s-global-challenge-i-11th-place-team_923db2d3.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/050_sarapoke0914-s-global-challenge-i-11th-place-team_923db2d3.txt",
       "source_links": [
         "https://pokepast.es/82c0f6f298484f9e"
       ],
@@ -5257,7 +6557,7 @@
     {
       "title": "sora's Battle Stadium S14 20th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/051_sora-s-battle-stadium-s14-20th-place-team_1e6a6a89.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/051_sora-s-battle-stadium-s14-20th-place-team_1e6a6a89.txt",
       "source_links": [
         "https://pokepast.es/d743fb71fb349336"
       ],
@@ -5289,7 +6589,7 @@
     {
       "title": "Sun EUIC",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/052_sun-euic_246e226f.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/052_sun-euic_246e226f.txt",
       "source_links": [
         "https://pokepast.es/98d19c40d8aafbad"
       ],
@@ -5320,7 +6620,7 @@
     {
       "title": "t4 charlotte regionals",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/053_t4-charlotte-regionals_c53b2442.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/053_t4-charlotte-regionals_c53b2442.txt",
       "source_links": [
         "https://pokepast.es/e17dfd516e47b1f6"
       ],
@@ -5351,7 +6651,7 @@
     {
       "title": "t4 Vancouver regionals",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/054_t4-vancouver-regionals_d605638e.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/054_t4-vancouver-regionals_d605638e.txt",
       "source_links": [
         "https://pokepast.es/c146228d46ff7451"
       ],
@@ -5382,7 +6682,7 @@
     {
       "title": "Team Report Version",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/055_team-report-version_f3326620.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/055_team-report-version_f3326620.txt",
       "source_links": [
         "https://pokepast.es/33a28379ec49a621"
       ],
@@ -5413,7 +6713,7 @@
     {
       "title": "TH NAT '24",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/056_th-nat-24_54321a44.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/056_th-nat-24_54321a44.txt",
       "source_links": [
         "https://pokepast.es/3ee53af30d6da528"
       ],
@@ -5445,7 +6745,7 @@
     {
       "title": "Toby Kongmun's 2024 Melbourne Regional Top 16 Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/057_toby-kongmun-s-2024-melbourne-regional-top-16-team_c4544256.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/057_toby-kongmun-s-2024-melbourne-regional-top-16-team_c4544256.txt",
       "source_links": [
         "https://pokepast.es/da22ec05ee2ab54f"
       ],
@@ -5476,7 +6776,7 @@
     {
       "title": "Top 8 Knoxville Regionals",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/058_top-8-knoxville-regionals_9884ea5a.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/058_top-8-knoxville-regionals_9884ea5a.txt",
       "source_links": [
         "https://pokepast.es/c7e9b2c3303f786c"
       ],
@@ -5507,7 +6807,7 @@
     {
       "title": "Trick Room Araquanid LenVGC",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/059_trick-room-araquanid-lenvgc_547cb57c.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/059_trick-room-araquanid-lenvgc_547cb57c.txt",
       "source_links": [
         "https://pokepast.es/4366fc19dec9ba41"
       ],
@@ -5538,7 +6838,7 @@
     {
       "title": "Untitled 1",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/060_untitled-1_71ac1f75.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/060_untitled-1_71ac1f75.txt",
       "source_links": [
         "https://pokepast.es/652824607b2f80ff"
       ],
@@ -5569,7 +6869,7 @@
     {
       "title": "Untitled 13",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/061_untitled-13_b07c9e02.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/061_untitled-13_b07c9e02.txt",
       "source_links": [
         "https://pokepast.es/938812de42ba0546"
       ],
@@ -5600,7 +6900,7 @@
     {
       "title": "Untitled 132",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/062_untitled-132_29340006.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/062_untitled-132_29340006.txt",
       "source_links": [
         "https://pokepast.es/39daf8b9920022c9"
       ],
@@ -5631,7 +6931,7 @@
     {
       "title": "Untitled 222",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/063_untitled-222_2911d16e.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/063_untitled-222_2911d16e.txt",
       "source_links": [
         "https://pokepast.es/925e93d386f4983c"
       ],
@@ -5662,7 +6962,7 @@
     {
       "title": "Untitled 223",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/064_untitled-223_7080d410.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/064_untitled-223_7080d410.txt",
       "source_links": [
         "https://pokepast.es/d2fd3300e55b0bbb"
       ],
@@ -5693,7 +6993,7 @@
     {
       "title": "Untitled 465",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/065_untitled-465_6037689d.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/065_untitled-465_6037689d.txt",
       "source_links": [
         "https://pokepast.es/c3084aa9afacbde1"
       ],
@@ -5724,7 +7024,7 @@
     {
       "title": "Untitled 5",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/066_untitled-5_5554a94e.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/066_untitled-5_5554a94e.txt",
       "source_links": [
         "https://pokepast.es/5ffbad57ad52532f"
       ],
@@ -5755,7 +7055,7 @@
     {
       "title": "Untitled 9",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/067_untitled-9_cc0dface.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/067_untitled-9_cc0dface.txt",
       "source_links": [
         "https://pokepast.es/0a21542b22415900"
       ],
@@ -5786,7 +7086,7 @@
     {
       "title": "Untitled PokePaste",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/068_untitled-pokepaste_19cd045d.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/068_untitled-pokepaste_19cd045d.txt",
       "source_links": [
         "https://pokepast.es/eb5b79c77d415666"
       ],
@@ -5817,7 +7117,7 @@
     {
       "title": "utrecht 1.5",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/069_utrecht-1-5_9e0b822f.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/069_utrecht-1-5_9e0b822f.txt",
       "source_links": [
         "https://pokepast.es/a415070700780d37"
       ],
@@ -5848,7 +7148,7 @@
     {
       "title": "Utrecht Day 2",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/070_utrecht-day-2_431be080.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/070_utrecht-day-2_431be080.txt",
       "source_links": [
         "https://pokepast.es/026c9faae5932fc1"
       ],
@@ -5879,7 +7179,7 @@
     {
       "title": "UTRECHT WINNING TEAM",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/071_utrecht-winning-team_c4962227.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/071_utrecht-winning-team_c4962227.txt",
       "source_links": [
         "https://pokepast.es/262c301130a20afb"
       ],
@@ -5941,7 +7241,7 @@
     {
       "title": "Vancouver 19th Place Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/072_vancouver-19th-place-team_e8518474.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/072_vancouver-19th-place-team_e8518474.txt",
       "source_links": [
         "https://pokepast.es/a5338a2ef91191e0"
       ],
@@ -5972,7 +7272,7 @@
     {
       "title": "vancouver final!",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/073_vancouver-final_91a8c855.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/073_vancouver-final_91a8c855.txt",
       "source_links": [
         "https://pokepast.es/b6942957f5578eb5"
       ],
@@ -6003,7 +7303,7 @@
     {
       "title": "weezing+doggy orlando",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/074_weezing-doggy-orlando_c561a292.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/074_weezing-doggy-orlando_c561a292.txt",
       "source_links": [
         "https://pokepast.es/a52f0bf2560cc2a7"
       ],
@@ -6034,7 +7334,7 @@
     {
       "title": "Wolfe Glick's Charlotte Regionals 2024 Champion Team",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/075_wolfe-glick-s-charlotte-regionals-2024-champion-team_80590641.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/075_wolfe-glick-s-charlotte-regionals-2024-champion-team_80590641.txt",
       "source_links": [
         "https://pokepast.es/5c338e8429c61030"
       ],
@@ -6065,7 +7365,7 @@
     {
       "title": "‘Saur!",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/076_saur_3e3274e5.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/076_saur_3e3274e5.txt",
       "source_links": [
         "https://pokepast.es/2cd7fdc5d75e2c59"
       ],
@@ -6096,7 +7396,7 @@
     {
       "title": "奥兰多",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/077_team_9b52ac21.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/077_team_9b52ac21.txt",
       "source_links": [
         "https://pokepast.es/729d69546a2835ae"
       ],
@@ -6127,7 +7427,7 @@
     {
       "title": "Calm Mind Raging Bolt + Icy Wind Chien-Pao",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/078_calm_mind_raging_bolt_icy_wind_chien_pao_a78a0275.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/078_calm_mind_raging_bolt_icy_wind_chien_pao_a78a0275.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Stefano Greppi, 1st place at Birmingham Regional 2026",
@@ -6167,7 +7467,7 @@
     {
       "title": "Roaring Moon + Gholdengo Tailwind",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/079_roaring_moon_gholdengo_tailwind_ce12b22e.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/079_roaring_moon_gholdengo_tailwind_ce12b22e.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Cary D'Ortona, 1st place at Toronto Regional 2026",
@@ -6207,7 +7507,7 @@
     {
       "title": "Regidrago + Gholdengo Tailwind",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/080_regidrago_gholdengo_tailwind_1ad305e8.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/080_regidrago_gholdengo_tailwind_1ad305e8.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Justin Tang, Top 4 at Toronto Regional 2026",
@@ -6247,7 +7547,7 @@
     {
       "title": "Choice Band Landorus-Therian Tailwind",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/081_choice_band_landorus_therian_tailwind_9e20b218.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/081_choice_band_landorus_therian_tailwind_9e20b218.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Published Regulation F 2.0 sample marked RECREATION",
@@ -6287,7 +7587,7 @@
     {
       "title": "Ursaluna + Porygon2 Tailroom",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/082_ursaluna_porygon2_tailroom_5ef7a954.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/082_ursaluna_porygon2_tailroom_5ef7a954.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Published Regulation F 2.0 sample archetype",
@@ -6327,7 +7627,7 @@
     {
       "title": "Ursaluna + Farigiraf Tailroom",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/083_ursaluna_farigiraf_tailroom_3a3ba155.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/083_ursaluna_farigiraf_tailroom_3a3ba155.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Eric Stuart, Top 8 at Toronto Regional 2026",
@@ -6367,7 +7667,7 @@
     {
       "title": "Archaludon Rain",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/084_archaludon_rain_8db9df67.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/084_archaludon_rain_8db9df67.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Jeff Lehmann, Top 4 at a Victory Road tournament",
@@ -6407,7 +7707,7 @@
     {
       "title": "Dondozo + Ting-Lu",
       "subset": "curated",
-      "file": "data/team_pools/gen9vgc2026regf/pool/085_dondozo_ting_lu_487b6228.txt",
+      "file": "data/team_pools/gen9vgc2026regf/curated/085_dondozo_ting_lu_487b6228.txt",
       "spread_provenance": "smogon_2026_sample_public_paste",
       "spread_caveat": "The source thread states that sample EVs may not be the competitors' exact spreads and may use recreations or Smogon Dex analysis spreads. Entries explicitly marked RECREATION by the source are additionally flagged below.",
       "result": "Jong One Moon, Top 4 at a Victory Road tournament",
@@ -7378,6 +8678,1306 @@
       "published_by": "Zach Knight",
       "owner_source": "https://x.com/gworfvgc/status/2028590553198407739?s=46",
       "event": "Seattle Regional 2026"
+    },
+    {
+      "title": "Samuel Pereira's Seville SPE 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F927.txt",
+      "vgcpastes_id": "F927",
+      "published_by": "SamuVGC_",
+      "event": "Seville SPE 2026",
+      "source_links": [
+        "https://pokepast.es/442731890acb4501"
+      ],
+      "publication": "https://x.com/SamuVGC_/status/2038271718272139315",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Carson's Houston Regional 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F908.txt",
+      "vgcpastes_id": "F908",
+      "published_by": "CarsonConfer",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/39a2038918c92923"
+      ],
+      "publication": "https://x.com/CarsonConfer/status/2037179805561454929",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "428_dom's Houston Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F893.txt",
+      "vgcpastes_id": "F893",
+      "published_by": "428_dom",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/a57b96d1e974aeb1"
+      ],
+      "publication": "https://x.com/428_dom/status/2035782564552618018?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kotori's Houston Regional 2026 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F888.txt",
+      "vgcpastes_id": "F888",
+      "published_by": "wkotori_",
+      "event": "Houston Regional 2026",
+      "source_links": [
+        "https://pokepast.es/f208ee34a437510d"
+      ],
+      "publication": "https://x.com/wkotori_/status/2035539602757366043?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "StandProud's Curitiba Regional 2026 Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F886.txt",
+      "vgcpastes_id": "F886",
+      "published_by": "lucianobegot",
+      "event": "Curitiba Regional",
+      "source_links": [
+        "https://pokepast.es/48ca16cb9373560f"
+      ],
+      "publication": "https://x.com/lucianobegot/status/2034114727400415490",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Leland S.'s EUIC 2026 (Seniors) Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F868.txt",
+      "vgcpastes_id": "F868",
+      "published_by": "fairteew",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/5daf7dbd689645d6"
+      ],
+      "publication": "https://x.com/fairteew/status/2034427966323663148?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "HupuMetapod's Grand Challenge V 2026 77th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F867.txt",
+      "vgcpastes_id": "F867",
+      "published_by": "hupumetapod",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/e950c107bfb584c2"
+      ],
+      "publication": "https://x.com/hupumetapod/status/2032536484360954023?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "SlycedBread's Sneasler Flutter Harc Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F865.txt",
+      "vgcpastes_id": "F865",
+      "published_by": "SlycedBread",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/a976c084a5c20c1c"
+      ],
+      "publication": "https://x.com/SlycedBread/status/2036088706012938271?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "_epom_'s Showdown Ladder Bo3 Peak 14th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F864.txt",
+      "vgcpastes_id": "F864",
+      "published_by": "_epom_",
+      "event": "Showdown Ladder (BO3)",
+      "source_links": [
+        "https://pokepast.es/532a149fa34bcb3b"
+      ],
+      "publication": "https://x.com/_epom_/status/2035886265006977418?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "seawolfmikes' Raging Bolt Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F862.txt",
+      "vgcpastes_id": "F862",
+      "published_by": "seawolfmikes",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/4a6f843da80c3f3e"
+      ],
+      "publication": "https://x.com/seawolfmikes/status/2034749919991386324?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Molina's San Juan SPE 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F854.txt",
+      "vgcpastes_id": "F854",
+      "published_by": "molinavgc_",
+      "event": "San Juan SPE 2026",
+      "source_links": [
+        "https://pokepast.es/6c6ac773e0cb2237"
+      ],
+      "publication": "https://x.com/molinavgc_/status/2032640138493231149?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sudoz's VR March Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F849.txt",
+      "vgcpastes_id": "F849",
+      "published_by": "SudozZ",
+      "event": "VR March Challenge",
+      "source_links": [
+        "https://pokepast.es/968ef7feab4a9082"
+      ],
+      "publication": "https://x.com/SudozZ/status/2030693012091678844",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Logan Hall's VR March Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F848.txt",
+      "vgcpastes_id": "F848",
+      "published_by": "wogan_vgc",
+      "event": "VR March Challenge",
+      "source_links": [
+        "https://pokepast.es/5550e8d26e2e4b0e"
+      ],
+      "publication": "https://x.com/wogan_vgc/status/2030786340409823710",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BattleRoom's Seattle Regional 2026 Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F838.txt",
+      "vgcpastes_id": "F838",
+      "published_by": "BattleRoom",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/4689987321cd9dfc"
+      ],
+      "publication": "https://x.com/BattleRoom/status/2028271086966903057",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Dominic Vogel's Seattle Regional 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F834.txt",
+      "vgcpastes_id": "F834",
+      "published_by": "exdominic",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/041f202618d6fe10"
+      ],
+      "publication": "https://x.com/exdominic/status/2028270989549936729?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's Seattle Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F823.txt",
+      "vgcpastes_id": "F823",
+      "published_by": "isastarter",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/4df2cc03aa7d83cf"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Michael's Seattle Regional 2026 Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F821.txt",
+      "vgcpastes_id": "F821",
+      "published_by": "eternalsnowman",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/8aae9e06f7188253"
+      ],
+      "publication": "https://x.com/eternalsnowman/status/2028227729271984446?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sunoru's Seattle Regional 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F819.txt",
+      "vgcpastes_id": "F819",
+      "published_by": "sunoru_sidw",
+      "event": "Seattle Regional 2026",
+      "source_links": [
+        "https://pokepast.es/c6956f88198e69e8"
+      ],
+      "publication": "https://x.com/sunoru_sidw/status/2028727444891451890?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's EUIC 2026 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F804.txt",
+      "vgcpastes_id": "F804",
+      "published_by": "isastarter",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/0fbc1b19a712e6e4"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NJ11's Toronto Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F803.txt",
+      "vgcpastes_id": "F803",
+      "published_by": "isastarter",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/3d7c8da6641d6058"
+      ],
+      "publication": "https://x.com/isastarter/status/2028376094223786427?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "agnivgc's Showdown Ladder Peak 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F802.txt",
+      "vgcpastes_id": "F802",
+      "published_by": "agnivgc",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/3996c0fb002ec25b"
+      ],
+      "publication": "https://x.com/agnivgc/status/2029006691443114007?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Radiant's Showdown Ladder Peak 7th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F801.txt",
+      "vgcpastes_id": "F801",
+      "published_by": "radiantwf",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/1af0302dadb7c7b8"
+      ],
+      "publication": "https://x.com/radiantwf/status/2029379443425243336?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "DaWoblefet's Grand Challenge V 2026 19th Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F799.txt",
+      "vgcpastes_id": "F799",
+      "published_by": "dawoblefet",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/173bd582f57b1cac"
+      ],
+      "publication": "https://x.com/dawoblefet/status/2025749893927555164?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "eeveeiynn's Grand Challenge V 2026 52nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F796.txt",
+      "vgcpastes_id": "F796",
+      "published_by": "eeveeiynn",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/62a70b8bb88fc17f"
+      ],
+      "publication": "https://x.com/eeveeiynn/status/2025747369258578041?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "ksunfr's Grand Challenge V Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F793.txt",
+      "vgcpastes_id": "F793",
+      "published_by": "ksunfr",
+      "event": "Grand Challenge V 2026",
+      "source_links": [
+        "https://pokepast.es/737591978fd84a67"
+      ],
+      "publication": "https://x.com/ksunfr/status/2025761117247508677?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Cicciott's EUIC 2026 Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F790.txt",
+      "vgcpastes_id": "F790",
+      "published_by": "pero_francesco",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/81f5e0a976b452cc"
+      ],
+      "publication": "https://x.com/pero_francesco/status/2023793453927182765",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Finabas' EUIC 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F774.txt",
+      "vgcpastes_id": "F774",
+      "published_by": "1finabas",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/78867d8e2714c5b7"
+      ],
+      "publication": "https://x.com/1finabas/status/2023143721915633984?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Slushi2k's EUIC 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F766.txt",
+      "vgcpastes_id": "F766",
+      "published_by": "slushi2k",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/3e60da3dbc3f9f78"
+      ],
+      "publication": "https://x.com/slushi2k/status/2025692348773196257?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sit-in's EUIC 2026 Top 256 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F758.txt",
+      "vgcpastes_id": "F758",
+      "published_by": "sylve_nine",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/23cb6ce07c8c172f"
+      ],
+      "publication": "https://x.com/sylve_nine/status/2022734490725158947?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "breloom3912's EUIC 2026 Top 256 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F757.txt",
+      "vgcpastes_id": "F757",
+      "published_by": "breloom3912",
+      "event": "EUIC 2026",
+      "source_links": [
+        "https://pokepast.es/9e9eb1555c744e94"
+      ],
+      "publication": "https://x.com/breloom3912/status/2023359056371429491?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's EUIC 2026 (Seniors) Top 10 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F747.txt",
+      "vgcpastes_id": "F747",
+      "published_by": "conner138382472",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/8629b4ab9ef57f01"
+      ],
+      "publication": "https://x.com/conner138382472/status/2026070926932992505?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "zacmoretos' EUIC 2026 (Seniors) Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F746.txt",
+      "vgcpastes_id": "F746",
+      "published_by": "zacmoretos",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/ac301a86ac59a558"
+      ],
+      "publication": "https://x.com/zacmoretos/status/2023959078448296397?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "sian0230's EUIC 2026 (Seniors) Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F745.txt",
+      "vgcpastes_id": "F745",
+      "published_by": "sian0230",
+      "event": "EUIC 2026 (Seniors)",
+      "source_links": [
+        "https://pokepast.es/0f6f5b873a71f024"
+      ],
+      "publication": "https://x.com/sian0230/status/2022698471388778832?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BigFrogStatus' Showdown Ladder Peak 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F744.txt",
+      "vgcpastes_id": "F744",
+      "published_by": "hiscribble",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/22ca4de96ee15970"
+      ],
+      "publication": "https://x.com/hiscribble/status/2026635167025012842?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Drew Bliss' Sydney Regional 2026 Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F736.txt",
+      "vgcpastes_id": "F736",
+      "published_by": "clearmomdotcom",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/aa28ccfa7ecf7c70"
+      ],
+      "publication": "https://x.com/clearmomdotcom/status/2020398248478011740?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Tin Tin Nguyen's Sydney Regional 2026 Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F727.txt",
+      "vgcpastes_id": "F727",
+      "published_by": "Manual Entry",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/3ee26721d39e44cf"
+      ],
+      "publication": "No Tweet",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Magicalarcher57's Sydney Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F726.txt",
+      "vgcpastes_id": "F726",
+      "published_by": "maggie57alt",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/5cfb84a345cb8f5d"
+      ],
+      "publication": "https://x.com/maggie57alt/status/2021840964688744574?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Lewis & Kiran's Sydney Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F725.txt",
+      "vgcpastes_id": "F725",
+      "published_by": "mevlad552",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/ef97538adf389b2e"
+      ],
+      "publication": "https://x.com/mevlad552/status/2020288960376049685?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "scooteezyvgc's Sydney Regional 2026 Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F724.txt",
+      "vgcpastes_id": "F724",
+      "published_by": "scooteezyvgc",
+      "event": "Sydney Regional 2026",
+      "source_links": [
+        "https://pokepast.es/52278523084f85ed"
+      ],
+      "publication": "https://x.com/scooteezyvgc/status/2020378019026878524?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Arash Ommati's VR February Challenge Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F720.txt",
+      "vgcpastes_id": "F720",
+      "published_by": "Mean_vgc",
+      "event": "VR February Challenge",
+      "source_links": [
+        "https://pokepast.es/ae1a1b3944820a70"
+      ],
+      "publication": "https://x.com/Mean_vgc/status/2022765070346789269",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Wowyang's Gouging Fire Orthworm Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F713.txt",
+      "vgcpastes_id": "F713",
+      "published_by": "wowyang4",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2e956aa8c93a488c"
+      ],
+      "publication": "https://x.com/wowyang4/status/2021561338561224783?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "billtram6's Vietnamese Grassroots Tour Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F709.txt",
+      "vgcpastes_id": "F709",
+      "published_by": "billtram6",
+      "event": "Paldea Last Dance Vietnamese Grassroots",
+      "source_links": [
+        "https://pokepast.es/36c988cfb9391fba"
+      ],
+      "publication": "https://x.com/billtram6/status/2020188252511301776?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "pat_con5's Local Challenge Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F707.txt",
+      "vgcpastes_id": "F707",
+      "published_by": "pat_con5",
+      "event": "Local Challenge",
+      "source_links": [
+        "https://pokepast.es/8ec5a4b1b0d8684e"
+      ],
+      "publication": "https://x.com/pat_con5/status/2020579838403428721?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Michael Anzevino's VR January Challenge #2 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F692.txt",
+      "vgcpastes_id": "F692",
+      "published_by": "michaelanzevin2",
+      "event": "VR January Challenge #2",
+      "source_links": [
+        "https://pokepast.es/d097dc890f98a706"
+      ],
+      "publication": "https://x.com/michaelanzevin2/status/2018002003528441964",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Brian's Peak 4th Place Ladder Wellspring Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F689.txt",
+      "vgcpastes_id": "F689",
+      "published_by": "playmakeryoum",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/5f5d10457d6a3a72"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2018839165937516768?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Brian's Peak 4th Place Ladder Urshifu Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F688.txt",
+      "vgcpastes_id": "F688",
+      "published_by": "playmakeryoum",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/3436d6ef1809e878"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2018839165937516768?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Guilherme Schilling's Auckland SPE 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F646.txt",
+      "vgcpastes_id": "F646",
+      "published_by": "gmanz02",
+      "event": "Auckland SPE 2026",
+      "source_links": [
+        "https://pokepast.es/9c220a98eceb681b"
+      ],
+      "publication": "https://x.com/gmanz02/status/2015548618082811944",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Darth_AaronVGC's SmogonVGC Fall Seasonal Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F639.txt",
+      "vgcpastes_id": "F639",
+      "published_by": "Darth_AaronVGC",
+      "event": "SmogonVGC Fall Seasonal",
+      "source_links": [
+        "https://pokepast.es/78de211f5eea4825"
+      ],
+      "publication": "https://x.com/Darth_AaronVGC/status/2015417248043934008?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kylan Van Severen's Toronto Regional 2026 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F633.txt",
+      "vgcpastes_id": "F633",
+      "published_by": "PizzaGreedent",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/7c8787b8f6e13b29"
+      ],
+      "publication": "https://x.com/PizzaGreedent/status/2014161132689199310",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Norah Bowman's Toronto Regional 2026 Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F624.txt",
+      "vgcpastes_id": "F624",
+      "published_by": "ShadowPuppyVGC",
+      "event": "Toronto Regional 2026",
+      "source_links": [
+        "https://pokepast.es/d491fa2819a862a1"
+      ],
+      "publication": "https://x.com/ShadowPuppyVGC/status/2014519776689668328",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kosta Daidimos' Toronto Regional 2026 Top 32 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F623.txt",
+      "vgcpastes_id": "F623",
+      "published_by": "Manual Entry",
+      "event": "Toronto Regioanl 2026",
+      "source_links": [
+        "https://pokepast.es/b416a5b686528172"
+      ],
+      "publication": "https://x.com/TheGreekKoala",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "SableyeVGC's Baxcalibur Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F619.txt",
+      "vgcpastes_id": "F619",
+      "published_by": "Manual Entry",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/fec5544732053b4b"
+      ],
+      "publication": "https://x.com/SableyeVGC",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AldrichYan's Snow-Sand-Dozogiri Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F605.txt",
+      "vgcpastes_id": "F605",
+      "published_by": "aldrichyan",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/61dbc4fbe5dc0896"
+      ],
+      "publication": "https://x.com/aldrichyan/status/2014938855422755089?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Thiagol's 2026 Grand Challenge IV 1st Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F602.txt",
+      "vgcpastes_id": "F602",
+      "published_by": "vovomaxben10",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/b75fd1c43b0e12b6"
+      ],
+      "publication": "https://x.com/vovomaxben10/status/2010527803192836209",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "mev lad's 2026 Grand Challenge IV 2nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F600.txt",
+      "vgcpastes_id": "F600",
+      "published_by": "mevlad552",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/2c38edde48730ef4"
+      ],
+      "publication": "https://x.com/mevlad552/status/2011026299205402983?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "th3nd_vg's 2026 Grand Challenge IV Peak 133rd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F595.txt",
+      "vgcpastes_id": "F595",
+      "published_by": "th3nd_vg",
+      "event": "2026 Grand Challenge IV",
+      "source_links": [
+        "https://pokepast.es/6dd22a217bfd421d"
+      ],
+      "publication": "https://x.com/th3nd_vg/status/2010516302352580666?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "playmakeryoum's Porygon-2 Ursaluna Tailroom Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F591.txt",
+      "vgcpastes_id": "F591",
+      "published_by": "playmakeryoum",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/42652d8ce2d5961d"
+      ],
+      "publication": "https://x.com/playmakeryoum/status/2011964688641217015?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Volcarona Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F582.txt",
+      "vgcpastes_id": "F582",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f2b7d99efda5192a"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Entei Raging Bolt HO Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F580.txt",
+      "vgcpastes_id": "F580",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2e1f951244629aa1"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Articuno Heatran Snow Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F575.txt",
+      "vgcpastes_id": "F575",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/a9a2dae778752ce4"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Conner's Flutter Harc Moltres Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F573.txt",
+      "vgcpastes_id": "F573",
+      "published_by": "conner138382472",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/aaebe48a7ef2fdda"
+      ],
+      "publication": "https://x.com/conner138382472/status/2007241420923646249?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "billtram6's Showdown Ladder Bo3 Peak Top 200 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F560.txt",
+      "vgcpastes_id": "F560",
+      "published_by": "billtram6",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/d8653efbdab0648e"
+      ],
+      "publication": "https://x.com/billtram6/status/2003440226883318263?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Yeetawheat's SD Ladder Top 500 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F535.txt",
+      "vgcpastes_id": "F535",
+      "published_by": "Manual Entry",
+      "event": "Showdown Ladder",
+      "source_links": [
+        "https://pokepast.es/ff87f8b559b57dc8"
+      ],
+      "publication": "Discord Submission",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Diego Gutiérrez's EUIC 2024 Top 8 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F510.txt",
+      "vgcpastes_id": "F510",
+      "published_by": "skypillarvg",
+      "event": "EUIC 2024",
+      "source_links": [
+        "https://pokepast.es/dadd27ce4fd539d8"
+      ],
+      "publication": "https://x.com/skypillarvg/status/1996728377638617542?s=46",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Dimsunlight's Archaludon Sinistcha Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F464.txt",
+      "vgcpastes_id": "F464",
+      "published_by": "dimsunlight",
+      "event": "Orlando Regionals",
+      "source_links": [
+        "https://pokepast.es/630f8b274c5d8f94"
+      ],
+      "publication": "https://twitter.com/dimsunlight/status/1779994647646888051?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "soonftw's Protosynthesis Sun Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F460.txt",
+      "vgcpastes_id": "F460",
+      "published_by": "soonftw",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/b82c61134636f3b1"
+      ],
+      "publication": "https://x.com/soonftw/status/1784686217964986534?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Kaguya's Bombirdier Hydrapple Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F458.txt",
+      "vgcpastes_id": "F458",
+      "published_by": "kaguyafalls",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/4eded308240fe9fd"
+      ],
+      "publication": "https://twitter.com/kaguyafalls/status/1782126433579479064?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "venicevgc's Kaosiung Side Event Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F448.txt",
+      "vgcpastes_id": "F448",
+      "published_by": "venicevgc",
+      "event": "Kaohsiung Side Event",
+      "source_links": [
+        "https://pokepast.es/952534b4f39999e3"
+      ],
+      "publication": "https://twitter.com/venicevgc/status/1768191012877541669?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "MoxieBoosted's Pikachu Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F446.txt",
+      "vgcpastes_id": "F446",
+      "published_by": "MoxieBoosted",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/bd8614dc28516a83"
+      ],
+      "publication": "https://youtu.be/p73yVjU-8Us?si=Sb00_XIrNSuWhOIB",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Aure's Wartortle Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F445.txt",
+      "vgcpastes_id": "F445",
+      "published_by": "foxbalthier",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f21fbecd500c8d68"
+      ],
+      "publication": "https://twitter.com/foxbalthier/status/1767201386339443058",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Aure's Primarina Bloodmoon Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F444.txt",
+      "vgcpastes_id": "F444",
+      "published_by": "foxbalthier",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/18b663c383901c17"
+      ],
+      "publication": "https://twitter.com/foxbalthier/status/1768091532094009658",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "venicevgc's Kaohsiung Side Event Runner Up Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F440.txt",
+      "vgcpastes_id": "F440",
+      "published_by": "venicevgc",
+      "event": "Kaohsiung Side Event",
+      "source_links": [
+        "https://pokepast.es/1b2e86ad829a3786"
+      ],
+      "publication": "https://twitter.com/venicevgc/status/1767031444936011972?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "TomH's BrookLAN Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F436.txt",
+      "vgcpastes_id": "F436",
+      "published_by": "tomhayden27",
+      "event": "BrookLAN",
+      "source_links": [
+        "https://pokepast.es/081cb564f11ad856"
+      ],
+      "publication": "https://twitter.com/tomhayden27/status/1766973884513857917?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "l0y's Toxapex Rain Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F391.txt",
+      "vgcpastes_id": "F391",
+      "published_by": "Manual Entry",
+      "event": "Discord",
+      "source_links": [
+        "https://pokepast.es/9f6fd6c8194e7a65"
+      ],
+      "publication": "Discord Submission",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "teru's Ting-Lu Porygon2 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F387.txt",
+      "vgcpastes_id": "F387",
+      "published_by": "terupoke9",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/2ea2e71ae33995dc"
+      ],
+      "publication": "https://twitter.com/terupoke9/status/1762092202279436555?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ssaancheez's Valladolid MSS Top 4 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F355.txt",
+      "vgcpastes_id": "F355",
+      "published_by": "ssaancheez",
+      "event": "Valladolid MSS",
+      "source_links": [
+        "https://pokepast.es/482a4007aac56889"
+      ],
+      "publication": "https://twitter.com/ssaancheez/status/1759312612364370258?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AndyBakes' Gouging Fire Corviknight Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F346.txt",
+      "vgcpastes_id": "F346",
+      "published_by": "andybakesyt",
+      "event": "Team Report",
+      "source_links": [
+        "https://pokepast.es/710f75a2e2205963"
+      ],
+      "publication": "https://twitter.com/andybakesyt/status/1758241221233803541?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "BravadoVGC's Melbourne Regionals Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F310.txt",
+      "vgcpastes_id": "F310",
+      "published_by": "that_bravado",
+      "event": "Melbourne Regionals",
+      "source_links": [
+        "https://pokepast.es/a1123867fbffef6d"
+      ],
+      "publication": "https://twitter.com/that_bravado/status/1753944479650959408?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Mareeoh8's Melbourne Regionals Seniors Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F309.txt",
+      "vgcpastes_id": "F309",
+      "published_by": "mareeohramsay",
+      "event": "Melbourne Regionals (Seniors)",
+      "source_links": [
+        "https://pokepast.es/3944b7ef263e6779"
+      ],
+      "publication": "https://twitter.com/mareeohramsay/status/1754021396135784589?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Global Challenge I Top 500 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F237.txt",
+      "vgcpastes_id": "F237",
+      "published_by": "ZeBanded",
+      "event": "Global Challenge I",
+      "source_links": [
+        "https://pokepast.es/64dbd6e2a0879b35"
+      ],
+      "publication": "https://twitter.com/ZeBanded/status/1754068261543751947?t=A6Z1fF2JcwhEFpourUxKew&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Plopy's VGC Trainer School Tour Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F214.txt",
+      "vgcpastes_id": "F214",
+      "published_by": "plopy141",
+      "event": "VGC Trainer School Tour",
+      "source_links": [
+        "https://pokepast.es/4edd446ad09dc1da"
+      ],
+      "publication": "https://twitter.com/plopy141/status/1754319342727049521?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "KantoClark's Gloom Muk-Alola Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F206.txt",
+      "vgcpastes_id": "F206",
+      "published_by": "kantoclark",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/c36186aadd0837f9"
+      ],
+      "publication": "https://twitter.com/kantoclark/status/1754212638140014791?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Tommy Tuesdays Tour Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F196.txt",
+      "vgcpastes_id": "F196",
+      "published_by": "zebanded",
+      "event": "Tommy Tuesdays Tour",
+      "source_links": [
+        "https://pokepast.es/cec27cf227b0ee72"
+      ],
+      "publication": "https://twitter.com/zebanded/status/1751486321783369921?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Nash's Smeargle Bloodmoon Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F194.txt",
+      "vgcpastes_id": "F194",
+      "published_by": "NashVGC",
+      "event": "Video",
+      "source_links": [
+        "https://pokepast.es/b7814aba45a38ee9"
+      ],
+      "publication": "https://twitter.com/NashVGC/status/1751282022633652683?t=HgGWaDtrssjIPzJmqRohcA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "VikxkVGC_'s Priority Spam Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F182.txt",
+      "vgcpastes_id": "F182",
+      "published_by": "vikxkvgc_",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/be904160948da36a"
+      ],
+      "publication": "https://twitter.com/vikxkvgc_/status/1749137689428013403?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Rene's MSS Champion Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F166.txt",
+      "vgcpastes_id": "F166",
+      "published_by": "renecuajo_mx",
+      "event": "MSS",
+      "source_links": [
+        "https://pokepast.es/4b64d712907d6c4f"
+      ],
+      "publication": "https://twitter.com/renecuajo_mx/status/1746940266743730347?t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "LookItUp's Portland Regionals Top 16 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F135.txt",
+      "vgcpastes_id": "F135",
+      "published_by": "LookItUpGamer",
+      "event": "Portland Regionals",
+      "source_links": [
+        "https://pokepast.es/f3d8ff1656fb573b"
+      ],
+      "publication": "https://twitter.com/LookItUpGamer/status/1744107440155840994",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "ScrletBelvedere's Portland Regionals Top 128 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F130.txt",
+      "vgcpastes_id": "F130",
+      "published_by": "ScrletBelvedere",
+      "event": "Portland Regionals",
+      "source_links": [
+        "https://pokepast.es/86075a8c3c4ca161"
+      ],
+      "publication": "https://twitter.com/ScrletBelvedere/status/1751666805121466870?t=3ClBrCyLvf1U9ig5H7SIRA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "FloristtheBudew's Kingdra Scrafty Rain Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F118.txt",
+      "vgcpastes_id": "F118",
+      "published_by": "FloristtheBudew",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/13b0f9f3f64475b8"
+      ],
+      "publication": "https://twitter.com/FloristtheBudew/status/1745412507467182255",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Ze Banded's Bruxish Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F116.txt",
+      "vgcpastes_id": "F116",
+      "published_by": "ZeBanded",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/7ad37591051214da"
+      ],
+      "publication": "https://twitter.com/ZeBanded/status/1744764103711924380?t=Xt5zxAbTqXzW2GXxKrrfkA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Archaludon Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F115.txt",
+      "vgcpastes_id": "F115",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/6f3b2d63b394a1a7"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1744663370362482774?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "NikyuAlex's Dondozo-Perish Song Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F110.txt",
+      "vgcpastes_id": "F110",
+      "published_by": "NikyuAlex",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/952020a4921eff71"
+      ],
+      "publication": "https://twitter.com/NikyuAlex/status/1744070522999087479?t=IJe5ny99PbprKOTlNIgexw&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "LittlerootLessons' Plusle + Minun Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F87.txt",
+      "vgcpastes_id": "F87",
+      "published_by": "LRLessons",
+      "event": "Youtube",
+      "source_links": [
+        "https://pokepast.es/8bcf60421ecdabd0"
+      ],
+      "publication": "https://www.youtube.com/watch?v=PWmGFXUC_vo",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Lando-I Balance Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F76.txt",
+      "vgcpastes_id": "F76",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/c21ad12bde126d38"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1743037219248406714?t=c4deRa-QUQC8pVHSQfJTzA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "bsmiffy's Dragonite-Chien Pao Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F74.txt",
+      "vgcpastes_id": "F74",
+      "published_by": "vgccorner",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/3510fba91f724751"
+      ],
+      "publication": "https://twitter.com/vgccorner/status/1743037219248406714?t=c4deRa-QUQC8pVHSQfJTzA&s=19",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "Chaldavgc's Gouging Fire Trick Room Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F63.txt",
+      "vgcpastes_id": "F63",
+      "published_by": "Chaldavgc",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/f4ec0999069821ff"
+      ],
+      "publication": "https://twitter.com/Chaldavgc/status/1742425609421431254?s=20",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "TomH's Pomelo Late Night Practice Tour Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F51.txt",
+      "vgcpastes_id": "F51",
+      "published_by": "TomHayden27",
+      "event": "Pomelo Late Night Practice Tour",
+      "source_links": [
+        "https://pokepast.es/773ff3df2a5c6125"
+      ],
+      "publication": "https://twitter.com/TomHayden27/status/1741672845015392330",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "AmazeMaker's Ladder Tour 2nd Place Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F43.txt",
+      "vgcpastes_id": "F43",
+      "published_by": "AmazeMaker",
+      "event": "Ladder Tour",
+      "source_links": [
+        "https://pokepast.es/5044420b16175a8a"
+      ],
+      "publication": "https://twitter.com/AmazeMaker/status/1740803622756372565",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "w1ll0ww1sp_'s Tommy Tuesdays Christmas Tour Top 64 Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F14.txt",
+      "vgcpastes_id": "F14",
+      "published_by": "w1ll0ww1sp_",
+      "event": "Tommy Tuesdays Christmas Tour",
+      "source_links": [
+        "https://pokepast.es/14b72f496946ea31"
+      ],
+      "publication": "https://twitter.com/w1ll0ww1sp_/status/1740244345046102278?s=46&t=WmXEnVa3rTSw0P9A0n6S3Q",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
+    },
+    {
+      "title": "florianVGC's Latias Team",
+      "file": "data/team_pools/gen9vgc2026regf/curated/F1.txt",
+      "vgcpastes_id": "F1",
+      "published_by": "florianVGC",
+      "event": "Tweet",
+      "source_links": [
+        "https://pokepast.es/57c509e9518cca41"
+      ],
+      "publication": "https://twitter.com/florianVGC/status/1739790803466121401",
+      "source_page": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/edit#gid=1377377337",
+      "subset": "curated"
     }
   ],
   "unsupported": [
@@ -7651,6 +10251,6 @@
       ]
     }
   ],
-  "last_extended_at": "2026-11-22T16:38:10+00:00",
+  "last_extended_at": "2026-11-28T21:39:16.075969+00:00",
   "published_team_index": "https://docs.google.com/spreadsheets/d/1nHEcS0r55JFVlC6EBX5zLgjwdnXTC9KOJnxIkduAs6Y/view"
 }

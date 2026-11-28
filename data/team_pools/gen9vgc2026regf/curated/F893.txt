@@ -1,0 +1,71 @@
+Corviknight (F) @ Rocky Helmet
+Ability: Mirror Armor
+Level: 50
+Shiny: Yes
+Tera Type: Dragon
+EVs: 204 HP / 4 Atk / 148 Def / 76 SpD / 76 Spe
+Impish Nature
+- Iron Defense
+- Iron Head
+- Body Press
+- Roost
+
+Flutter Mane @ Choice Specs
+Ability: Protosynthesis
+Level: 50
+Shiny: Yes
+Tera Type: Fairy
+EVs: 116 HP / 124 Def / 60 SpA / 4 SpD / 204 Spe
+Timid Nature
+IVs: 0 Atk
+- Dazzling Gleam
+- Shadow Ball
+- Moonblast
+- Perish Song
+
+Gouging Fire @ Booster Energy
+Ability: Protosynthesis
+Level: 50
+Tera Type: Fairy
+EVs: 220 HP / 4 Atk / 108 Def / 108 SpD / 68 Spe
+Impish Nature
+- Heat Crash
+- Breaking Swipe
+- Burning Bulwark
+- Morning Sun
+
+Raging Bolt @ Assault Vest
+Ability: Protosynthesis
+Level: 50
+Tera Type: Fairy
+EVs: 196 HP / 172 Def / 100 SpA / 4 SpD / 36 Spe
+Modest Nature
+IVs: 20 Atk
+- Electroweb
+- Draco Meteor
+- Thunderclap
+- Snarl
+
+Ting-Lu @ Ability Shield
+Ability: Vessel of Ruin
+Level: 50
+Shiny: Yes
+Tera Type: Poison
+EVs: 212 HP / 44 Def / 252 SpD
+Impish Nature
+- Ruination
+- Earthquake
+- Protect
+- Whirlwind
+
+Weezing-Galar (F) @ Sitrus Berry
+Ability: Neutralizing Gas
+Level: 50
+Shiny: Yes
+Tera Type: Flying
+EVs: 252 HP / 100 Def / 156 SpD
+Impish Nature
+- Poison Gas
+- Play Rough
+- Protect
+- Taunt

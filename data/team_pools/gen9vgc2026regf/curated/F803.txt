@@ -1,0 +1,72 @@
+Amoonguss @ Rocky Helmet
+Ability: Regenerator
+Level: 50
+Shiny: Yes
+Tera Type: Fire
+EVs: 236 HP / 156 Def / 116 SpD
+Bold Nature
+IVs: 0 Atk / 27 Spe
+- Protect
+- Sludge Bomb
+- Spore
+- Rage Powder
+
+Incineroar @ Assault Vest
+Ability: Intimidate
+Level: 50
+Shiny: Yes
+Tera Type: Grass
+EVs: 252 HP / 116 Atk / 20 Def / 108 SpD / 12 Spe
+Adamant Nature
+- Fake Out
+- Flare Blitz
+- U-turn
+- Knock Off
+
+Ursaluna @ Flame Orb
+Ability: Guts
+Level: 50
+Shiny: Yes
+Tera Type: Ghost
+EVs: 140 HP / 252 Atk / 4 Def / 76 SpD / 36 Spe
+Adamant Nature
+- Headlong Rush
+- Earthquake
+- Protect
+- Facade
+
+Urshifu-Rapid-Strike @ Mystic Water
+Ability: Unseen Fist
+Level: 50
+Tera Type: Steel
+EVs: 12 HP / 156 Atk / 4 Def / 156 SpD / 180 Spe
+Adamant Nature
+- Detect
+- Close Combat
+- Surging Strikes
+- Aqua Jet
+
+Flutter Mane @ Choice Specs
+Ability: Protosynthesis
+Level: 50
+Shiny: Yes
+Tera Type: Fairy
+EVs: 100 HP / 60 Def / 212 SpA / 4 SpD / 132 Spe
+Timid Nature
+IVs: 0 Atk
+- Shadow Ball
+- Power Gem
+- Dazzling Gleam
+- Moonblast
+
+Cresselia @ Safety Goggles
+Ability: Levitate
+Level: 50
+Tera Type: Steel
+EVs: 236 HP / 156 Def / 4 SpA / 108 SpD / 4 Spe
+Bold Nature
+IVs: 0 Atk
+- Icy Wind
+- Trick Room
+- Lunar Blessing
+- Psychic

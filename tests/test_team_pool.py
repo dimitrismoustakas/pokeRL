@@ -15,7 +15,7 @@ def test_checked_in_team_pool_manifest_loads() -> None:
 
     pool = load_team_pool(manifest_path, subset="pool", seed=0)
 
-    assert pool.size == len({entry.packed_team for entry in pool.entries}) == 170
+    assert pool.size == len({entry.packed_team for entry in pool.entries}) == 270
     assert {
         int(pokemon.split("|")[10])
         for entry in pool.entries

@@ -1,0 +1,68 @@
+Amoonguss (F) @ Sitrus Berry
+Ability: Regenerator
+Level: 50
+Tera Type: Water
+EVs: 244 HP / 236 Def / 28 SpD
+Bold Nature
+IVs: 0 Atk / 26 Spe
+- Spore
+- Rage Powder
+- Pollen Puff
+- Protect
+
+Ursaluna @ Flame Orb
+Ability: Guts
+Level: 50
+Tera Type: Ghost
+EVs: 228 HP / 236 Atk / 4 Def / 4 SpD / 36 Spe
+Adamant Nature
+- Facade
+- Earthquake
+- Headlong Rush
+- Protect
+
+Raging Bolt @ Assault Vest
+Ability: Protosynthesis
+Level: 50
+Tera Type: Fairy
+EVs: 100 HP / 4 Def / 148 SpA / 4 SpD / 252 Spe
+Timid Nature
+IVs: 20 Atk
+- Draco Meteor
+- Electroweb
+- Thunderclap
+- Thunderbolt
+
+Bronzong @ Leftovers
+Ability: Levitate
+Level: 50
+Tera Type: Fire
+EVs: 252 HP / 188 Def / 68 SpD
+Relaxed Nature
+IVs: 13 SpA / 0 Spe
+- Iron Defense
+- Body Press
+- Trick Room
+- Gyro Ball
+
+Incineroar @ Safety Goggles
+Ability: Intimidate
+Level: 50
+Tera Type: Flying
+EVs: 244 HP / 4 Atk / 4 Def / 76 SpD / 180 Spe
+Careful Nature
+- Fake Out
+- Flare Blitz
+- Knock Off
+- Parting Shot
+
+Ogerpon-Wellspring @ Wellspring Mask
+Ability: Water Absorb
+Level: 50
+Tera Type: Water
+EVs: 196 HP / 52 Atk / 4 Def / 4 SpD / 252 Spe
+Jolly Nature
+- Ivy Cudgel
+- Encore
+- Spiky Shield
+- Follow Me

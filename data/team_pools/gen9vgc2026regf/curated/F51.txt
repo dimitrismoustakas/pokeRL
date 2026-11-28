@@ -1,0 +1,67 @@
+Rhyperior @ Weakness Policy
+Ability: Solid Rock
+Level: 50
+Tera Type: Rock
+EVs: 252 HP / 252 Atk / 4 SpD
+Adamant Nature
+- Rock Slide
+- Earthquake
+- Rock Wrecker
+- Protect
+
+Rillaboom @ Assault Vest
+Ability: Grassy Surge
+Level: 50
+Tera Type: Fire
+EVs: 220 HP / 116 Atk / 4 Def / 108 SpD / 60 Spe
+Adamant Nature
+- Wood Hammer
+- Grassy Glide
+- U-turn
+- Fake Out
+
+Incineroar @ Aguav Berry
+Ability: Intimidate
+Level: 50
+Tera Type: Grass
+EVs: 252 HP / 4 Atk / 76 Def / 124 SpD / 52 Spe
+Impish Nature
+- Fake Out
+- Flare Blitz
+- Parting Shot
+- Knock Off
+
+Palafin @ Clear Amulet
+Ability: Zero to Hero
+Level: 50
+Tera Type: Water
+EVs: 252 Atk / 4 SpD / 252 Spe
+Jolly Nature
+- Wave Crash
+- Haze
+- Ice Punch
+- Protect
+
+Bronzong @ Safety Goggles
+Ability: Levitate
+Level: 50
+Tera Type: Steel
+EVs: 252 HP / 4 Atk / 252 SpD
+Sassy Nature
+IVs: 0 Spe
+- Bulldoze
+- Trick Room
+- Protect
+- Gyro Ball
+
+Vivillon @ Focus Sash
+Ability: Friend Guard
+Level: 50
+Tera Type: Bug
+EVs: 252 HP / 4 SpA / 252 Spe
+Timid Nature
+IVs: 0 Atk
+- Rage Powder
+- Tailwind
+- Air Slash
+- Sleep Powder
