@@ -38,7 +38,7 @@ class ModelConfig:
 
 @dataclass
 class TrainingConfig:
-    num_envs: int = 16
+    num_envs: int = 576
 
     # PPO
     optimizer_name: str = "adam"
@@ -70,7 +70,7 @@ class TrainingConfig:
     diagnose_memory_gradients: bool = False
 
     # Batching
-    rollout_steps: int = 128
+    rollout_steps: int = 16
     num_epochs: int = 4
     num_minibatches: int = 4
     bptt_chunk_steps: int | None = None

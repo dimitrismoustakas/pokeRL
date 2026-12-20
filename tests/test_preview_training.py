@@ -134,7 +134,7 @@ def _joint_rollout(
     return batch
 
 
-def test_joint_update_pairs_preview_shards_with_battle_optimizer_steps() -> None:
+def test_joint_update_steps_once_per_epoch_across_preview_and_battle_shards() -> None:
     torch.manual_seed(13)
     agent = _JointAgent()
     trainer = PPOTrainer(
@@ -162,8 +162,8 @@ def test_joint_update_pairs_preview_shards_with_battle_optimizer_steps() -> None
         },
     )
     assert all(training for _size, training, _kwargs in agent.preview_calls[1:])
-    assert metrics["ppo_optimizer_steps"] == 4.0
-    assert metrics["team_preview_joint_optimizer_steps"] == 4.0
+    assert metrics["ppo_optimizer_steps"] == 2.0
+    assert metrics["team_preview_joint_optimizer_steps"] == 2.0
     assert np.isfinite(metrics["global_grad_norm_pre_clip_mean"])
     assert (
         metrics["global_grad_norm_pre_clip_max"]
@@ -179,7 +179,7 @@ def test_joint_update_pairs_preview_shards_with_battle_optimizer_steps() -> None
     optimizer_steps = {
         int(state["step"].item()) for state in trainer.optimizer.state.values()
     }
-    assert optimizer_steps == {4}
+    assert optimizer_steps == {2}
 
 
 def test_joint_loss_gives_every_battle_and_preview_decision_equal_weight() -> None:
@@ -208,21 +208,18 @@ def test_joint_loss_gives_every_battle_and_preview_decision_equal_weight() -> No
         num_envs=3,
         preview_count=2,
     )
-    captured_losses: list[float] = []
-
-    def capture_step(loss: torch.Tensor) -> bool:
-        captured_losses.append(float(loss.detach()))
-        return True
-
-    trainer._apply_update_step = capture_step
-    trainer.update(batch)
-
-    # With an unchanged policy the actor loss is -advantage. Joint
-    # normalization makes the sum over all five decisions zero. The common
-    # M / (B + P) scale therefore makes the two unequal 3/2 shards sum to zero;
-    # averaging each shard independently would overweight the smaller shard.
-    assert len(captured_losses) == 2
-    assert sum(captured_losses) == pytest.approx(0.0, abs=1e-6)
+    # A split into three and two decisions must match one full backward pass.
+    full = PPOTrainer(
+        copy.deepcopy(agent), copy.copy(trainer.config), torch.device("cpu")
+    )
+    full.config.num_minibatches = 1
+    expected = full.update(batch)
+    actual = trainer.update(batch)
+    assert actual["global_grad_norm_pre_clip_mean"] == pytest.approx(
+        expected["global_grad_norm_pre_clip_mean"], abs=1e-6
+    )
+    for split, whole in zip(agent.parameters(), full.agent.parameters(), strict=True):
+        torch.testing.assert_close(split.grad, whole.grad)
 
 
 def test_exact_preview_kl_handles_masked_behavior_actions() -> None:
@@ -275,7 +272,7 @@ def test_nonfinite_preview_loss_cannot_apply_a_battle_only_step() -> None:
     preview.returns[0] = torch.nan
     initial_parameters = copy.deepcopy(agent.state_dict())
 
-    with pytest.raises(RuntimeError, match="skipped every minibatch"):
+    with pytest.raises(FloatingPointError, match="Non-finite PPO loss"):
         trainer.update(batch)
 
     assert trainer.optimizer.state == {}

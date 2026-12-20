@@ -143,13 +143,9 @@ def test_zero_decay_adamw_matches_one_adam_step_exactly_on_cpu() -> None:
     )
     features = torch.tensor([[0.5, -1.0], [1.25, 0.75]])
 
-    assert (
-        adam._apply_update_step(adam.agent.linear(features).square().sum()) is not None
-    )
-    assert (
-        adamw._apply_update_step(adamw.agent.linear(features).square().sum())
-        is not None
-    )
+    for trainer in (adam, adamw):
+        trainer.agent.linear(features).square().sum().backward()
+        trainer.optimizer.step()
 
     for adam_param, adamw_param in zip(
         adam.agent.parameters(),
@@ -174,7 +170,8 @@ def test_trainer_checkpoint_roundtrips(tmp_path, saved_family) -> None:
         torch.device("cpu"),
     )
     loss = trainer.agent.linear(torch.tensor([[0.5, -1.0]])).square().sum()
-    assert trainer._apply_update_step(loss)
+    loss.backward()
+    trainer.optimizer.step()
     trainer.global_step = 123
     trainer.completed_updates = 7
     checkpoint_path = tmp_path / "trainer.pt"

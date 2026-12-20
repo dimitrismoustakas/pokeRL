@@ -247,7 +247,7 @@ def parse_args() -> argparse.Namespace:
         "--num-minibatches",
         type=int,
         default=None,
-        help="Override PPO minibatches per update.",
+        help="Split each PPO epoch into this many minibatches for one accumulated optimizer step.",
     )
     parser.add_argument(
         "--bptt-chunk-steps",
