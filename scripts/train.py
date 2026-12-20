@@ -330,7 +330,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--league-sampler",
         choices=("random", "balanced"),
-        help="Draw opponents randomly or balance assignments against their PFSP weights.",
+        help=(
+            "Random draws use the full archive and prefer the last 100 updates "
+            "for the second group. Balanced draws track PFSP weights across groups."
+        ),
     )
     parser.add_argument(
         "--league-pfsp-exponent",

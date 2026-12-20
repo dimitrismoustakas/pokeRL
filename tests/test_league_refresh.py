@@ -227,13 +227,19 @@ def test_hard_pfsp_distribution_has_uniform_floor_and_compact_summary() -> None:
     assert 1.0 <= compact["first_draw_effective_support"] <= 3.0
 
 
-def test_group_sampling_is_distinct_when_archive_allows_it() -> None:
+def test_second_group_draws_a_distinct_recent_opponent_when_available() -> None:
     paths = ["step_a.pt", "step_b.pt", "step_c.pt"]
     league = _league_state_stub(paths, config=TrainingConfig(), seed=13)
 
+    # At rollout 102 only the snapshot from update 2 is within 100 updates.
+    first_draws = set()
     for _ in range(50):
-        sampled = league.sample_checkpoint_paths(2)
-        assert len(sampled) == len(set(sampled)) == 2
+        first, second = league.sample_checkpoint_paths(2, update=101)
+        first_draws.add(first)
+        assert first != second
+        if first != paths[2]:
+            assert second == paths[2]
+    assert first_draws == set(paths)
 
     single = _league_state_stub(["only.pt"], config=TrainingConfig(), seed=13)
     assert single.sample_checkpoint_paths(2) == ["only.pt", "only.pt"]

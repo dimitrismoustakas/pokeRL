@@ -1271,8 +1271,16 @@ class League:
         # First exhaust a weighted-without-replacement draw, guaranteeing
         # distinct opponent groups whenever the archive is large enough.
         unique_draws = min(count, len(available_paths))
-        for _ in range(unique_draws):
-            index = self._weighted_index(available_weights)
+        for group in range(unique_draws):
+            start = 0
+            if group == 1:
+                # Snapshots are chronological. Prefer an unused opponent aged
+                # 1–100 updates at the next rollout for the second group.
+                for i, path in enumerate(available_paths):
+                    if update - self._members[path].created_update < 100:
+                        start = i
+                        break
+            index = start + self._weighted_index(available_weights[start:])
             sampled.append(available_paths.pop(index))
             available_weights.pop(index)
 
