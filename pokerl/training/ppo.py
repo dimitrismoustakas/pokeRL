@@ -305,6 +305,10 @@ class PPOTrainer:
         obs_seq = batch.obs
         actions_seq = batch.actions  # (T, E, 3)
         masks_seq = batch.action_masks
+        # Only the public battle mechanics are fixed across optimizer steps.
+        matchups = self.agent.action_head.rollout_matchups(
+            obs_seq, masks_seq["can_tera"]
+        )
         old_lp_seq = batch.log_probs  # (T, E)
         adv_seq = adv  # (T, E)
         returns_seq = batch.returns  # (T, E)
@@ -603,6 +607,10 @@ class PPOTrainer:
                         },
                         tera_exploration_prob=batch.tera_exploration_prob,
                         validate_actions=False,
+                        cached_matchups=tuple(
+                            features[start:end, mb_envs].flatten(0, 1)
+                            for features in matchups
+                        ),
                         move_embedding=getattr(
                             getattr(self.agent.spatial, "pokemon_encoder", None),
                             "move_emb",

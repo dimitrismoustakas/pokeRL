@@ -439,7 +439,8 @@ def test_live_request_move_identity_drives_candidate_and_dependent_decisions() -
     )
 
 
-def test_candidate_scores_match_dense_layer_for_moves_switches_and_pass() -> None:
+@pytest.mark.parametrize("sparse", [False, True])
+def test_candidate_scores_match_dense_layer_for_moves_switches_and_pass(sparse) -> None:
     head, board = _head_and_inputs(batch_size=2)
     actor, partner = board["active_reps"].unbind(1)
     opponents = board["opp_active_reps"]
@@ -449,6 +450,11 @@ def test_candidate_scores_match_dense_layer_for_moves_switches_and_pass() -> Non
     matchups = torch.randn(2, ACTIONS_PER_SLOT, head._MATCHUP_FEATURE_DIM)
     moves = torch.randn(2, NUM_MOVES + 1, 12)
     moves[:, -1] = 0
+    legal = None
+    if sparse:
+        legal = torch.zeros(2, ACTIONS_PER_SLOT, dtype=torch.bool)
+        legal[0, [0, 7, SWITCH_OFFSET - 1, SWITCH_OFFSET + 2]] = True
+        legal[1, -1] = True
     _, state = head._score_actions(
         query,
         actor,
@@ -460,6 +466,7 @@ def test_candidate_scores_match_dense_layer_for_moves_switches_and_pass() -> Non
         action_features,
         torch.cat((board["active_reps"], opponents), dim=1),
         torch.zeros(2, SWITCH_OFFSET, 4, 6),
+        legal=legal,
     )
 
     blank = torch.zeros_like(actor).unsqueeze(1)
@@ -483,6 +490,8 @@ def test_candidate_scores_match_dense_layer_for_moves_switches_and_pass() -> Non
         dim=-1,
     )
     expected = head.score[1](head.score[0](dense_input))
+    if sparse:
+        expected = expected[legal]
     torch.testing.assert_close(state.score_hidden, expected)
     weights = torch.randn_like(expected)
     params = (

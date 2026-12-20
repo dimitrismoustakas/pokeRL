@@ -194,6 +194,11 @@ def _capture_head_logits(head: ActionHead):
 
 def test_action_head_inference_optimizations_match_scalar_reference() -> None:
     optimized, inputs = _make_head_and_inputs()
+    joint = inputs["masks"]["joint"]
+    joint[:, 0, 6:17] = False
+    joint[:, 1:, 10:20] = False
+    rows = torch.arange(joint.shape[0])
+    legal = (joint[:, 0], joint[rows, inputs["actions"][:, 0] + 1])
     reference = copy.deepcopy(optimized)
     _install_scalar_effectiveness_reference(reference)
     optimized_logits, optimized_handles = _capture_head_logits(optimized)
@@ -209,30 +214,33 @@ def test_action_head_inference_optimizations_match_scalar_reference() -> None:
             handle.remove()
 
     assert len(optimized_logits) == len(reference_logits) == 3
-    for optimized_value, reference_value in zip(
-        optimized_logits,
-        reference_logits,
-        strict=True,
-    ):
-        assert torch.equal(optimized_value, reference_value)
+    for slot, mask in enumerate(legal):
+        torch.testing.assert_close(optimized_logits[slot][mask], reference_logits[slot])
+    assert torch.equal(optimized_logits[2], reference_logits[2])
     assert torch.equal(optimized_out["actions"], reference_out["actions"])
     assert torch.equal(optimized_out["log_prob"], reference_out["log_prob"])
     assert torch.equal(optimized_out["entropy"], reference_out["entropy"])
 
 
-def test_vectorized_effectiveness_preserves_gradient_enabled_head_gradients() -> None:
-    optimized, inputs = _make_head_and_inputs()
+def test_rollout_matchups_preserve_action_head_gradients() -> None:
+    optimized, inputs = _make_head_and_inputs(batch_size=6)
     reference = copy.deepcopy(optimized)
     _install_scalar_effectiveness_reference(reference)
 
-    optimized_loss = (
-        optimized(**inputs)["log_prob"] + optimized(**inputs)["entropy"]
-    ).sum()
-    reference_loss = (
-        reference(**inputs)["log_prob"] + reference(**inputs)["entropy"]
-    ).sum()
-    optimized_loss.backward()
-    reference_loss.backward()
+    # Store two timesteps with the environments in a different order than the minibatch.
+    def rollout(x):
+        return x.unflatten(0, (2, 3))[:, [1, 2, 0]]
+
+    matchups = optimized.rollout_matchups(
+        {name: rollout(value) for name, value in inputs["battle_obs"].items()},
+        rollout(inputs["masks"]["can_tera"]),
+    )
+    cached = tuple(slot[:, [2, 0, 1]].flatten(0, 1) for slot in matchups)
+    actual = optimized(**inputs, cached_matchups=cached)
+    expected = reference(**inputs)
+    assert torch.equal(actual["log_prob"], expected["log_prob"])
+    (actual["log_prob"] + actual["entropy"]).sum().backward()
+    (expected["log_prob"] + expected["entropy"]).sum().backward()
 
     for (optimized_name, optimized_parameter), (
         reference_name,
@@ -256,7 +264,7 @@ def test_vectorized_effectiveness_preserves_gradient_enabled_head_gradients() ->
         assert torch.equal(optimized_parameter.grad, reference_parameter.grad)
 
 
-def test_reserve_item_projections_are_reused_only_without_gradients() -> None:
+def test_both_slots_share_one_reserve_projection() -> None:
     head, inputs = _make_head_and_inputs()
     counts = {"key": 0, "value": 0}
     handles = [
@@ -270,7 +278,7 @@ def test_reserve_item_projections_are_reused_only_without_gradients() -> None:
     try:
         with torch.enable_grad():
             head(**inputs)
-        assert counts == {"key": 2, "value": 2}
+        assert counts == {"key": 1, "value": 1}
 
         counts.update(key=0, value=0)
         with torch.no_grad():

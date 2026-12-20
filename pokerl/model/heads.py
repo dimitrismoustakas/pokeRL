@@ -78,6 +78,7 @@ class _PublicConsequenceState(NamedTuple):
     target_mechanics: torch.Tensor
     all_logits: dict[str, torch.Tensor] | None
     field_persistence: torch.Tensor | None = None
+    legal_index: torch.Tensor | None = None
 
 
 class MaskedSetAttention(nn.Module):
@@ -148,15 +149,21 @@ class MaskedSetAttention(nn.Module):
         batch_size, _, _ = key_proj.shape
         query_shape = query_proj.shape
         flat_query_proj = query_proj.reshape(batch_size, -1, key_proj.shape[-1])
-        scores = torch.bmm(flat_query_proj, key_proj.transpose(1, 2)) / self.scale
+        scores = torch.bmm(flat_query_proj, key_proj.transpose(1, 2))
+        summaries = self._pool_scores(scores, values, mask)
+        return summaries.reshape(*query_shape[:-1], values.shape[-1])
 
+    def _pool_scores(
+        self, scores: torch.Tensor, values: torch.Tensor, mask: torch.Tensor | None
+    ) -> torch.Tensor:
+        scores = scores / self.scale
         if mask is not None:
             expanded_mask = mask.unsqueeze(1)
             scores = scores.masked_fill(expanded_mask, -torch.inf)
             # Avoid an all--infinity softmax. These rows represent an empty
             # public opponent set and must pool to exactly zero.
             all_items_masked = (mask.sum(dim=1) == mask.shape[1]).view(
-                batch_size,
+                scores.shape[0],
                 1,
                 1,
             )
@@ -166,8 +173,7 @@ class MaskedSetAttention(nn.Module):
         if mask is not None:
             weights = weights.masked_fill(expanded_mask, 0.0)
 
-        summaries = torch.bmm(weights, values)
-        return summaries.reshape(*query_shape[:-1], values.shape[-1])
+        return torch.bmm(weights, values)
 
 
 class _GroupedEmbedding(nn.Embedding):
@@ -488,6 +494,7 @@ class ActionHead(nn.Module):
             torch.Tensor,
         ]
         | None = None,
+        cached_matchups: tuple[torch.Tensor, torch.Tensor] | None = None,
     ) -> dict[str, torch.Tensor]:
         if "joint" not in masks or "can_tera" not in masks:
             raise ValueError("ActionHead expected mask keys {'joint', 'can_tera'}.")
@@ -513,20 +520,9 @@ class ActionHead(nn.Module):
         mask1 = joint_masks[:, FIRST_SLOT_MASK_ROW]
         action_features = self._static_action_features()
         matchup_context = self._matchup_context(battle_obs, batch_size, device)
-        matchup_features_1 = self._candidate_action_features(
-            matchup_context=matchup_context,
-            actor_slot=0,
-            can_tera_slot=can_tera[:, 0],
-            batch_size=batch_size,
-            device=device,
-        )
-        matchup_features_2 = self._candidate_action_features(
-            matchup_context=matchup_context,
-            actor_slot=1,
-            can_tera_slot=can_tera[:, 1],
-            batch_size=batch_size,
-            device=device,
-        )
+        if cached_matchups is None:
+            cached_matchups = self._slot_matchups(matchup_context, can_tera)
+        matchup_features_1, matchup_features_2 = cached_matchups
         move_semantics_1 = self._offered_move_semantics(
             matchup_context,
             actor_slot=0,
@@ -554,22 +550,10 @@ class ActionHead(nn.Module):
         )
 
         base_query1 = self.query1(torch.cat([context, rep1, rep2, opp1, opp2], dim=-1))
-        reserve_item_projections = None
-        if not torch.is_grad_enabled():
-            reserve_item_projections = self.reserve_attention._project_items(
-                opp_team_reps
-            )
-            reserve_summary1 = self.reserve_attention._pool_projected(
-                base_query1,
-                *reserve_item_projections,
-                opp_reserve_mask,
-            )
-        else:
-            reserve_summary1 = self.reserve_attention(
-                base_query1,
-                opp_team_reps,
-                opp_reserve_mask,
-            )
+        reserve_item_projections = self.reserve_attention._project_items(opp_team_reps)
+        reserve_summary1 = self.reserve_attention._pool_projected(
+            base_query1, *reserve_item_projections, opp_reserve_mask
+        )
         query1 = self.query1_fuse(torch.cat([base_query1, reserve_summary1], dim=-1))
         logits1, public_consequence_state_1 = self._score_actions(
             query1,
@@ -625,18 +609,9 @@ class ActionHead(nn.Module):
         base_query2 = self.query2(
             torch.cat([context, rep2, rep1, opp1, opp2, a1_conditioning], dim=-1)
         )
-        if reserve_item_projections is None:
-            reserve_summary2 = self.reserve_attention(
-                base_query2,
-                opp_team_reps,
-                opp_reserve_mask,
-            )
-        else:
-            reserve_summary2 = self.reserve_attention._pool_projected(
-                base_query2,
-                *reserve_item_projections,
-                opp_reserve_mask,
-            )
+        reserve_summary2 = self.reserve_attention._pool_projected(
+            base_query2, *reserve_item_projections, opp_reserve_mask
+        )
         query2 = self.query2_fuse(torch.cat([base_query2, reserve_summary2], dim=-1))
         logits2, public_consequence_state_2 = self._score_actions(
             query2,
@@ -1026,7 +1001,7 @@ class ActionHead(nn.Module):
         legal: torch.Tensor | None = None,
     ) -> tuple[torch.Tensor, _PublicConsequenceState]:
         # The first score layer is linear across these five inputs. Project each
-        # query, target and offered move once before gathering the 27 action rows.
+        # query, target and offered move once before gathering candidate rows.
         layer = self.score[0]
         w_query, w_action, w_entity, w_matchup, w_move = layer.weight.chunk(5, dim=1)
         entities = torch.cat(
@@ -1039,26 +1014,49 @@ class ActionHead(nn.Module):
             ),
             dim=1,
         )
+        query_scores = F.linear(query, w_query, layer.bias)
+        action_scores = F.linear(action_features, w_action)
         entity_scores = F.linear(self.entity_proj(entities), w_entity)
         move_scores = F.linear(move_semantics, w_move)
+        # PPO needs gradients only for legal choices. Rollout CUDA graphs
+        # keep a fixed shape so they can be replayed with different masks.
+        compact = torch.is_grad_enabled() and legal is not None
+        legal_index = None
+        if compact:
+            rows, choices = legal.nonzero(as_tuple=True)
+            legal_index = torch.empty_like(legal, dtype=torch.long)
+            legal_index[rows, choices] = torch.arange(rows.numel(), device=rows.device)
+            query_scores = query_scores[rows]
+            action_scores = action_scores[choices]
+            entity_scores = entity_scores[rows, self._action_entity_slot[choices]]
+            matchups = matchup_features[rows, choices]
+            move_scores = move_scores[rows, self._action_move_slot[choices]]
+        else:
+            query_scores = query_scores.unsqueeze(1)
+            entity_scores = entity_scores.index_select(1, self._action_entity_slot)
+            matchups = matchup_features
+            move_scores = move_scores.index_select(1, self._action_move_slot)
         score_hidden = self.score[1](
-            F.linear(query, w_query, layer.bias).unsqueeze(1)
-            + F.linear(action_features, w_action)
-            + entity_scores.index_select(1, self._action_entity_slot)
-            + F.linear(self.matchup_proj(matchup_features), w_matchup)
-            + move_scores.index_select(1, self._action_move_slot)
+            query_scores
+            + action_scores
+            + entity_scores
+            + F.linear(self.matchup_proj(matchups), w_matchup)
+            + move_scores
         )
         raw_logits = self.score[2](score_hidden).squeeze(-1)
+        if compact:
+            raw_logits = raw_logits.new_zeros(legal.shape).index_put(
+                (rows, choices), raw_logits
+            )
 
         # PPO already has each slot's legal mask. The adapter only changes
         # move scores, so decode the legal move candidates in the minibatch.
         # CUDA rollout graphs take the fixed-shape path.
-        compact = torch.is_grad_enabled() and legal is not None
         all_logits = None
         with torch.no_grad():
             if compact:
                 rows, moves = legal[:, :SWITCH_OFFSET].nonzero(as_tuple=True)
-                hidden = score_hidden[rows, moves].unsqueeze(1)
+                hidden = score_hidden[legal_index[rows, moves]].unsqueeze(1)
                 persistence = (
                     field_persistence[rows] if field_persistence is not None else None
                 )
@@ -1103,6 +1101,7 @@ class ActionHead(nn.Module):
             target_mechanics,
             None if torch.is_grad_enabled() else all_logits,
             field_persistence,
+            legal_index,
         )
         return logits, state
 
@@ -1282,7 +1281,12 @@ class ActionHead(nn.Module):
                 for name, value in state.all_logits.items()
             }
 
-        selected_hidden = state.score_hidden[batch_indices, selected_actions]
+        if state.legal_index is None:
+            selected_hidden = state.score_hidden[batch_indices, selected_actions]
+        else:
+            selected_hidden = state.score_hidden[
+                state.legal_index[batch_indices, selected_actions]
+            ]
         logits = self._public_consequence_action_logits(
             selected_hidden,
             state.field_persistence,
@@ -1499,6 +1503,33 @@ class ActionHead(nn.Module):
         if "active_mechanics" in battle_obs:
             context["active_mechanics"] = battle_obs["active_mechanics"]
         return context
+
+    def _slot_matchups(
+        self, context: dict[str, torch.Tensor] | None, can_tera: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        return tuple(
+            self._candidate_action_features(
+                matchup_context=context,
+                actor_slot=slot,
+                can_tera_slot=can_tera[:, slot],
+                batch_size=can_tera.shape[0],
+                device=can_tera.device,
+            )
+            for slot in (0, 1)
+        )
+
+    def rollout_matchups(
+        self, obs: dict[str, torch.Tensor], can_tera: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Compute move and target features once per rollout, before PPO shuffles environments."""
+        steps, envs = can_tera.shape[:2]
+        context = self._matchup_context(
+            {key: value.flatten(0, 1) for key, value in obs.items()},
+            steps * envs,
+            can_tera.device,
+        )
+        first, second = self._slot_matchups(context, can_tera.flatten(0, 1))
+        return first.unflatten(0, (steps, envs)), second.unflatten(0, (steps, envs))
 
     def _candidate_action_features(
         self,
@@ -2371,16 +2402,13 @@ class TeamPreviewHead(nn.Module):
             attention_query.weight[:, context_width + pokemon_width :],
             None,
         )
-        projected_queries = (
-            projected_contexts[:, subset_indices]
-            + projected_left[:, left_slots]
-            + projected_right[:, right_slots]
-        )
-        opponent_summaries = self.lead_opponent_attention._pool_projected_queries(
-            projected_queries,
-            opponent_keys,
-            opponent_values,
-            opponent_mask,
+        # Form the six attention scores before expanding the subsets and
+        # individual leads to all 180 orders. The query projection is additive.
+        keys = opponent_keys.transpose(1, 2)
+        scores = (
+            torch.bmm(projected_contexts, keys)[:, subset_indices]
+            + torch.bmm(projected_left, keys)[:, left_slots]
+            + torch.bmm(projected_right, keys)[:, right_slots]
         )
 
         lead_hidden_layer = self.lead_pair_score[0]
@@ -2404,22 +2432,26 @@ class TeamPreviewHead(nn.Module):
             lead_hidden_layer.weight[:, third:fourth],
             None,
         )
-        projected_opponent_hidden = F.linear(
-            opponent_summaries,
-            lead_hidden_layer.weight[:, fourth:fifth],
-            None,
+        # The bias-free projection commutes with the weighted sum. Project
+        # each opponent once, before pooling for the possible lead orders.
+        projected_opponent_hidden = self.lead_opponent_attention._pool_scores(
+            scores,
+            F.linear(opponent_values, lead_hidden_layer.weight[:, fourth:fifth]),
+            opponent_mask,
         )
         projected_context_hidden = F.linear(
             lead_contexts,
             lead_hidden_layer.weight[:, fifth:],
             None,
         )
+        orders = self._lead_orders.shape[0]
+        pairs = projected_left_hidden.unsqueeze(2) + projected_right_hidden.unsqueeze(1)
+        pair_indices = left_slots * self.team_size + right_slots
         lead_hidden = (
-            projected_left_hidden[:, left_slots]
-            + projected_right_hidden[:, right_slots]
-            + projected_bring_hidden[:, subset_indices]
-            + projected_opponent_hidden
-            + projected_context_hidden[:, subset_indices]
+            pairs.flatten(1, 2).index_select(1, pair_indices).unflatten(1, (-1, orders))
+            + projected_bring_hidden.unsqueeze(2)
+            + projected_opponent_hidden.unflatten(1, (-1, orders))
+            + projected_context_hidden.unsqueeze(2)
         )
         logits = F.linear(
             F.relu(lead_hidden),
