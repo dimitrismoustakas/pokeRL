@@ -12,8 +12,6 @@ from torch.nn.attention import SDPBackend, sdpa_kernel
 
 from ..config import TrainingConfig
 from ..env.actions import (
-    NUM_SLOT_INTENT_COMPONENTS,
-    NUM_TERA_INTENT_COMPONENTS,
     SLOT_INTENT_KIND,
     SLOT_INTENT_MOVE,
     SLOT_INTENT_SWITCH_SPECIES,
@@ -90,6 +88,28 @@ def _restore_rng_state(rng_state: Mapping[str, object]) -> None:
     torch.set_rng_state(rng_state["torch_cpu"].cpu())
     if torch.cuda.is_available() and rng_state["torch_cuda"] is not None:
         torch.cuda.set_rng_state_all([state.cpu() for state in rng_state["torch_cuda"]])
+
+
+def _add_categorical_loss(losses, logits, targets, mask):
+    rows = mask.reshape(-1).nonzero(as_tuple=True)[0]
+    if rows.numel():
+        losses.append(
+            F.cross_entropy(
+                logits.reshape(-1, logits.shape[-1]).index_select(0, rows),
+                targets.reshape(-1).index_select(0, rows),
+            )
+        )
+
+
+def _add_binary_loss(losses, logits, targets, mask):
+    rows = mask.reshape(-1).nonzero(as_tuple=True)[0]
+    if rows.numel():
+        losses.append(
+            F.binary_cross_entropy_with_logits(
+                logits.reshape(-1).index_select(0, rows),
+                targets.reshape(-1).index_select(0, rows).to(logits.dtype),
+            )
+        )
 
 
 class PPOTrainer:
@@ -361,7 +381,6 @@ class PPOTrainer:
             "value_clip": torch.zeros((), device=self.device),
         }
         preview_metric_samples = 0
-        preview_metric_bring_slots = 0
         preview_max_approx_kl = torch.zeros((), device=self.device)
         preview_max_exact_kl = torch.zeros((), device=self.device)
         pre_clip_global_grad_norm_sum = 0.0
@@ -509,7 +528,7 @@ class PPOTrainer:
                     own_reps_flat,
                     opp_reps_flat,
                     opp_active_reps_flat,
-                ) = self.agent.spatial(flat_obs)
+                ) = self.agent.spatial(flat_obs, sequence_length=T)
                 context_seq_mb = context_flat.reshape(T, E_mb, -1)
                 active_reps_seq_mb = active_reps_flat.reshape(T, E_mb, 2, -1)
                 own_reps_seq_mb = own_reps_flat.reshape(
@@ -775,13 +794,12 @@ class PPOTrainer:
                 preview_policy_loss = None
                 preview_value_loss = None
                 preview_entropy_mean = None
-                preview_bring_loss = None
-                preview_lead_loss = None
+                bring_loss_sum = None
+                lead_loss_sum = None
                 preview_log_ratio = None
                 preview_ratio = None
                 preview_value_delta = None
                 preview_exact_kl = None
-                preview_valid_slots = None
                 preview_policy_objective = None
                 preview_value_objective = None
                 preview_aux_objective = None
@@ -877,7 +895,6 @@ class PPOTrainer:
                         )
                         * preview_valid_slots
                     ).sum()
-                    preview_bring_loss = bring_loss_sum / preview_valid_slots.sum()
                     lead_targets = (
                         opponent_picks[:, 0] * team_size + opponent_picks[:, 1]
                     )
@@ -886,7 +903,6 @@ class PPOTrainer:
                         lead_targets,
                         reduction="sum",
                     )
-                    preview_lead_loss = lead_loss_sum / preview_indices.numel()
                     # These are explicitly weighted auxiliary tasks rather than
                     # policy decisions. Scale their sums against their own
                     # complete-rollout support so uneven shards stay unbiased.
@@ -909,11 +925,9 @@ class PPOTrainer:
                     current_joint_log_probs = preview_out["joint_log_probs"].detach()
                     old_joint_probs = old_joint_log_probs.exp()
                     old_support = old_joint_probs > 0
-                    if (
-                        not torch.isfinite(current_joint_log_probs[old_support])
-                        .all()
-                        .item()
-                    ):
+                    if not (
+                        torch.isfinite(current_joint_log_probs) | ~old_support
+                    ).all():
                         raise RuntimeError(
                             "Team-preview policy assigned zero probability to an "
                             "action in the behavior-policy support."
@@ -960,6 +974,18 @@ class PPOTrainer:
                     loss = loss + self.config.aux_hidden_info_coef * hidden_info_loss
 
                 if opponent_intent_enabled:
+                    opponent_intent_slot_masks_mb = opponent_intent_slot_masks_all[
+                        :, mb_envs
+                    ]
+                    opponent_intent_tera_masks_mb = opponent_intent_tera_masks_all[
+                        :, mb_envs
+                    ]
+                    intent_rows, intent_targets = self._opponent_intent_targets(
+                        opponent_intent_slot_labels_all[:, mb_envs],
+                        opponent_intent_slot_masks_mb,
+                        opponent_intent_tera_labels_all[:, mb_envs],
+                        opponent_intent_tera_masks_mb,
+                    )
                     opponent_intent_out = self.agent.opponent_intent_head(
                         ctx_seq_mb.reshape(T * E_mb, -1),
                         belief_opp_reps_seq_mb.reshape(
@@ -973,25 +999,10 @@ class PPOTrainer:
                             T * E_mb,
                             mb_obs_seq["opp_mask"].shape[-1],
                         ),
+                        rows=intent_rows,
                     )
-                    opponent_intent_slot_labels_mb = opponent_intent_slot_labels_all[
-                        :, mb_envs
-                    ]
-                    opponent_intent_slot_masks_mb = opponent_intent_slot_masks_all[
-                        :, mb_envs
-                    ]
-                    opponent_intent_tera_labels_mb = opponent_intent_tera_labels_all[
-                        :, mb_envs
-                    ]
-                    opponent_intent_tera_masks_mb = opponent_intent_tera_masks_all[
-                        :, mb_envs
-                    ]
                     opponent_intent_loss = self._opponent_intent_loss(
-                        logits=opponent_intent_out,
-                        slot_labels=opponent_intent_slot_labels_mb,
-                        slot_masks=opponent_intent_slot_masks_mb,
-                        tera_labels=opponent_intent_tera_labels_mb,
-                        tera_masks=opponent_intent_tera_masks_mb,
+                        opponent_intent_out, intent_targets
                     )
                     loss = (
                         loss
@@ -1068,14 +1079,7 @@ class PPOTrainer:
                     if opponent_intent_out is not None:
                         pending_aux_diagnostics.update(
                             opponent_intent_additive_metrics(
-                                {
-                                    key: value.reshape(T, E_mb, *value.shape[1:])
-                                    for key, value in opponent_intent_out.items()
-                                },
-                                opponent_intent_slot_labels_mb,
-                                opponent_intent_slot_masks_mb,
-                                opponent_intent_tera_labels_mb,
-                                opponent_intent_tera_masks_mb,
+                                opponent_intent_out, intent_targets
                             )
                         )
                     if public_consequence_out is not None:
@@ -1259,8 +1263,6 @@ class PPOTrainer:
                             max=self._LOG_RATIO_CLAMP,
                         )
                         preview_metric_samples += preview_batch_size
-                        preview_slot_count = int(preview_valid_slots.sum().item())
-                        preview_metric_bring_slots += preview_slot_count
                         preview_metric_sums["policy"].add_(
                             preview_policy_loss.detach() * preview_batch_size
                         )
@@ -1270,12 +1272,8 @@ class PPOTrainer:
                         preview_metric_sums["entropy"].add_(
                             preview_entropy_mean.detach() * preview_batch_size
                         )
-                        preview_metric_sums["bring"].add_(
-                            preview_bring_loss.detach() * preview_slot_count
-                        )
-                        preview_metric_sums["lead"].add_(
-                            preview_lead_loss.detach() * preview_batch_size
-                        )
+                        preview_metric_sums["bring"].add_(bring_loss_sum.detach())
+                        preview_metric_sums["lead"].add_(lead_loss_sum.detach())
                         preview_metric_sums["approx_kl"].add_(
                             preview_approx_kl.sum().detach()
                         )
@@ -1421,7 +1419,9 @@ class PPOTrainer:
         )
         if preview_metric_samples > 0:
             preview_denominator = float(preview_metric_samples)
-            preview_bring_denominator = float(max(preview_metric_bring_slots, 1))
+            preview_bring_denominator = (
+                preview_valid_bring_slots * self.config.num_epochs
+            )
             preview_policy_metric = (
                 preview_metric_sums["policy"] / preview_denominator
             ).item()
@@ -1903,33 +1903,21 @@ class PPOTrainer:
         tera_types = labels["opp_types"][..., 2].reshape(-1)
         tera_mask = (base_mask & tera_known).reshape(-1) & (tera_types > 0)
 
-        item_logits = logits["item_logits"].reshape(-1, logits["item_logits"].shape[-1])
-        ability_logits = logits["ability_logits"].reshape(
-            -1, logits["ability_logits"].shape[-1]
-        )
-        tera_logits = logits["tera_type_logits"].reshape(
-            -1, logits["tera_type_logits"].shape[-1]
-        )
+        item_logits = logits["item_logits"]
         move_logits = logits["move_logits"]
-
-        item_labels = labels["opp_item"].reshape(-1)
-        ability_labels = labels["opp_ability"].reshape(-1)
-
         component_losses: list[torch.Tensor] = []
-        if item_mask.any():
-            component_losses.append(
-                F.cross_entropy(item_logits[item_mask], item_labels[item_mask])
-            )
-        if ability_mask.any():
-            component_losses.append(
-                F.cross_entropy(
-                    ability_logits[ability_mask], ability_labels[ability_mask]
-                )
-            )
-        if tera_mask.any():
-            component_losses.append(
-                F.cross_entropy(tera_logits[tera_mask], tera_types[tera_mask])
-            )
+        _add_categorical_loss(
+            component_losses, item_logits, labels["opp_item"], item_mask
+        )
+        _add_categorical_loss(
+            component_losses,
+            logits["ability_logits"],
+            labels["opp_ability"],
+            ability_mask,
+        )
+        _add_categorical_loss(
+            component_losses, logits["tera_type_logits"], tera_types, tera_mask
+        )
 
         # Multi-hot move labels from slot indices. Slot value 0 is "no move" and
         # is not a valid move id, so we ignore it. A pokemon's label is valid if
@@ -1962,77 +1950,54 @@ class PPOTrainer:
         return torch.stack(component_losses).mean()
 
     @staticmethod
-    def _opponent_intent_loss(
-        logits: dict[str, torch.Tensor],
+    def _opponent_intent_targets(
         slot_labels: torch.Tensor,
         slot_masks: torch.Tensor,
         tera_labels: torch.Tensor,
         tera_masks: torch.Tensor,
-    ) -> torch.Tensor:
-        """Average CE across available non-forced semantic intent tasks."""
-        if slot_labels.shape != slot_masks.shape or slot_labels.shape[-2:] != (
-            2,
-            NUM_SLOT_INTENT_COMPONENTS,
-        ):
-            raise ValueError(
-                "Opponent slot intent labels/masks must share shape (..., 2, 4)."
-            )
-        base_shape = slot_labels.shape[:-2]
-        expected_tera_shape = (*base_shape, NUM_TERA_INTENT_COMPONENTS)
-        if (
-            tera_labels.shape != expected_tera_shape
-            or tera_masks.shape != expected_tera_shape
-        ):
-            raise ValueError(
-                "Opponent Tera intent labels/masks must share shape (..., 2)."
-            )
-
-        component_losses: list[torch.Tensor] = []
-        for logits_key, component in (
-            ("opp_intent_kind_logits", SLOT_INTENT_KIND),
-            ("opp_intent_move_logits", SLOT_INTENT_MOVE),
-            ("opp_intent_target_logits", SLOT_INTENT_TARGET),
+    ) -> tuple[dict[str, torch.Tensor], dict[str, torch.Tensor]]:
+        """Index non-forced choices once for the head, loss and diagnostics."""
+        rows, targets = {}, {}
+        for labels, masks, tasks in (
             (
-                "opp_intent_switch_species_logits",
-                SLOT_INTENT_SWITCH_SPECIES,
+                slot_labels,
+                slot_masks,
+                (
+                    ("kind", SLOT_INTENT_KIND),
+                    ("move", SLOT_INTENT_MOVE),
+                    ("target", SLOT_INTENT_TARGET),
+                    ("switch_species", SLOT_INTENT_SWITCH_SPECIES),
+                ),
+            ),
+            (
+                tera_labels,
+                tera_masks,
+                (
+                    ("tera_use", TERA_INTENT_USE),
+                    ("tera_slot", TERA_INTENT_SLOT),
+                ),
             ),
         ):
-            component_logits = logits[logits_key]
-            component_mask = slot_masks[..., component].reshape(-1)
-            component_targets = slot_labels[..., component].reshape(-1)
-            component_logits = component_logits.reshape(
-                -1,
-                component_logits.shape[-1],
-            )
-            if component_mask.any():
-                component_losses.append(
-                    F.cross_entropy(
-                        component_logits[component_mask],
-                        component_targets[component_mask],
-                    )
-                )
+            for name, component in tasks:
+                idx = masks[..., component].reshape(-1).nonzero(as_tuple=True)[0]
+                rows[name] = idx
+                targets[name] = labels[..., component].reshape(-1).index_select(0, idx)
+        return rows, targets
 
-        for logits_key, component in (
-            ("opp_intent_tera_use_logits", TERA_INTENT_USE),
-            ("opp_intent_tera_slot_logits", TERA_INTENT_SLOT),
-        ):
-            component_logits = logits[logits_key].reshape(
-                -1,
-                logits[logits_key].shape[-1],
-            )
-            component_mask = tera_masks[..., component].reshape(-1)
-            component_targets = tera_labels[..., component].reshape(-1)
-            if component_mask.any():
-                component_losses.append(
-                    F.cross_entropy(
-                        component_logits[component_mask],
-                        component_targets[component_mask],
-                    )
-                )
-
-        if not component_losses:
-            return logits["opp_intent_kind_logits"].sum() * 0.0
-        return torch.stack(component_losses).mean()
+    @staticmethod
+    def _opponent_intent_loss(
+        logits: dict[str, torch.Tensor],
+        targets: dict[str, torch.Tensor],
+    ) -> torch.Tensor:
+        """Give each supervised task the same weight regardless of its frequency."""
+        losses = [
+            F.cross_entropy(logits[name], target)
+            for name, target in targets.items()
+            if target.numel()
+        ]
+        if not losses:
+            return logits["kind"].sum() * 0.0
+        return torch.stack(losses).mean()
 
     @staticmethod
     def _public_consequence_loss(
@@ -2183,68 +2148,45 @@ class PPOTrainer:
 
         component_losses: list[torch.Tensor] = []
 
-        def add_binary(logit_name: str, targets: torch.Tensor, masks: torch.Tensor):
-            selected = masks.to(torch.bool)
-            if selected.any():
-                component_losses.append(
-                    F.binary_cross_entropy_with_logits(
-                        logits[logit_name][selected],
-                        targets.to(logits[logit_name].dtype)[selected],
-                    )
-                )
-
-        def add_categorical(
-            logit_name: str,
-            labels: torch.Tensor,
-            masks: torch.Tensor,
+        for name, targets, masks in (
+            ("move_emitted", move_emitted_targets, move_emitted_masks),
+            ("route", route_targets, route_masks),
+            ("interaction", interaction_targets, interaction_masks),
+            ("cant", cant_targets, cant_masks),
         ):
-            selected = masks.to(torch.bool)
-            if selected.any():
-                component_losses.append(
-                    F.cross_entropy(logits[logit_name][selected], labels[selected])
-                )
+            _add_binary_loss(
+                component_losses,
+                logits[f"public_consequence_{name}_logits"],
+                targets,
+                masks,
+            )
 
-        add_binary(
-            "public_consequence_move_emitted_logits",
-            move_emitted_targets,
-            move_emitted_masks,
-        )
-        add_categorical(
-            "public_consequence_nonmove_reason_logits",
-            nonmove_reason_labels,
-            nonmove_reason_masks,
-        )
-        add_categorical(
-            "public_consequence_move_branch_logits",
-            move_branch_labels,
-            move_branch_masks,
-        )
-        add_binary("public_consequence_route_logits", route_targets, route_masks)
-        add_binary(
-            "public_consequence_interaction_logits",
-            interaction_targets,
-            interaction_masks,
-        )
-        add_categorical(
-            "public_consequence_interaction_reason_logits",
-            interaction_reason_labels,
-            interaction_reason_masks,
-        )
-        add_categorical(
-            "public_consequence_hit_count_logits",
-            hit_count_labels,
-            hit_count_masks,
-        )
+        for name, labels, masks in (
+            ("nonmove_reason", nonmove_reason_labels, nonmove_reason_masks),
+            ("move_branch", move_branch_labels, move_branch_masks),
+            ("interaction_reason", interaction_reason_labels, interaction_reason_masks),
+            ("hit_count", hit_count_labels, hit_count_masks),
+        ):
+            _add_categorical_loss(
+                component_losses,
+                logits[f"public_consequence_{name}_logits"],
+                labels,
+                masks,
+            )
 
-        add_binary("public_consequence_cant_logits", cant_targets, cant_masks)
+        field_rows = field_masks.reshape(-1).nonzero(as_tuple=True)[0]
+        if field_rows.numel():
 
-        field_selected = field_masks.to(torch.bool)
-        if field_selected.any():
-            typed_field_targets = field_targets.to(field_logits.dtype)
-            typed_persistence = persistence_fields.to(field_logits.dtype)
+            def select_field(values):
+                return values.reshape(-1, values.shape[-1]).index_select(0, field_rows)
+
+            field_logits = select_field(field_logits)
+            field_change_logits = select_field(field_change_logits)
+            field_alternative_logits = select_field(field_alternative_logits)
+            typed_field_targets = select_field(field_targets).to(field_logits.dtype)
+            typed_persistence = select_field(persistence_fields).to(field_logits.dtype)
             change_targets = public_field_change_targets(
-                typed_field_targets,
-                typed_persistence,
+                typed_field_targets, typed_persistence
             )
             field_component_losses: list[torch.Tensor] = []
 
@@ -2260,10 +2202,8 @@ class PPOTrainer:
                     keepdim=True,
                 ).clamp_min(1e-8)
                 group_labels = typed_field_targets[..., group].argmax(dim=-1)
-                selected_group_probs = group_probs[field_selected]
-                selected_group_labels = group_labels[field_selected]
                 typed_final_losses.append(
-                    -selected_group_probs.gather(1, selected_group_labels.unsqueeze(-1))
+                    -group_probs.gather(1, group_labels.unsqueeze(-1))
                     .clamp_min(1e-8)
                     .log()
                     .mean()
@@ -2272,8 +2212,8 @@ class PPOTrainer:
             scalar_targets = typed_field_targets[..., SCALAR_FIELD_INDICES]
             typed_final_losses.append(
                 F.binary_cross_entropy_with_logits(
-                    scalar_logits[field_selected],
-                    scalar_targets[field_selected],
+                    scalar_logits,
+                    scalar_targets,
                 )
             )
             field_component_losses.append(torch.stack(typed_final_losses).mean())
@@ -2283,8 +2223,8 @@ class PPOTrainer:
             # itself part of the world model consumed by the policy.
             field_component_losses.append(
                 F.binary_cross_entropy_with_logits(
-                    field_change_logits[field_selected],
-                    change_targets[field_selected],
+                    field_change_logits,
+                    change_targets,
                 )
             )
 
@@ -2294,26 +2234,18 @@ class PPOTrainer:
             for component, group in enumerate(
                 (WEATHER_CLASS_SLICE, TERRAIN_CLASS_SLICE)
             ):
-                changed = field_selected & change_targets[..., component].bool()
-                if changed.any():
-                    conditional_losses.append(
-                        F.cross_entropy(
-                            field_alternative_logits[..., group][changed],
-                            typed_field_targets[..., group].argmax(dim=-1)[changed],
-                        )
-                    )
-            scalar_changed = (
-                field_selected.unsqueeze(-1) & change_targets[..., 2:].bool()
-            )
-            if scalar_changed.any():
-                conditional_losses.append(
-                    F.binary_cross_entropy_with_logits(
-                        field_alternative_logits[..., SCALAR_FIELD_INDICES][
-                            scalar_changed
-                        ],
-                        scalar_targets[scalar_changed],
-                    )
+                _add_categorical_loss(
+                    conditional_losses,
+                    field_alternative_logits[..., group],
+                    typed_field_targets[..., group].argmax(dim=-1),
+                    change_targets[..., component],
                 )
+            _add_binary_loss(
+                conditional_losses,
+                field_alternative_logits[..., SCALAR_FIELD_INDICES],
+                scalar_targets,
+                change_targets[..., 2:],
+            )
             if conditional_losses:
                 field_component_losses.append(torch.stack(conditional_losses).mean())
 

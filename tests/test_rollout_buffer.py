@@ -620,6 +620,8 @@ class _DummySpatial(nn.Module):
     def forward(
         self,
         obs: dict[str, torch.Tensor],
+        *,
+        sequence_length: int = 1,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         context = self.context_proj(obs["context"].float())
         active = self.active_proj(obs["active"].float())

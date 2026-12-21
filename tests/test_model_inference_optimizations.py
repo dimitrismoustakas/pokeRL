@@ -115,6 +115,37 @@ def test_pokemon_move_set_keeps_pp_with_each_known_move() -> None:
     assert not torch.allclose(encode(moves, reordered)[0], expected[0])
 
 
+def test_repeated_pokemon_across_turns_match_independent_encodings_and_gradients() -> (
+    None
+):
+    torch.manual_seed(7)
+    encoder = PokemonEncoder(8, 12, 8, 8, 8, CONTINUOUS_DIM)
+    # Three turns with four distinct team slots. Each change affects one feature.
+    inputs = {
+        key: torch.randint(1, 8, (4, *shape)).repeat(3, *([1] * len(shape)))
+        for key, shape in (
+            ("species", ()),
+            ("last_move", ()),
+            ("ability", ()),
+            ("item", ()),
+            ("moves", (4,)),
+            ("types", (3,)),
+        )
+    }
+    inputs["continuous"] = torch.rand(4, CONTINUOUS_DIM).repeat(3, 1)
+    inputs["moves"][4, 1] = 0
+    inputs["item"][5::4] = 0
+    inputs["continuous"][10, MOVE_PP_OFFSET] = 0
+    dense = encoder(**inputs)
+    shared = encoder.encode_sequence(inputs, 3)
+    torch.testing.assert_close(shared, dense)
+    weights = torch.randn_like(dense)
+    torch.testing.assert_close(
+        torch.autograd.grad(shared, tuple(encoder.parameters()), weights),
+        torch.autograd.grad(dense, tuple(encoder.parameters()), weights),
+    )
+
+
 def test_doubles_policy_follows_each_actors_reordered_move_menu() -> None:
     head, inputs = _make_head_and_inputs()
     inputs["move_embedding"] = torch.nn.Embedding(17, head.move_embedding_dim)

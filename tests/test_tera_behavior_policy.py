@@ -326,7 +326,7 @@ class _TinySpatial(nn.Module):
         self.context_proj = nn.Linear(3, 3)
         self.pokemon_proj = nn.Linear(2, 2)
 
-    def forward(self, obs):
+    def forward(self, obs, *, sequence_length=1):
         context = self.context_proj(obs["context"].float())
         active = self.pokemon_proj(obs["active"].float())
         own = self.pokemon_proj(obs["own"].float())

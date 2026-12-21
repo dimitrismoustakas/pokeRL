@@ -96,6 +96,30 @@ class PokemonEncoder(nn.Module):
         )
         return self.mlp(x)
 
+    def encode_sequence(
+        self, inputs: dict[str, torch.Tensor], sequence_length: int
+    ) -> torch.Tensor:
+        """Encode flattened (step, environment, team slot) inputs at fixed weights."""
+        if sequence_length == 1:
+            return self(**inputs)
+        # Within a rollout a benched Pokémon often has identical inputs for
+        # several turns. Encode each run once, before roles and attention.
+        stride = inputs["species"].numel() // sequence_length
+        changed = torch.zeros(
+            inputs["species"].numel(), dtype=torch.bool, device=inputs["species"].device
+        )
+        changed[:stride] = True
+        for values in inputs.values():
+            diff = values[stride:] != values[:-stride]
+            changed[stride:].logical_or_(diff if diff.ndim == 1 else diff.any(dim=1))
+        # Group consecutive turns of the same environment and team slot.
+        starts = changed.view(sequence_length, stride).t().contiguous()
+        slot, step = starts.nonzero(as_tuple=True)
+        rows = step * stride + slot
+        unique = self(**{k: v.index_select(0, rows) for k, v in inputs.items()})
+        inverse = (starts.flatten().cumsum(0) - 1).view_as(starts).t()
+        return unique.index_select(0, inverse.flatten())
+
 
 class TeamEncoder(nn.Module):
     """Permutation-equivariant encoding of a team of pokemon using self-attention.
@@ -380,6 +404,8 @@ class SpatialEncoder(nn.Module):
     def forward(
         self,
         obs: dict[str, torch.Tensor],
+        *,
+        sequence_length: int = 1,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """
         Args:
@@ -395,7 +421,9 @@ class SpatialEncoder(nn.Module):
                              opponent team, for preview auxiliaries
             opp_active_reps: (batch, 2, pokemon_dim) opponent active pokemon representations
         """
-        context, own_reps, opp_reps = self.encode_teams(obs, include_recent_events=True)
+        context, own_reps, opp_reps = self.encode_teams(
+            obs, include_recent_events=True, sequence_length=sequence_length
+        )
 
         # Extract our active pokemon representations by index
         active_indices = obs["own_active_indices"]  # (batch, 2)
@@ -413,18 +441,19 @@ class SpatialEncoder(nn.Module):
 
         return context, active_reps, own_reps, opp_reps, opp_active_reps
 
-    def encode_teams(self, obs, *, include_recent_events):
-        own_reps, own_summary = self.encode_side(obs, "own")
-        opp_reps, opp_summary = self.encode_side(obs, "opp")
+    def encode_teams(self, obs, *, include_recent_events, sequence_length=1):
+        own_reps, own_summary = self.encode_side(obs, "own", sequence_length)
+        opp_reps, opp_summary = self.encode_side(obs, "opp", sequence_length)
         context = self.battle_context(
             obs, own_summary, opp_summary, include_recent_events=include_recent_events
         )
         return context, own_reps, opp_reps
 
-    def encode_side(self, obs, side):
+    def encode_side(self, obs, side, sequence_length=1):
         team = self.team_own if side == "own" else self.team_opp
         mask = obs.get(f"{side}_mask")
-        reps = team(self._encode_team(obs, side), obs[f"{side}_roles"], mask)
+        pokemon = self._encode_team(obs, side, sequence_length)
+        reps = team(pokemon, obs[f"{side}_roles"], mask)
         return reps, self._masked_mean(reps, mask)
 
     def battle_context(self, obs, own_summary, opp_summary, *, include_recent_events):
@@ -437,25 +466,23 @@ class SpatialEncoder(nn.Module):
         active = self.active_mechanics_encoder(obs, self.pokemon_encoder.move_emb)
         return torch.cat((own_summary, opp_summary, field, events, active), dim=-1)
 
-    def _encode_team(self, obs: dict, prefix: str) -> torch.Tensor:
-        """Encode all pokemon for one side."""
-        batch = obs[f"{prefix}_species"].shape[0]
-        team_size = obs[f"{prefix}_species"].shape[1]
-
-        # Flatten team dimension for shared encoder
-        def flat(key):
-            t = obs[f"{prefix}_{key}"]
-            return t.reshape(batch * team_size, *t.shape[2:])
-
-        reps = self.pokemon_encoder(
-            species=flat("species"),
-            moves=flat("moves"),
-            last_move=flat("last_move"),
-            ability=flat("ability"),
-            item=flat("item"),
-            types=flat("types"),
-            continuous=flat("continuous"),
-        )
+    def _encode_team(
+        self, obs: dict, prefix: str, sequence_length: int
+    ) -> torch.Tensor:
+        batch, team_size = obs[f"{prefix}_species"].shape
+        inputs = {
+            key: obs[f"{prefix}_{key}"].flatten(0, 1)
+            for key in (
+                "species",
+                "moves",
+                "last_move",
+                "ability",
+                "item",
+                "types",
+                "continuous",
+            )
+        }
+        reps = self.pokemon_encoder.encode_sequence(inputs, sequence_length)
         return reps.reshape(batch, team_size, -1)
 
     @staticmethod

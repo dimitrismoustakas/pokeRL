@@ -174,55 +174,23 @@ def test_hidden_info_move_recall_excludes_all_revealed_targets() -> None:
     assert metrics["aux_move_unknown_recall_at_4_count"] == 0.0
 
 
-def test_opponent_intent_metrics_report_only_unforced_semantic_components() -> None:
+def test_opponent_intent_metrics_use_supervised_rows_without_scalar_reads(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     logits = {
-        "opp_intent_kind_logits": torch.tensor([[[0.0, 3.0, 1.0], [4.0, 0.0, 0.0]]]),
-        "opp_intent_move_logits": torch.tensor([[[3.0, 0.0, 0.0], [0.0, 1.0, 4.0]]]),
-        "opp_intent_target_logits": torch.zeros((1, 2, 5)),
-        "opp_intent_switch_species_logits": torch.zeros((1, 2, 6)),
-        "opp_intent_tera_use_logits": torch.tensor([[0.0, 2.0]]),
-        "opp_intent_tera_slot_logits": torch.tensor([[3.0, 0.0]]),
+        "kind": torch.tensor([[0.0, 3.0, 1.0]]),
+        "move": torch.tensor([[0.0, 1.0, 4.0]]),
+        "target": torch.empty(0, 5),
+        "switch_species": torch.empty(0, 6),
+        "tera_use": torch.tensor([[0.0, 2.0]]),
+        "tera_slot": torch.empty(0, 2),
     }
     slot_labels = torch.tensor([[[1, 0, -1, -1], [0, 2, -1, -1]]])
     slot_masks = torch.tensor(
         [[[True, False, False, False], [False, True, False, False]]]
     )
-    tera_labels = torch.tensor([[1, 0]])
-    tera_masks = torch.tensor([[True, False]])
-
-    metrics = opponent_intent_additive_metrics(
-        logits,
-        slot_labels,
-        slot_masks,
-        tera_labels,
-        tera_masks,
-    )
-
-    assert metrics["opp_intent_kind_top1_correct"] == 1.0
-    assert metrics["opp_intent_kind_count"] == 1.0
-    assert metrics["opp_intent_move_top1_correct"] == 1.0
-    assert metrics["opp_intent_move_count"] == 1.0
-    assert metrics["opp_intent_target_count"] == 0.0
-    assert metrics["opp_intent_switch_species_count"] == 0.0
-    assert metrics["opp_intent_tera_use_top1_correct"] == 1.0
-    assert metrics["opp_intent_tera_use_count"] == 1.0
-    assert metrics["opp_intent_tera_slot_count"] == 0.0
-
-
-def test_opponent_intent_metrics_batch_device_scalar_extraction(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    logits = {
-        "opp_intent_kind_logits": torch.zeros((1, 2, 3)),
-        "opp_intent_move_logits": torch.zeros((1, 2, 3)),
-        "opp_intent_target_logits": torch.zeros((1, 2, 5)),
-        "opp_intent_switch_species_logits": torch.zeros((1, 2, 6)),
-        "opp_intent_tera_use_logits": torch.zeros((1, 2)),
-        "opp_intent_tera_slot_logits": torch.zeros((1, 2)),
-    }
-    slot_labels = torch.tensor([[[0, 0, -1, -1], [0, 0, -1, -1]]])
-    slot_masks = torch.tensor(
-        [[[True, False, False, False], [False, True, False, False]]]
+    _, targets = PPOTrainer._opponent_intent_targets(
+        slot_labels, slot_masks, torch.tensor([[1, 0]]), torch.tensor([[True, False]])
     )
 
     def fail_scalar_extraction(*_args: object, **_kwargs: object) -> None:
@@ -232,40 +200,19 @@ def test_opponent_intent_metrics_batch_device_scalar_extraction(
 
     monkeypatch.setattr(torch.Tensor, "item", fail_scalar_extraction)
     monkeypatch.setattr(torch.Tensor, "__bool__", fail_scalar_extraction)
-    metrics = opponent_intent_additive_metrics(
-        logits,
-        slot_labels,
-        slot_masks,
-        torch.tensor([[0, -1]]),
-        torch.tensor([[True, False]]),
-    )
-
-    assert metrics["opp_intent_kind_count"] == 1.0
-    assert metrics["opp_intent_move_count"] == 1.0
-    assert metrics["opp_intent_tera_use_count"] == 1.0
+    metrics = opponent_intent_additive_metrics(logits, targets)
+    for name in ("kind", "move", "tera_use"):
+        assert metrics[f"opp_intent_{name}_top1_correct"] == 1.0
+        assert metrics[f"opp_intent_{name}_count"] == 1.0
+    for name in ("target", "switch_species", "tera_slot"):
+        assert metrics[f"opp_intent_{name}_count"] == 0.0
     assert all(isinstance(value, float) for value in metrics.values())
 
 
 def test_aux_metrics_reject_out_of_range_targets() -> None:
-    logits = {
-        "opp_intent_kind_logits": torch.zeros((1, 2, 4)),
-        "opp_intent_move_logits": torch.zeros((1, 2, 2)),
-        "opp_intent_target_logits": torch.zeros((1, 2, 5)),
-        "opp_intent_switch_species_logits": torch.zeros((1, 2, 3)),
-        "opp_intent_tera_use_logits": torch.zeros((1, 2)),
-        "opp_intent_tera_slot_logits": torch.zeros((1, 2)),
-    }
-    slot_labels = torch.tensor([[[1, 2, -1, -1], [1, -1, -1, -1]]])
-    slot_masks = torch.tensor(
-        [[[False, True, False, False], [False, False, False, False]]]
-    )
     with pytest.raises(ValueError, match="out-of-range"):
         opponent_intent_additive_metrics(
-            logits,
-            slot_labels,
-            slot_masks,
-            torch.tensor([[0, -1]]),
-            torch.tensor([[False, False]]),
+            {"move": torch.zeros(1, 2)}, {"move": torch.tensor([2])}
         )
 
 

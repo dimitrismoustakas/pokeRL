@@ -6,16 +6,6 @@ from collections.abc import Mapping
 
 import torch
 
-from ..env.actions import (
-    NUM_SLOT_INTENT_COMPONENTS,
-    NUM_TERA_INTENT_COMPONENTS,
-    SLOT_INTENT_KIND,
-    SLOT_INTENT_MOVE,
-    SLOT_INTENT_SWITCH_SPECIES,
-    SLOT_INTENT_TARGET,
-    TERA_INTENT_SLOT,
-    TERA_INTENT_USE,
-)
 from ..env.observation import (
     ABILITY_KNOWN_OFFSET,
     FIELD_TRICK_ROOM_OFFSET,
@@ -87,15 +77,16 @@ def _classification_additive_tensors(
     *,
     logits: torch.Tensor,
     targets: torch.Tensor,
-    selected: torch.Tensor,
+    selected: torch.Tensor | None = None,
     prefix: str,
 ) -> tuple[dict[str, torch.Tensor], torch.Tensor]:
     class_count = logits.shape[-1]
-    flat_logits = logits.reshape(-1, class_count)
-    flat_targets = targets.reshape(-1)
-    flat_selected = selected.reshape(-1)
-    selected_logits = flat_logits[flat_selected]
-    selected_targets = flat_targets[flat_selected]
+    selected_logits = logits.reshape(-1, class_count)
+    selected_targets = targets.reshape(-1)
+    if selected is not None:
+        indices = selected.reshape(-1).nonzero(as_tuple=True)[0]
+        selected_logits = selected_logits.index_select(0, indices)
+        selected_targets = selected_targets.index_select(0, indices)
     invalid_targets = (selected_targets < 0) | (selected_targets >= class_count)
     # Invalid selected targets are rejected after the public helper's single
     # packed device-to-host transfer.  Clamping keeps gather non-synchronizing.
@@ -111,7 +102,7 @@ def _classification_additive_tensors(
     return (
         {
             f"{prefix}_top1_correct": correct,
-            f"{prefix}_count": flat_selected.sum(),
+            f"{prefix}_count": selected_targets.new_full((), selected_targets.numel()),
             f"{prefix}_nll_sum": nll.sum(),
             f"{prefix}_brier_sum": brier.sum(),
         },
@@ -130,9 +121,9 @@ def _binary_additive_tensors(
 
     flat_logits = logits.reshape(-1)
     flat_targets = targets.reshape(-1).to(flat_logits.dtype)
-    flat_selected = selected.reshape(-1).to(torch.bool)
-    selected_logits = flat_logits[flat_selected]
-    selected_targets = flat_targets[flat_selected]
+    indices = selected.reshape(-1).nonzero(as_tuple=True)[0]
+    selected_logits = flat_logits.index_select(0, indices)
+    selected_targets = flat_targets.index_select(0, indices)
     invalid_targets = (
         ~torch.isfinite(selected_targets)
         | (selected_targets < 0.0)
@@ -151,7 +142,7 @@ def _binary_additive_tensors(
     return (
         {
             f"{prefix}_correct": (predicted_positive == positive).sum(),
-            f"{prefix}_count": flat_selected.sum(),
+            f"{prefix}_count": indices.new_full((), indices.numel()),
             f"{prefix}_positive": positive.sum(),
             f"{prefix}_negative": negative.sum(),
             f"{prefix}_predicted_positive": predicted_positive.sum(),
@@ -406,87 +397,20 @@ def hidden_info_belief_additive_metrics(
 @torch.no_grad()
 def opponent_intent_additive_metrics(
     logits: Mapping[str, torch.Tensor],
-    slot_labels: torch.Tensor,
-    slot_masks: torch.Tensor,
-    tera_labels: torch.Tensor,
-    tera_masks: torch.Tensor,
+    targets: Mapping[str, torch.Tensor],
 ) -> dict[str, float]:
-    """Return additive diagnostics for non-forced semantic intent choices."""
-    required = {
-        "opp_intent_kind_logits",
-        "opp_intent_move_logits",
-        "opp_intent_target_logits",
-        "opp_intent_switch_species_logits",
-        "opp_intent_tera_use_logits",
-        "opp_intent_tera_slot_logits",
-    }
-    missing = sorted(required.difference(logits))
-    if missing:
-        raise ValueError(f"logits is missing key(s): {', '.join(missing)}.")
-    if slot_labels.shape != slot_masks.shape or slot_labels.shape[-2:] != (
-        2,
-        NUM_SLOT_INTENT_COMPONENTS,
-    ):
-        raise ValueError(
-            "opponent slot intent labels/masks must share shape (..., 2, 4)."
-        )
-    base_shape = tuple(slot_labels.shape[:-2])
-    expected_tera_shape = (*base_shape, NUM_TERA_INTENT_COMPONENTS)
-    if (
-        tera_labels.shape != expected_tera_shape
-        or tera_masks.shape != expected_tera_shape
-    ):
-        raise ValueError("opponent Tera intent labels/masks must have shape (..., 2).")
-
-    slot_tasks = (
-        ("kind", "opp_intent_kind_logits", SLOT_INTENT_KIND),
-        ("move", "opp_intent_move_logits", SLOT_INTENT_MOVE),
-        ("target", "opp_intent_target_logits", SLOT_INTENT_TARGET),
-        (
-            "switch_species",
-            "opp_intent_switch_species_logits",
-            SLOT_INTENT_SWITCH_SPECIES,
-        ),
-    )
-    tera_tasks = (
-        ("tera_use", "opp_intent_tera_use_logits", TERA_INTENT_USE),
-        ("tera_slot", "opp_intent_tera_slot_logits", TERA_INTENT_SLOT),
-    )
-    metric_tensors: dict[str, torch.Tensor] = {}
-    validation_tensors: dict[str, torch.Tensor] = {}
-    for name, logits_key, component in slot_tasks:
-        component_logits = logits[logits_key]
-        if component_logits.shape[:-1] != (*base_shape, 2):
-            raise ValueError(f"{logits_key} leading dimensions must match slot labels.")
-        targets = slot_labels[..., component]
-        selected = slot_masks[..., component].to(torch.bool)
+    """Diagnostics for the same non-forced choices used in the loss."""
+    metrics = {}
+    validation = {}
+    for name, labels in targets.items():
         prefix = f"opp_intent_{name}"
-        task_metrics, invalid_targets = _classification_additive_tensors(
-            logits=component_logits,
-            targets=targets,
-            selected=selected,
-            prefix=prefix,
+        values, validation[prefix] = _classification_additive_tensors(
+            logits=logits[name], targets=labels, prefix=prefix
         )
-        metric_tensors.update(task_metrics)
-        validation_tensors[prefix] = invalid_targets
-
-    for name, logits_key, component in tera_tasks:
-        component_logits = logits[logits_key]
-        if component_logits.shape[:-1] != base_shape:
-            raise ValueError(f"{logits_key} leading dimensions must match Tera labels.")
-        prefix = f"opp_intent_{name}"
-        task_metrics, invalid_targets = _classification_additive_tensors(
-            logits=component_logits,
-            targets=tera_labels[..., component],
-            selected=tera_masks[..., component].to(torch.bool),
-            prefix=prefix,
-        )
-        metric_tensors.update(task_metrics)
-        validation_tensors[prefix] = invalid_targets
-    result, invalid = _pack_additive_metrics(metric_tensors, validation_tensors)
-    for name, _logits_key, _component in (*slot_tasks, *tera_tasks):
-        prefix = f"opp_intent_{name}"
-        if invalid[prefix]:
+        metrics.update(values)
+    result, invalid = _pack_additive_metrics(metrics, validation)
+    for prefix, failed in invalid.items():
+        if failed:
             raise ValueError(f"{prefix} labels contain an out-of-range class index.")
     return result
 

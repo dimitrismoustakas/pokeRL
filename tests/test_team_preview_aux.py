@@ -102,14 +102,15 @@ def test_hidden_info_loss_matches_dense_reference() -> None:
 
 
 def test_opponent_intent_loss_averages_available_prediction_tasks() -> None:
-    logits = {
-        "opp_intent_kind_logits": torch.zeros((2, 2, 4)),
-        "opp_intent_move_logits": torch.zeros((2, 2, 5)),
-        "opp_intent_target_logits": torch.zeros((2, 2, 3)),
-        "opp_intent_switch_species_logits": torch.zeros((2, 2, 7)),
-        "opp_intent_tera_use_logits": torch.zeros((2, 2)),
-        "opp_intent_tera_slot_logits": torch.zeros((2, 2)),
+    classes = {
+        "kind": 4,
+        "move": 5,
+        "target": 3,
+        "switch_species": 7,
+        "tera_use": 2,
+        "tera_slot": 2,
     }
+    logits = {name: torch.zeros(1, count) for name, count in classes.items()}
     slot_labels = torch.tensor(
         [[[[1, 2, 0, -1], [2, -1, -1, 3]], [[1, -1, -1, -1], [1, -1, -1, -1]]]]
     )
@@ -119,19 +120,24 @@ def test_opponent_intent_loss_averages_available_prediction_tasks() -> None:
     tera_labels = torch.tensor([[[1, 0], [0, -1]]])
     tera_masks = torch.tensor([[[True, True], [False, False]]])
 
-    loss = PPOTrainer._opponent_intent_loss(
-        logits,
-        slot_labels,
-        slot_masks,
-        tera_labels,
-        tera_masks,
+    rows, targets = PPOTrainer._opponent_intent_targets(
+        slot_labels, slot_masks, tera_labels, tera_masks
     )
+    assert rows["switch_species"].tolist() == [1]
+    assert targets["switch_species"].tolist() == [3]
+    assert targets["move"].tolist() == [2]
+    loss = PPOTrainer._opponent_intent_loss(logits, targets)
+    expected = torch.tensor(list(classes.values()), dtype=torch.float).log()
+    assert loss == pytest.approx(expected.mean().item())
 
-    expected = (
-        sum(torch.log(torch.tensor(float(classes))) for classes in (4, 5, 3, 7, 2, 2))
-        / 6
+    slot_masks[0, 0, 1, 3] = False
+    _, targets = PPOTrainer._opponent_intent_targets(
+        slot_labels, slot_masks, tera_labels, tera_masks
     )
-    assert loss == pytest.approx(expected.item())
+    logits["switch_species"] = torch.empty(0, 7, requires_grad=True)
+    loss = PPOTrainer._opponent_intent_loss(logits, targets)
+    assert loss == pytest.approx(((expected.sum() - expected[3]) / 5).item())
+    assert not loss.requires_grad
 
 
 def test_policy_belief_adapter_is_initially_exactly_compatible() -> None:

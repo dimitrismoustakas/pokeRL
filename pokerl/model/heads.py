@@ -2909,6 +2909,8 @@ class OpponentIntentHead(nn.Module):
         opp_active_reps: torch.Tensor,
         own_active_reps: torch.Tensor,
         opp_team_mask: torch.Tensor | None = None,
+        *,
+        rows: dict[str, torch.Tensor],
     ) -> dict[str, torch.Tensor]:
         if opp_active_reps.shape[-2] != 2 or own_active_reps.shape[-2] != 2:
             raise ValueError("Opponent intent requires two active slots per side.")
@@ -2936,18 +2938,22 @@ class OpponentIntentHead(nn.Module):
         slot_latent = self.slot_fuse(
             torch.cat([base_slot_query, opponent_team_summary], dim=-1)
         )
-        tera_latent = self.tera_query(
-            torch.cat([context, slot_latent.flatten(start_dim=1)], dim=-1)
-        )
+        # Each task has different supervision. Gather before projecting to
+        # the full move and species vocabularies, especially for rare switches.
+        slots = slot_latent.flatten(0, 1)
+        tera_inputs = torch.cat([context, slot_latent.flatten(start_dim=1)], dim=-1)
+        tera_latent = self.tera_query(tera_inputs.index_select(0, rows["tera_use"]))
         return {
-            "opp_intent_kind_logits": self.kind_head(slot_latent),
-            "opp_intent_move_logits": self.move_head(slot_latent),
-            "opp_intent_target_logits": self.target_head(slot_latent),
-            "opp_intent_switch_species_logits": self.switch_species_head(slot_latent),
-            "opp_intent_tera_use_logits": self.tera_use_head(tera_latent),
-            "opp_intent_tera_slot_logits": self.tera_slot_score(slot_latent).squeeze(
-                -1
+            "kind": self.kind_head(slots.index_select(0, rows["kind"])),
+            "move": self.move_head(slots.index_select(0, rows["move"])),
+            "target": self.target_head(slots.index_select(0, rows["target"])),
+            "switch_species": self.switch_species_head(
+                slots.index_select(0, rows["switch_species"])
             ),
+            "tera_use": self.tera_use_head(tera_latent),
+            "tera_slot": self.tera_slot_score(
+                slot_latent.index_select(0, rows["tera_slot"])
+            ).squeeze(-1),
         }
 
 
