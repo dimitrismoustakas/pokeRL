@@ -17,7 +17,6 @@ from ..model.agent import PokeAgent, policy_weights
 from ..model.preview_cache import TeamPreviewCache
 from .inference_batch import BatchSchema, PackedInputs
 from ..config import TrainingConfig
-from ..env.vector_inputs import VectorInputRow
 from ..env.actions import (
     NUM_TERA_CHOICES,
 )
@@ -94,20 +93,7 @@ class LeagueMember:
         self.lifetime_draws += draws
 
 
-@dataclass
-class _InferenceRow:
-    obs: Mapping[str, np.ndarray]
-    masks: Mapping[str, np.ndarray] | None
-    hidden: tuple[torch.Tensor, torch.Tensor] | None
-
-
-def _shared_vector_columns(rows):
-    first = rows[0]
-    if isinstance(first, VectorInputRow) and all(
-        isinstance(row, VectorInputRow) and row.columns is first.columns for row in rows
-    ):
-        return first.columns
-    return None
+HiddenState = tuple[torch.Tensor, torch.Tensor] | None
 
 
 @dataclass
@@ -294,27 +280,16 @@ class _LeagueInferenceService:
             self._host_batch_buffers.clear()
 
     @staticmethod
-    def _batch_schema(
-        mappings: list[Mapping[str, np.ndarray]],
-    ) -> BatchSchema:
-        columns = _shared_vector_columns(mappings)
-        if columns is not None:
-            return tuple(
-                (key, array.shape[1:], array.dtype.str)
-                for key, array in columns.items()
-            )
+    def _batch_schema(columns: Mapping[str, np.ndarray]) -> BatchSchema:
         return tuple(
-            (key, value.shape, value.dtype.str) for key, value in mappings[0].items()
+            (key, array.shape[1:], array.dtype.str) for key, array in columns.items()
         )
 
     def _pack_cpu_batch(
-        self,
-        cache_key: str,
-        mappings: list[Mapping[str, np.ndarray]],
-    ) -> tuple[PackedInputs, int]:
-        """Pack one request batch into reusable worker-private CPU storage."""
-        schema = self._batch_schema(mappings)
-        batch_size = len(mappings)
+        self, cache_key: str, columns: Mapping[str, np.ndarray], indices: np.ndarray
+    ) -> PackedInputs:
+        schema = self._batch_schema(columns)
+        batch_size = len(indices)
         caches = self._host_batch_buffers
         buffers = caches.get(cache_key)
         if buffers is None or buffers.schema != schema:
@@ -325,8 +300,8 @@ class _LeagueInferenceService:
             buffers = PackedInputs(schema, capacity, torch.device("cpu"))
             caches[cache_key] = buffers
 
-        self._pack_input_rows(buffers, mappings, size=batch_size)
-        return buffers, batch_size
+        self._pack_input_rows(buffers, columns, indices)
+        return buffers
 
     def _copy_staged_batch_to_device(
         self,
@@ -391,12 +366,14 @@ class _LeagueInferenceService:
         self,
         checkpoint_path: str,
         agent: PokeAgent,
-        requests: list[_InferenceRow],
-        request_masks: list[Mapping[str, np.ndarray]],
+        observations: Mapping[str, np.ndarray],
+        masks: Mapping[str, np.ndarray],
+        indices: np.ndarray,
+        states: list[HiddenState],
     ):
         """Run one logical request batch through bounded fixed-shape graphs."""
         chunk_size = self._cuda_graph_batch_size
-        chunks = range(0, len(requests), chunk_size)
+        chunks = range(0, len(states), chunk_size)
         hidden_rows = []
 
         saved_rng: torch.Tensor | None = None
@@ -405,24 +382,20 @@ class _LeagueInferenceService:
                 saved_rng = torch.cuda.get_rng_state(self._device).clone()
                 sampling_exponentials = self._make_sampling_exponentials(
                     agent,
-                    len(requests),
+                    len(states),
                 )
                 actions = torch.empty(
-                    (len(requests), 3), dtype=torch.long, device="cpu", pin_memory=True
+                    (len(states), 3), dtype=torch.long, device="cpu", pin_memory=True
                 )
                 inputs_copied = torch.cuda.Event() if len(chunks) > 1 else None
                 for start in chunks:
                     if start:
                         # The same pinned inputs are refilled for the next graph.
                         inputs_copied.synchronize()
-                    stop = min(start + chunk_size, len(requests))
-                    chunk = requests[start:stop]
-                    chunk_masks = request_masks[start:stop]
-
+                    stop = min(start + chunk_size, len(states))
+                    chunk = states[start:stop]
                     executor = self._prepare_cuda_graph_executor(
-                        checkpoint_path,
-                        [request.obs for request in chunk],
-                        chunk_masks,
+                        checkpoint_path, observations, masks, indices[start:stop]
                     )
 
                     if executor.graph is None:
@@ -460,8 +433,8 @@ class _LeagueInferenceService:
             return None
 
         self._cuda_graph_replays += len(chunks)
-        self._cuda_graph_real_rows += len(requests)
-        self._cuda_graph_padded_rows += len(chunks) * chunk_size - len(requests)
+        self._cuda_graph_real_rows += len(states)
+        self._cuda_graph_padded_rows += len(chunks) * chunk_size - len(states)
         return list(zip(actions.numpy(), hidden_rows, strict=True))
 
     def _make_sampling_exponentials(
@@ -493,8 +466,9 @@ class _LeagueInferenceService:
     def _prepare_cuda_graph_executor(
         self,
         checkpoint_path: str,
-        observations: list[Mapping[str, np.ndarray]],
-        masks: list[Mapping[str, np.ndarray]],
+        observations: Mapping[str, np.ndarray],
+        masks: Mapping[str, np.ndarray],
+        indices: np.ndarray,
     ) -> _CudaGraphExecutor:
         obs_schema = self._batch_schema(observations)
         masks_schema = self._batch_schema(masks)
@@ -540,49 +514,29 @@ class _LeagueInferenceService:
             self._cuda_graph_hits += 1
             graphs.move_to_end(checkpoint_path)
 
-        self._pack_input_rows(
-            executor.obs_host, observations, size=executor.obs_host.capacity
-        )
-        self._pack_input_rows(
-            executor.masks_host, masks, size=executor.masks_host.capacity
-        )
+        # Duplicate the last legal input in the unused graph rows. Only the
+        # real rows consume random draws or return actions and recurrent state.
+        size = executor.obs_host.capacity
+        if len(indices) < size:
+            padded = np.full(size, indices[-1], dtype=np.intp)
+            padded[: len(indices)] = indices
+            indices = padded
+        self._pack_input_rows(executor.obs_host, observations, indices)
+        self._pack_input_rows(executor.masks_host, masks, indices)
         return executor
 
     @staticmethod
     def _pack_input_rows(
-        buffers: PackedInputs,
-        mappings: list[Mapping[str, np.ndarray]],
-        *,
-        size: int,
+        buffers: PackedInputs, columns: Mapping[str, np.ndarray], indices: np.ndarray
     ) -> None:
-        batch_size = len(mappings)
-        if not 0 < batch_size <= size <= buffers.capacity:
-            raise ValueError("Inference batch exceeds its input buffer capacity.")
-        columns = _shared_vector_columns(mappings)
-        if columns is not None:
-            indices = np.empty(size, dtype=np.intp)
-            indices[:batch_size] = [row.lane for row in mappings]
-            indices[batch_size:] = indices[batch_size - 1]
-            for key, array in columns.items():
-                buffers.arrays[key][:size] = array[indices]
-            return
-        for key, _, _ in buffers.schema:
-            np.stack(
-                [mapping[key] for mapping in mappings],
-                axis=0,
-                out=buffers.arrays[key][:batch_size],
-                casting="no",
-            )
-            if batch_size < size:
-                buffers.arrays[key][batch_size:size] = buffers.arrays[key][
-                    batch_size - 1
-                ]
+        for key, array in columns.items():
+            buffers.arrays[key][: len(indices)] = array[indices]
 
     def _capture_cuda_graph(
         self,
         executor: _CudaGraphExecutor,
         agent: PokeAgent,
-        requests: list[_InferenceRow],
+        states: list[HiddenState],
     ) -> None:
         if self._cuda_stream is None:
             self._cuda_stream = torch.cuda.Stream(device=self._device)
@@ -627,7 +581,7 @@ class _LeagueInferenceService:
         try:
             with torch.cuda.stream(self._cuda_stream), torch.inference_mode():
                 self._copy_cuda_graph_inputs(executor)
-                self._stage_cuda_graph_hidden(executor, requests)
+                self._stage_hidden(executor.hidden, states)
                 for _ in range(self._CUDA_GRAPH_WARMUP_CALLS):
                     agent(
                         executor.obs_device.tensors,
@@ -673,43 +627,26 @@ class _LeagueInferenceService:
         mask_source = next(iter(executor.masks_host.group_tensors.values()))
         mask_destination.copy_(mask_source, non_blocking=True)
 
-    def _stage_cuda_graph_hidden(
-        self,
-        executor: _CudaGraphExecutor,
-        requests: list[_InferenceRow],
+    def _stage_hidden(
+        self, destination: HiddenState, states: list[HiddenState]
     ) -> None:
-        if executor.hidden is None:
+        if destination is None:
             return
-        static_h, static_c = executor.hidden
-        static_h.zero_()
-        static_c.zero_()
-        batch_size = len(requests)
-        if all(request.hidden is not None for request in requests):
-            h = torch.cat(
-                [self._to_inference_device(request.hidden[0]) for request in requests],
-                dim=1,
-            )
-            c = torch.cat(
-                [self._to_inference_device(request.hidden[1]) for request in requests],
-                dim=1,
-            )
-            static_h[:, :batch_size].copy_(h)
-            static_c[:, :batch_size].copy_(c)
-            return
-        for index, request in enumerate(requests):
-            if request.hidden is None:
-                continue
-            static_h[:, index : index + 1].copy_(
-                self._to_inference_device(request.hidden[0])
-            )
-            static_c[:, index : index + 1].copy_(
-                self._to_inference_device(request.hidden[1])
-            )
+        for component, target in enumerate(destination):
+            # One batched copy per component even when a chunk mixes new
+            # battles (zero state) with continuing ones.
+            target.zero_()
+            empty = target[:, :1]
+            rows = [
+                empty if state is None else self._to_inference_device(state[component])
+                for state in states
+            ]
+            target[:, : len(states)].copy_(torch.cat(rows, dim=1))
 
     def _replay_cuda_graph(
         self,
         executor: _CudaGraphExecutor,
-        requests: list[_InferenceRow],
+        states: list[HiddenState],
         actions: torch.Tensor,
         inputs_copied: torch.cuda.Event | None,
         sampling_exponentials: tuple[
@@ -721,12 +658,12 @@ class _LeagueInferenceService:
     ) -> list[tuple[torch.Tensor, torch.Tensor] | None]:
         if self._cuda_stream is None or executor.graph is None:
             raise RuntimeError("CUDA graph executor was not captured.")
-        batch_size = len(requests)
+        batch_size = len(states)
         with torch.cuda.stream(self._cuda_stream), torch.inference_mode():
             self._copy_cuda_graph_inputs(executor)
             if inputs_copied is not None:
                 inputs_copied.record(self._cuda_stream)
-            self._stage_cuda_graph_hidden(executor, requests)
+            self._stage_hidden(executor.hidden, states)
             if executor.sampling_exponentials is None:
                 raise RuntimeError("CUDA graph sampling inputs were not allocated.")
             for static_values in executor.sampling_exponentials:
@@ -763,29 +700,28 @@ class _LeagueInferenceService:
         self._cuda_graph_evictions += len(graphs)
         graphs.clear()
 
-    def _run_battle_batch(self, checkpoint_path: str, requests: list[_InferenceRow]):
+    def _run_battle_batch(self, checkpoint_path, observations, masks, indices, hidden):
+        count = len(indices)
         histogram = self._action_batch_size_histogram
-        bucket = _action_batch_size_bucket(len(requests))
-        histogram[bucket] += 1
+        histogram[_action_batch_size_bucket(count)] += 1
         agent = self._get_agent(checkpoint_path)
-        masks = [row.masks for row in requests]
+        states = [hidden[i] for i in indices]
         if self._cuda_graphs_enabled:
             results = self._run_cuda_graph_battle_batch(
-                checkpoint_path, agent, requests, masks
+                checkpoint_path, agent, observations, masks, indices, states
             )
             if results is not None:
                 return results
 
-        obs_host, count = self._pack_cpu_batch(
-            "battle_obs", [row.obs for row in requests]
-        )
-        masks_host, _ = self._pack_cpu_batch("battle_masks", masks)
+        obs_host = self._pack_cpu_batch("battle_obs", observations, indices)
+        masks_host = self._pack_cpu_batch("battle_masks", masks, indices)
         with cuda_model_execution(self._device):
             obs = self._copy_staged_batch_to_device("battle_obs", obs_host, count)
             legal = self._copy_staged_batch_to_device(
                 "battle_masks", masks_host, count, force_bool=True
             )
-            hidden = self._build_hidden_batch(agent, requests)
+            hidden = agent.initial_hidden(count)
+            self._stage_hidden(hidden, states)
             with torch.inference_mode(), self._device_execution_context():
                 out = agent(
                     obs,
@@ -845,42 +781,6 @@ class _LeagueInferenceService:
             if graph is not None:
                 self._cuda_graphs[checkpoint_path] = graph
         return agent
-
-    def _build_hidden_batch(
-        self,
-        agent: PokeAgent,
-        requests: list[_InferenceRow],
-    ) -> tuple[torch.Tensor, torch.Tensor] | None:
-        if all(request.hidden is not None for request in requests):
-            return (
-                torch.cat(
-                    [
-                        self._to_inference_device(request.hidden[0])
-                        for request in requests
-                    ],
-                    dim=1,
-                ),
-                torch.cat(
-                    [
-                        self._to_inference_device(request.hidden[1])
-                        for request in requests
-                    ],
-                    dim=1,
-                ),
-            )
-
-        hidden_batch = agent.initial_hidden(len(requests))
-        if hidden_batch is None:
-            return None
-
-        h_batch, c_batch = hidden_batch
-        for index, request in enumerate(requests):
-            if request.hidden is None:
-                continue
-            h_req, c_req = request.hidden
-            h_batch[:, index : index + 1].copy_(self._to_inference_device(h_req))
-            c_batch[:, index : index + 1].copy_(self._to_inference_device(c_req))
-        return h_batch, c_batch
 
     def _to_inference_device(self, tensor: torch.Tensor) -> torch.Tensor:
         if tensor.device.type == self._device.type and (
@@ -967,12 +867,11 @@ class League:
         """Last completed update represented by the payoff/archive state."""
         return self._current_update
 
-    def vector_actions(self, paths, observations, masks, hidden):
+    def vector_actions(self, paths, observations, masks, indices, hidden):
         def forward(path, lanes):
-            requests = [
-                _InferenceRow(observations[i], masks[i], hidden[i]) for i in lanes
-            ]
-            return self._inference._run_battle_batch(path, requests)
+            return self._inference._run_battle_batch(
+                path, observations, masks, indices[lanes], hidden
+            )
 
         return self._inference.run_grouped(paths, forward)
 

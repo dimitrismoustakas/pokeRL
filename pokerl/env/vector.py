@@ -275,9 +275,10 @@ class PikaproVectorEnv:
         masks = {key: self.block[key][:, 1] for key in ("joint", "can_tera")}
         return self.league.vector_actions(
             [self.active_paths[lane] for lane in lanes],
-            [VectorInputRow(obs, lane) for lane in lanes],
-            [VectorInputRow(masks, lane) for lane in lanes],
-            [self.opponent_hidden[lane] for lane in lanes],
+            obs,
+            masks,
+            lanes,
+            self.opponent_hidden,
         )
 
     def _finish(self, lanes, rewards, infos):

@@ -7,14 +7,9 @@ import torch
 import pokerl.training.league as league_module
 from pokerl.config import ModelConfig, TrainingConfig
 from pokerl.data import GameData
-from pokerl.env.vector_inputs import VectorInputRow
 from pokerl.model.agent import PokeAgent
 from pokerl.training.inference_batch import PackedInputs
-from pokerl.training.league import League
-from pokerl.training.league import (
-    _InferenceRow,
-    _LeagueInferenceService,
-)
+from pokerl.training.league import League, _LeagueInferenceService
 
 
 def _service_stub():
@@ -99,19 +94,16 @@ def test_league_battle_inference_synchronizes_before_publishing_device_samples(
         slice_hidden(hidden, index),
     )[1]
 
-    requests = [
-        _InferenceRow(
-            obs={"x": np.full((2,), index, dtype=np.float32)},
-            masks={
-                "joint": np.ones((3, 4), dtype=bool),
-                "can_tera": np.ones((2,), dtype=bool),
-            },
-            hidden=None,
-        )
-        for index in range(2)
-    ]
-
-    results = service._run_battle_batch("checkpoint.pt", requests)
+    results = service._run_battle_batch(
+        "checkpoint.pt",
+        {"x": np.array([[0, 0], [1, 1]], dtype=np.float32)},
+        {
+            "joint": np.ones((2, 3, 4), dtype=bool),
+            "can_tera": np.ones((2, 2), dtype=bool),
+        },
+        np.arange(2),
+        [None, None],
+    )
 
     assert events == [
         ("enter", "cpu"),
@@ -174,82 +166,40 @@ class _RecordingBatchAgent:
         return {"actions": actions, "hidden": (hidden, hidden + 100)}
 
 
-def _staging_requests(
-    batch_size: int,
-    *,
-    offset: int,
-    wide: bool = False,
-) -> list[_InferenceRow]:
-    requests = []
-    for index in range(batch_size):
-        value = offset + index
-        if not wide:
-            obs = {
-                "x": np.asarray([value + 0.25, value + 0.75], dtype=np.float32),
-                "ids": np.asarray([value], dtype=np.int64),
-            }
-            masks = {
-                "joint": np.asarray(
-                    [
-                        [True, index % 2 == 0, False],
-                        [False, True, index % 3 == 0],
-                    ],
-                    dtype=np.bool_,
-                ),
-                "can_tera": np.asarray([index % 2 == 0, True], dtype=np.bool_),
-            }
-        else:
-            obs = {
-                "x": np.asarray(
-                    [value + 0.125, value + 0.5, value + 0.875],
-                    dtype=np.float64,
-                ),
-                "ids": np.asarray([value, value + 1], dtype=np.int32),
-                "flag": np.asarray([index % 2], dtype=np.uint8),
-            }
-            masks = {
-                "joint": np.asarray(
-                    [
-                        [True, False],
-                        [index % 2 == 0, True],
-                        [False, True],
-                    ],
-                    dtype=np.bool_,
-                ),
-                "can_tera": np.asarray([True, index % 2 == 1], dtype=np.bool_),
-                "forced": np.asarray([index % 3 == 0], dtype=np.bool_),
-            }
-        requests.append(
-            _InferenceRow(
-                obs=obs,
-                masks=masks,
-                hidden=None,
-            )
-        )
-    return requests
+def _staging_requests(batch_size: int, *, offset: int, wide: bool = False):
+    i = np.arange(batch_size)
+    values = offset + i[:, None]
+    if wide:
+        obs = {
+            "x": values + [0.125, 0.5, 0.875],
+            "ids": (values + [0, 1]).astype(np.int32),
+            "flag": (i[:, None] % 2).astype(np.uint8),
+        }
+        masks = {
+            "joint": np.broadcast_to(np.eye(3, 2, dtype=bool), (batch_size, 3, 2)),
+            "can_tera": np.column_stack((i >= 0, i % 2 == 1)),
+            "forced": (i[:, None] % 3 == 0),
+        }
+    else:
+        obs = {
+            "x": (values + [0.25, 0.75]).astype(np.float32),
+            "ids": values.astype(np.int64),
+        }
+        masks = {
+            "joint": np.broadcast_to(np.eye(2, 3, dtype=bool), (batch_size, 2, 3)),
+            "can_tera": np.column_stack((i % 2 == 0, i >= 0)),
+        }
+    return obs, masks, i[::-1], [None] * batch_size
 
 
-def _reference_stacked_batch(requests: list[_InferenceRow]):
-    obs = {
-        key: torch.from_numpy(np.stack([request.obs[key] for request in requests]))
-        for key in requests[0].obs
+def _assert_recorded_batch_matches_reference(agent, requests, results) -> None:
+    obs, masks, indices, _ = requests
+    expected_obs = {
+        key: torch.from_numpy(values[indices]) for key, values in obs.items()
     }
-    assert requests[0].masks is not None
-    masks = {
-        key: torch.from_numpy(
-            np.stack([request.masks[key] for request in requests])
-        ).bool()
-        for key in requests[0].masks
+    expected_masks = {
+        key: torch.from_numpy(values[indices]).bool() for key, values in masks.items()
     }
-    return obs, masks
-
-
-def _assert_recorded_batch_matches_reference(
-    agent: _RecordingBatchAgent,
-    requests: list[_InferenceRow],
-    results,
-) -> None:
-    expected_obs, expected_masks = _reference_stacked_batch(requests)
     actual_obs, actual_masks = agent.calls[-1]
     assert actual_obs.keys() == expected_obs.keys()
     assert actual_masks.keys() == expected_masks.keys()
@@ -260,7 +210,7 @@ def _assert_recorded_batch_matches_reference(
         assert actual_masks[key].dtype == torch.bool
         assert torch.equal(actual_masks[key], expected_masks[key])
 
-    batch_size = len(requests)
+    batch_size = len(indices)
     mask_count = sum(
         value.reshape(batch_size, -1).long().sum(dim=1)
         for value in expected_masks.values()
@@ -285,20 +235,11 @@ def test_vector_lane_gather_preserves_request_order_and_padding() -> None:
         "field": np.arange(32, dtype=np.float32).reshape(8, 4)[1::2],
         "legal": np.arange(8)[1::2] > 3,
     }
-    lanes = [2, 0, 3]
-    rows = [VectorInputRow(columns, lane) for lane in lanes]
-    schema = service._batch_schema(rows)
-    buffers = PackedInputs(schema, 5, torch.device("cpu"))
-    service._pack_input_rows(buffers, rows, size=5)
+    buffers = PackedInputs(service._batch_schema(columns), 5, torch.device("cpu"))
+    indices = np.array([2, 0, 3, 3, 3])
+    service._pack_input_rows(buffers, columns, indices)
     for key, column in columns.items():
-        np.testing.assert_array_equal(buffers.arrays[key], column[[2, 0, 3, 3, 3]])
-
-    # A batch may also contain independently constructed observations.
-    rows[1] = {key: value[1] for key, value in columns.items()}
-    assert service._batch_schema(rows) == schema
-    service._pack_input_rows(buffers, rows, size=3)
-    for key, column in columns.items():
-        np.testing.assert_array_equal(buffers.arrays[key][:3], column[[2, 1, 3]])
+        np.testing.assert_array_equal(buffers.arrays[key], column[indices])
 
 
 def test_league_staging_reuses_capacity_without_exposing_stale_rows() -> None:
@@ -307,7 +248,7 @@ def test_league_staging_reuses_capacity_without_exposing_stale_rows() -> None:
     service._get_agent = lambda _checkpoint_path: agent
 
     first = _staging_requests(3, offset=10)
-    results = service._run_battle_batch("checkpoint.pt", first)
+    results = service._run_battle_batch("checkpoint.pt", *first)
     _assert_recorded_batch_matches_reference(agent, first, results)
     first_host = service._host_batch_buffers["battle_obs"]
     first_pointers = {
@@ -317,7 +258,7 @@ def test_league_staging_reuses_capacity_without_exposing_stale_rows() -> None:
     assert first_host.capacity == 3
 
     smaller = _staging_requests(1, offset=100)
-    results = service._run_battle_batch("checkpoint.pt", smaller)
+    results = service._run_battle_batch("checkpoint.pt", *smaller)
     _assert_recorded_batch_matches_reference(agent, smaller, results)
     reused_host = service._host_batch_buffers["battle_obs"]
     assert reused_host is first_host
@@ -328,14 +269,14 @@ def test_league_staging_reuses_capacity_without_exposing_stale_rows() -> None:
     assert agent.calls[-1][0]["x"].shape == (1, 2)
 
     larger = _staging_requests(5, offset=200)
-    results = service._run_battle_batch("checkpoint.pt", larger)
+    results = service._run_battle_batch("checkpoint.pt", *larger)
     _assert_recorded_batch_matches_reference(agent, larger, results)
     grown_host = service._host_batch_buffers["battle_obs"]
     assert grown_host is not first_host
     assert grown_host.capacity >= 5
 
     changed_schema = _staging_requests(2, offset=300, wide=True)
-    results = service._run_battle_batch("checkpoint.pt", changed_schema)
+    results = service._run_battle_batch("checkpoint.pt", *changed_schema)
     _assert_recorded_batch_matches_reference(agent, changed_schema, results)
     rebuilt_host = service._host_batch_buffers["battle_obs"]
     assert rebuilt_host is not grown_host
@@ -346,7 +287,7 @@ def test_league_staging_reuses_capacity_without_exposing_stale_rows() -> None:
 def test_action_batch_size_profile_accumulates_once_per_batch() -> None:
     service = _service_stub()
     service._get_agent = lambda path: _RecordingBatchAgent()
-    service._run_battle_batch("checkpoint.pt", _staging_requests(4, offset=0))
+    service._run_battle_batch("checkpoint.pt", *_staging_requests(4, offset=0))
 
     assert service.cache_info()["action_batch_size_histogram"] == {
         "1": 0,
@@ -400,9 +341,9 @@ def test_league_staging_packs_cpu_before_entering_cuda_guard(
     service._get_agent = lambda _checkpoint_path: agent
     original_pack = service._pack_cpu_batch
 
-    def recording_pack(cache_key, mappings):
+    def recording_pack(cache_key, columns, indices):
         events.append(f"pack:{cache_key}")
-        return original_pack(cache_key, mappings)
+        return original_pack(cache_key, columns, indices)
 
     @contextmanager
     def recording_guard(device):
@@ -417,7 +358,7 @@ def test_league_staging_packs_cpu_before_entering_cuda_guard(
     monkeypatch.setattr(league_module, "cuda_model_execution", recording_guard)
     service._run_battle_batch(
         "checkpoint.pt",
-        _staging_requests(2, offset=0),
+        *_staging_requests(2, offset=0),
     )
 
     assert events[:3] == ["pack:battle_obs", "pack:battle_masks", "guard:enter"]
@@ -432,7 +373,7 @@ def test_league_staging_reuses_cuda_buffers_for_smaller_active_batch() -> None:
     service._get_agent = lambda _checkpoint_path: agent
 
     first = _staging_requests(3, offset=10)
-    results = service._run_battle_batch("checkpoint.pt", first)
+    results = service._run_battle_batch("checkpoint.pt", *first)
     _assert_recorded_batch_matches_reference(agent, first, results)
     obs_buffers = service._device_batch_buffers["battle_obs"]
     mask_buffers = service._device_batch_buffers["battle_masks"]
@@ -446,7 +387,7 @@ def test_league_staging_reuses_cuda_buffers_for_smaller_active_batch() -> None:
     }
 
     smaller = _staging_requests(1, offset=100)
-    results = service._run_battle_batch("checkpoint.pt", smaller)
+    results = service._run_battle_batch("checkpoint.pt", *smaller)
     _assert_recorded_batch_matches_reference(agent, smaller, results)
     assert service._device_batch_buffers["battle_obs"] is obs_buffers
     assert service._device_batch_buffers["battle_masks"] is mask_buffers

@@ -179,9 +179,9 @@ def test_opening_eject_pack_replacement_precedes_first_learner_decision(monkeypa
     intimidate_lead = [3, 0, 1, 2]
     replacements = []
 
-    def choose_replacement(paths, rows, masks, hidden):
+    def choose_replacement(paths, obs, masks, indices, hidden):
         assert len(paths) == 1
-        joint = masks[0]["joint"]
+        joint = masks["joint"][indices[0]]
         first = np.flatnonzero(joint[0])[0]
         second = np.flatnonzero(joint[1 + first])[0]
         replacements.append([first, second, 0])

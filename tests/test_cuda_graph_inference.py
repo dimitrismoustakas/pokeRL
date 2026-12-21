@@ -19,7 +19,7 @@ from pokerl.env.observation import (
 from pokerl.model.agent import PokeAgent
 from pokerl.model.preview_cache import TeamPreviewCache
 from pokerl.team_pool import default_team_pool_manifest_path, load_team_pool
-from pokerl.training.league import _InferenceRow, _LeagueInferenceService
+from pokerl.training.league import _LeagueInferenceService
 from pokerl.training.rollout_policy import RolloutPolicy
 from pokerl.training.inference_batch import InputTransfer
 
@@ -98,30 +98,17 @@ def _service(
     return service
 
 
-def _requests(
-    batch_size: int,
-    *,
-    with_hidden: bool = True,
-) -> list[_InferenceRow]:
-    requests = []
-    for index in range(batch_size):
-        legal = np.zeros(8, dtype=np.bool_)
-        legal[index % 8] = True
-        legal[(index + 3) % 8] = True
-        hidden = None
-        if with_hidden:
-            hidden = (
-                torch.full((1, 1, 1), float(index), device="cuda"),
-                torch.full((1, 1, 1), float(2 * index), device="cuda"),
-            )
-        requests.append(
-            _InferenceRow(
-                obs={"x": np.full(8, 0.01 * (index + 1), dtype=np.float32)},
-                masks={"legal": legal},
-                hidden=hidden,
-            )
-        )
-    return requests
+def _requests(batch_size: int, *, with_hidden: bool = True):
+    index = np.arange(batch_size)
+    obs = {"x": np.repeat(0.01 * (index[:, None] + 1), 8, axis=1).astype(np.float32)}
+    legal = np.zeros((batch_size, 8), dtype=np.bool_)
+    legal[index, index % 8] = True
+    legal[index, (index + 3) % 8] = True
+    states = [None] * batch_size
+    if with_hidden:
+        h = torch.arange(batch_size, device="cuda", dtype=torch.float32).view(1, -1, 1)
+        states = list(zip(h.split(1, dim=1), (2 * h).split(1, dim=1), strict=True))
+    return obs, {"legal": legal}, index, states
 
 
 def _run(service, requests, path="a.pt"):
@@ -129,7 +116,7 @@ def _run(service, requests, path="a.pt"):
     # synchronizes. Mirror that ownership contract for tensors built directly
     # by this test on the default stream.
     torch.cuda.synchronize()
-    return service._run_battle_batch(path, requests)
+    return service._run_battle_batch(path, *requests)
 
 
 def test_cuda_graph_handles_padded_split_batches_legality_and_hidden() -> None:
@@ -137,22 +124,24 @@ def test_cuda_graph_handles_padded_split_batches_legality_and_hidden() -> None:
     try:
         for batch_size in (1, 23, 36, 72):
             requests = _requests(batch_size)
+            _, masks, lanes, states = requests
+            states[1::3] = [None] * len(states[1::3])
+            lanes[:] = lanes[::-1].copy()
             results = _run(service, requests)
-            for index, ((actions, hidden), request) in enumerate(
-                zip(results, requests, strict=True)
-            ):
-                assert request.masks is not None
-                assert request.masks["legal"][actions[0]]
-                assert actions[0] == np.flatnonzero(request.masks["legal"])[-1]
+            for index, (actions, hidden) in zip(lanes, results, strict=True):
+                legal = masks["legal"][index]
+                assert legal[actions[0]]
+                assert actions[0] == np.flatnonzero(legal)[-1]
                 assert actions[1] == actions[0]
                 assert actions[2] == 0
                 assert hidden is not None
                 expected_increment = 0.01 * (index + 1)
+                previous = index if states[index] is not None else 0
                 assert hidden[0].item() == pytest.approx(
-                    index + expected_increment,
+                    previous + expected_increment,
                     abs=1e-5,
                 )
-                assert hidden[1].item() == pytest.approx(2 * index + 1.0)
+                assert hidden[1].item() == pytest.approx(2 * previous + 1.0)
 
         info = service.cache_info()
         assert info["cuda_graph_captures"] == 1
@@ -392,17 +381,10 @@ def test_full_agent_graph_matches_eager_across_batches_and_weight_swaps(
             eager_next_rng = torch.cuda.get_rng_state().clone()
 
             torch.cuda.set_rng_state(saved_rng)
-            requests = [
-                _InferenceRow(
-                    obs={key: value[index].copy() for key, value in obs_np.items()},
-                    masks={key: value[index].copy() for key, value in masks_np.items()},
-                    hidden=(
-                        hidden[0][:, index : index + 1],
-                        hidden[1][:, index : index + 1],
-                    ),
-                )
-                for index in range(batch_size)
-            ]
+            states = list(
+                zip(hidden[0].split(1, dim=1), hidden[1].split(1, dim=1), strict=True)
+            )
+            requests = obs_np, masks_np, np.arange(batch_size), states
             graph_results = _run(service, requests, path=path)
             graph_actions = np.stack([result[0] for result in graph_results])
             graph_hidden = (
