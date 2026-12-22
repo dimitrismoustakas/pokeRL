@@ -247,7 +247,7 @@ def parse_args() -> argparse.Namespace:
         "--num-minibatches",
         type=int,
         default=None,
-        help="Split each PPO epoch into this many minibatches for one accumulated optimizer step.",
+        help="Split each PPO epoch into this many minibatches, with one optimizer step per minibatch.",
     )
     parser.add_argument(
         "--bptt-chunk-steps",

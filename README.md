@@ -22,7 +22,7 @@ uv run python -m scripts.train --device cpu --num-envs 2 --rollout-steps 8 `
   --tera-exploration-decay-updates 2 --checkpoint-dir checkpoints/example
 ```
 
-By default, each update collects 9,216 battle decisions across 576 battles and runs four PPO epochs. Each epoch takes one optimizer step over the full rollout, including team previews. `--num-minibatches` controls how many chunks share that step to fit GPU memory.
+By default, each update collects 9,216 battle decisions across 576 battles and runs four PPO epochs. Each epoch splits the rollout into four minibatches (`--num-minibatches`). Each optimizer step uses 2,304 battle decisions plus a share of the team previews, for 16 steps per update.
 
 On the local 4 GB Quadro T2000, use `--device cuda --opponent-groups 2`. Use 144 environments to collect 64 consecutive steps per environment at the same rollout size.
 

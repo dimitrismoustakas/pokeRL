@@ -216,8 +216,8 @@ class PPOTrainer:
         the LSTM can be unrolled through the full rollout sequence with correct
         gradient flow across episode boundaries (hidden state is zeroed on done).
         Preview decisions are shuffled independently and evenly paired with
-        those recurrent minibatches. Accumulate their gradients at fixed
-        weights, then clip and take one optimizer step per full rollout pass.
+        those recurrent minibatches. Each pair gets one joint backward pass,
+        gradient clip and optimizer step.
 
         Returns a dict of loss metrics for logging.
         """
@@ -336,8 +336,8 @@ class PPOTrainer:
         dones_seq = batch.dones  # (T, E)
         dones_seq_cpu = dones_seq.detach().to(device="cpu")
         total_decision_count = T * E + preview_count
-        # Averaging the minibatch losses below gives every battle and preview
-        # decision the same weight even when the last minibatch is smaller.
+        # Use the mean minibatch size so each battle and preview decision
+        # has the same weight even when the last minibatch is smaller.
         decision_minibatch_scale = self.config.num_minibatches / total_decision_count
         preview_valid_bring_slots = (
             int((~preview.obs["opp_mask"]).sum().item()) if preview_count else 0
@@ -368,7 +368,7 @@ class PPOTrainer:
         base_tera_none_prob_sum = torch.zeros((), device=self.device)
         base_tera_real_choice_evaluations = torch.zeros((), device=self.device)
         base_tera_slot_choice_evaluations = torch.zeros((), device=self.device)
-        num_chunks = 0
+        optimizer_steps = 0
         preview_metric_sums = {
             "policy": torch.zeros((), device=self.device),
             "value": torch.zeros((), device=self.device),
@@ -381,6 +381,7 @@ class PPOTrainer:
             "value_clip": torch.zeros((), device=self.device),
         }
         preview_metric_samples = 0
+        preview_optimizer_steps = 0
         preview_max_approx_kl = torch.zeros((), device=self.device)
         preview_max_exact_kl = torch.zeros((), device=self.device)
         pre_clip_global_grad_norm_sum = 0.0
@@ -465,7 +466,6 @@ class PPOTrainer:
             metric_sums["aux_damage_mse"] = torch.zeros((), device=self.device)
 
         for epoch in range(self.config.num_epochs):
-            self.optimizer.zero_grad(set_to_none=True)
             env_order_cpu = torch.randperm(E, device="cpu")
             env_minibatches = torch.tensor_split(
                 env_order_cpu,
@@ -484,6 +484,7 @@ class PPOTrainer:
             ):
                 if mb_envs_cpu.numel() == 0:
                     continue
+                self.optimizer.zero_grad(set_to_none=True)
                 mb_envs = mb_envs_cpu.to(device=self.device)
                 preview_indices = preview_indices_cpu.to(device=self.device)
                 E_mb = mb_envs.numel()
@@ -1192,8 +1193,24 @@ class PPOTrainer:
                         )
 
                 if not torch.isfinite(loss).item():
-                    raise FloatingPointError("Non-finite PPO loss during accumulation.")
-                (loss / self.config.num_minibatches).backward()
+                    raise FloatingPointError("Non-finite PPO loss.")
+                loss.backward()
+                global_grad_norm = float(
+                    nn.utils.clip_grad_norm_(
+                        self._trainable_params,
+                        self.config.max_grad_norm,
+                        error_if_nonfinite=True,
+                    )
+                )
+                self.optimizer.step()
+                optimizer_steps += 1
+                pre_clip_global_grad_norm_sum += global_grad_norm
+                pre_clip_global_grad_norm_max = max(
+                    pre_clip_global_grad_norm_max, global_grad_norm
+                )
+                global_grad_clip_count += int(
+                    global_grad_norm > self.config.max_grad_norm
+                )
                 if pending_memory_diagnostics is not None:
                     memory_gradient_diagnostics = pending_memory_diagnostics
                 for key, value in pending_aux_diagnostics.items():
@@ -1255,6 +1272,7 @@ class PPOTrainer:
                         .mean()
                     )
                     if preview_policy_loss is not None:
+                        preview_optimizer_steps += 1
                         preview_batch_size = int(preview_indices.numel())
                         preview_approx_kl = (
                             preview_ratio - 1.0
@@ -1311,25 +1329,10 @@ class PPOTrainer:
                             public_consequence_loss.detach()
                         )
                         metric_sums["aux_damage_mse"].add_(damage_mse.detach())
-                num_chunks += 1
-
-            global_grad_norm = float(
-                nn.utils.clip_grad_norm_(
-                    self._trainable_params,
-                    self.config.max_grad_norm,
-                    error_if_nonfinite=True,
-                )
-            )
-            self.optimizer.step()
-            pre_clip_global_grad_norm_sum += global_grad_norm
-            pre_clip_global_grad_norm_max = max(
-                pre_clip_global_grad_norm_max, global_grad_norm
-            )
-            global_grad_clip_count += int(global_grad_norm > self.config.max_grad_norm)
 
         self.global_step += T * E
         averaged = {
-            key: (value / num_chunks).item() for key, value in metric_sums.items()
+            key: (value / optimizer_steps).item() for key, value in metric_sums.items()
         }
         averaged["aux_damage_labeled_targets"] = (
             batch.public_consequence_damage_masks.sum().item()
@@ -1406,17 +1409,13 @@ class PPOTrainer:
             if preview_count
             else 0.0
         )
-        averaged["ppo_optimizer_steps"] = float(self.config.num_epochs)
+        averaged["ppo_optimizer_steps"] = float(optimizer_steps)
         averaged["global_grad_norm_pre_clip_mean"] = (
-            pre_clip_global_grad_norm_sum / self.config.num_epochs
+            pre_clip_global_grad_norm_sum / optimizer_steps
         )
         averaged["global_grad_norm_pre_clip_max"] = pre_clip_global_grad_norm_max
-        averaged["global_grad_clip_fraction"] = (
-            global_grad_clip_count / self.config.num_epochs
-        )
-        averaged["team_preview_joint_optimizer_steps"] = float(
-            self.config.num_epochs if preview_count else 0
-        )
+        averaged["global_grad_clip_fraction"] = global_grad_clip_count / optimizer_steps
+        averaged["team_preview_joint_optimizer_steps"] = float(preview_optimizer_steps)
         if preview_metric_samples > 0:
             preview_denominator = float(preview_metric_samples)
             preview_bring_denominator = (

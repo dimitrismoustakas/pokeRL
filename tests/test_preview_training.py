@@ -134,7 +134,7 @@ def _joint_rollout(
     return batch
 
 
-def test_joint_update_steps_once_per_epoch_across_preview_and_battle_shards() -> None:
+def test_joint_update_steps_once_per_battle_and_preview_minibatch() -> None:
     torch.manual_seed(13)
     agent = _JointAgent()
     trainer = PPOTrainer(
@@ -162,8 +162,8 @@ def test_joint_update_steps_once_per_epoch_across_preview_and_battle_shards() ->
         },
     )
     assert all(training for _size, training, _kwargs in agent.preview_calls[1:])
-    assert metrics["ppo_optimizer_steps"] == 2.0
-    assert metrics["team_preview_joint_optimizer_steps"] == 2.0
+    assert metrics["ppo_optimizer_steps"] == 4.0
+    assert metrics["team_preview_joint_optimizer_steps"] == 4.0
     assert np.isfinite(metrics["global_grad_norm_pre_clip_mean"])
     assert (
         metrics["global_grad_norm_pre_clip_max"]
@@ -179,7 +179,7 @@ def test_joint_update_steps_once_per_epoch_across_preview_and_battle_shards() ->
     optimizer_steps = {
         int(state["step"].item()) for state in trainer.optimizer.state.values()
     }
-    assert optimizer_steps == {2}
+    assert optimizer_steps == {4}
 
 
 def test_joint_loss_gives_every_battle_and_preview_decision_equal_weight() -> None:
@@ -190,6 +190,7 @@ def test_joint_loss_gives_every_battle_and_preview_decision_equal_weight() -> No
         TrainingConfig(
             num_epochs=1,
             num_minibatches=2,
+            max_grad_norm=1e6,
             value_coef=0.0,
             team_preview_value_coef=0.0,
             entropy_coef=0.0,
@@ -208,18 +209,23 @@ def test_joint_loss_gives_every_battle_and_preview_decision_equal_weight() -> No
         num_envs=3,
         preview_count=2,
     )
-    # A split into three and two decisions must match one full backward pass.
-    full = PPOTrainer(
-        copy.deepcopy(agent), copy.copy(trainer.config), torch.device("cpu")
-    )
-    full.config.num_minibatches = 1
-    expected = full.update(batch)
-    actual = trainer.update(batch)
-    assert actual["global_grad_norm_pre_clip_mean"] == pytest.approx(
-        expected["global_grad_norm_pre_clip_mean"], abs=1e-6
-    )
-    for split, whole in zip(agent.parameters(), full.agent.parameters(), strict=True):
-        torch.testing.assert_close(split.grad, whole.grad)
+    # At fixed weights, gradients for the unequal 3/2 split must average
+    # to the gradient of one batch containing all five decisions.
+    gradients = []
+
+    def capture_step():
+        gradients.append(
+            nn.utils.parameters_to_vector(
+                p.grad for p in agent.parameters() if p.grad is not None
+            )
+        )
+
+    trainer.optimizer.step = capture_step
+    trainer.update(batch)
+    trainer.config.num_minibatches = 1
+    trainer.update(batch)
+    first, second, whole = gradients
+    torch.testing.assert_close((first + second) / 2, whole)
 
 
 def test_exact_preview_kl_handles_masked_behavior_actions() -> None:
