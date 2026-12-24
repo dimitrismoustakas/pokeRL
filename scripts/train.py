@@ -12,6 +12,7 @@ import json
 import math
 import random
 import time
+from collections import Counter, deque
 from dataclasses import dataclass
 from pathlib import Path
 from contextlib import ExitStack
@@ -912,37 +913,53 @@ def summarize_observation_history(
 
 
 def summarize_first_tera_turns(
-    first_turns: list[int],
+    counts: Counter[int],
     completed_battles: int,
 ) -> dict[str, object]:
-    counts: dict[int, int] = {}
-    for turn in first_turns:
-        counts[turn] = counts.get(turn, 0) + 1
+    used = counts.total()
     return {
         "completed_battles": completed_battles,
-        "tera_used_battles": len(first_turns),
-        "tera_used_fraction": _safe_div(len(first_turns), completed_battles),
-        "turn_one_fraction": _safe_div(counts.get(1, 0), completed_battles),
-        "avg_first_tera_turn": (float(np.mean(first_turns)) if first_turns else 0.0),
+        "tera_used_battles": used,
+        "tera_used_fraction": _safe_div(used, completed_battles),
+        "turn_one_fraction": _safe_div(counts[1], completed_battles),
+        "avg_first_tera_turn": _safe_div(
+            sum(turn * n for turn, n in counts.items()), used
+        ),
         "first_tera_turn_distribution": [
             {"turn": turn, "count": count} for turn, count in sorted(counts.items())
         ],
     }
 
 
-def _write_run_summary(path: str, summary: dict) -> None:
-    out_path = Path(path)
-    if not out_path.is_absolute():
-        out_path = REPO_ROOT / out_path
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    tmp_path = out_path.with_name(out_path.name + ".tmp")
-    tmp_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    tmp_path.replace(out_path)
+class RunSummaryWriter:
+    """Publish a complete JSON snapshot while encoding each finished update once."""
 
+    def __init__(self, path: str | None):
+        self.path = REPO_ROOT / path if path else None
+        if self.path:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.history = bytearray()
+        self.encoded = 0
 
-def _maybe_write_run_summary(path: str | None, summary: dict) -> None:
-    if path:
-        _write_run_summary(path, summary)
+    def write(self, summary: dict) -> None:
+        if self.path is None:
+            return
+        current = summary.copy()
+        updates = current.pop("updates")
+        for row in updates[self.encoded :]:
+            data = json.dumps(row, separators=(",", ":")).encode()
+            if self.encoded:
+                self.history.extend(b",\n")
+            self.history.extend(data)
+            self.encoded += 1
+
+        tmp = self.path.with_name(self.path.name + ".tmp")
+        with tmp.open("wb") as stream:
+            stream.write(json.dumps(current, separators=(",", ":")).encode()[:-1])
+            stream.write(b',"updates":[')
+            stream.write(self.history)
+            stream.write(b"]}")
+        tmp.replace(self.path)
 
 
 def train():
@@ -1147,6 +1164,7 @@ def train():
         run_assigned_opponents = set(current_opponent_assignments.values())
         run_observed_opponents: set[str] = set()
         run_opponent_outcomes: OpponentOutcomeCounts = {}
+        summary_writer = RunSummaryWriter(args.summary_path)
         run_summary = {
             "status": "starting",
             "config": {
@@ -1302,10 +1320,10 @@ def train():
             if collect_timing:
                 run_summary["initial_env_profile"] = initial_env_profile
             run_summary["status"] = "running"
-            _maybe_write_run_summary(args.summary_path, run_summary)
+            summary_writer.write(run_summary)
 
-            episode_rewards: list[float] = []
-            run_first_tera_turns: list[int] = []
+            recent_wins: deque[bool] = deque(maxlen=100)
+            run_first_tera_turns: Counter[int] = Counter()
             start_time = time.time()
             invocation_start_global_step = trainer.global_step
 
@@ -1330,10 +1348,9 @@ def train():
                     update=update,
                     decay_updates=tera_exploration_decay_updates,
                 )
-                update_episode_rewards: list[float] = []
                 update_episode_secs: list[float] = []
                 update_episode_turns: list[float] = []
-                update_first_tera_turns: list[int] = []
+                update_first_tera_turns: Counter[int] = Counter()
                 update_episode_opponent_choice_calls: list[int] = []
                 update_episode_opponent_repeated_turn_requests: list[int] = []
                 update_episode_opponent_max_calls_same_turn: list[int] = []
@@ -1363,8 +1380,7 @@ def train():
                 for info in rollout_infos:
                     if "episode_reward" in info:
                         reward = float(info["episode_reward"])
-                        episode_rewards.append(reward)
-                        update_episode_rewards.append(reward)
+                        recent_wins.append(reward > 0)
                         opponent_path = _record_opponent_outcome(
                             update_opponent_outcomes,
                             info.get("episode_opponent_checkpoint_path"),
@@ -1384,9 +1400,7 @@ def train():
                         update_episode_turns.append(info["battle_turn"])
                         first_tera_turn = info.get("episode_first_tera_turn")
                         if first_tera_turn is not None:
-                            first_tera_turn = int(first_tera_turn)
-                            update_first_tera_turns.append(first_tera_turn)
-                            run_first_tera_turns.append(first_tera_turn)
+                            update_first_tera_turns[int(first_tera_turn)] += 1
                     if "episode_opponent_choice_calls" in info:
                         update_episode_opponent_choice_calls.append(
                             int(info["episode_opponent_choice_calls"])
@@ -1583,13 +1597,14 @@ def train():
                 )
                 update_tera_summary = summarize_first_tera_turns(
                     update_first_tera_turns,
-                    len(update_episode_rewards),
+                    update_outcome_summary["games"],
                 )
+                run_first_tera_turns.update(update_first_tera_turns)
                 league_summary = league.describe(update=update)
                 update_summary = {
                     "update": update,
                     "global_step": trainer.global_step,
-                    "completed_battles": len(update_episode_rewards),
+                    "completed_battles": update_outcome_summary["games"],
                     "team_preview_episode_starts": team_preview_episode_starts,
                     "rollout_sec": rollout_sec,
                     "advantage_sec": advantage_sec,
@@ -1688,7 +1703,7 @@ def train():
                 }
                 run_summary["tera"] = summarize_first_tera_turns(
                     run_first_tera_turns,
-                    len(episode_rewards),
+                    run_summary["opponents"]["outcomes"]["games"],
                 )
                 # Keep the complete latest archive distribution once at top level;
                 # per-update rows retain only compact PFSP/cache diagnostics.
@@ -1697,7 +1712,7 @@ def train():
                 run_summary["status"] = "running"
                 run_summary["update_count"] = update
                 run_summary["global_step"] = trainer.global_step
-                _maybe_write_run_summary(args.summary_path, run_summary)
+                summary_writer.write(run_summary)
 
                 # --- Logging ---
                 if update % train_config.log_interval == 0:
@@ -1706,11 +1721,7 @@ def train():
                         trainer.global_step - invocation_start_global_step
                     )
                     sps = invocation_steps / elapsed if elapsed > 0 else 0.0
-                    win_rate = (
-                        np.mean([r > 0 for r in episode_rewards[-100:]])
-                        if episode_rewards
-                        else 0
-                    )
+                    win_rate = _safe_div(sum(recent_wins), len(recent_wins))
                     diagnostics_text = ""
                     if collect_timing:
                         diagnostics_text = (
@@ -1733,7 +1744,7 @@ def train():
                         f"Upd SPS {update_steps_per_second:.0f} | "
                         f"Rollout {rollout_sec:.2f}s | "
                         f"PPO {ppo_sec:.2f}s | "
-                        f"Completed battles {len(update_episode_rewards)} | "
+                        f"Completed battles {update_outcome_summary['games']} | "
                         f"Avg battle {avg_episode_sec:.2f}s/{avg_episode_turns:.1f} turns | "
                         f"Opp calls/ep {avg_episode_opponent_choice_calls:.1f} | "
                         f"Max repeat-turn req {max_episode_opponent_repeated_turn_requests} | "
@@ -1773,7 +1784,7 @@ def train():
                 "final_checkpoint": final_path,
             }
             run_summary["status"] = "completed"
-            _maybe_write_run_summary(args.summary_path, run_summary)
+            summary_writer.write(run_summary)
             return run_summary
         except Exception as exc:
             run_summary["status"] = "failed"
@@ -1781,7 +1792,7 @@ def train():
                 "type": type(exc).__name__,
                 "message": str(exc),
             }
-            _maybe_write_run_summary(args.summary_path, run_summary)
+            summary_writer.write(run_summary)
             raise
 
 
