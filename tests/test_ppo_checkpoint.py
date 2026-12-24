@@ -8,7 +8,7 @@ import torch
 import torch.nn as nn
 
 from pokerl.config import TrainingConfig
-from pokerl.training.league import League, LeagueMember
+from pokerl.training.league import AgeTrend, League, LeagueMember
 from pokerl.training.ppo import (
     PPOTrainer,
 )
@@ -271,6 +271,8 @@ def test_league_sampling_uses_its_own_reproducible_rng() -> None:
     }
     left._current_update = 0
     right._current_update = 0
+    left.age_trend = AgeTrend()
+    right.age_trend = AgeTrend()
     left._rng = random.Random(37)
     right._rng = random.Random(37)
 

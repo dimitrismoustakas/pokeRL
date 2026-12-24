@@ -328,14 +328,6 @@ def parse_args() -> argparse.Namespace:
         help="Half-life for current-policy opponent payoff evidence.",
     )
     parser.add_argument(
-        "--league-sampler",
-        choices=("random", "balanced"),
-        help=(
-            "Random draws use the full archive and prefer the last 100 updates "
-            "for the second group. Balanced draws track PFSP weights across groups."
-        ),
-    )
-    parser.add_argument(
         "--league-pfsp-exponent",
         type=float,
         default=None,
@@ -490,7 +482,6 @@ def training_config(args: argparse.Namespace) -> TrainingConfig:
         "league_update_interval": args.league_update_interval,
         "league_refresh_interval": args.league_refresh_interval,
         "league_payoff_half_life_updates": args.league_payoff_half_life_updates,
-        "league_sampler": args.league_sampler,
         "league_pfsp_exponent": args.league_pfsp_exponent,
         "league_pfsp_uniform_fraction": args.league_pfsp_uniform_fraction,
         "league_cuda_graphs": args.league_cuda_graphs,
@@ -1119,8 +1110,6 @@ def train():
         del opponent_template
         if state is not None:
             league.load_state_dict(state["league"])
-            if args.league_sampler is not None:
-                train_config.league_sampler = args.league_sampler
         if fixed_opponent is None and not league.checkpoints:
             with cuda_model_execution(device):
                 league.add_checkpoint(agent, step=trainer.global_step)
@@ -1213,7 +1202,6 @@ def train():
                 "league_payoff_half_life_updates": (
                     train_config.league_payoff_half_life_updates
                 ),
-                "league_sampler": train_config.league_sampler,
                 "league_pfsp_exponent": train_config.league_pfsp_exponent,
                 "league_pfsp_uniform_fraction": (
                     train_config.league_pfsp_uniform_fraction
@@ -1234,7 +1222,7 @@ def train():
                 "observed_checkpoint_paths": [],
                 "outcomes": _summarize_opponent_outcomes(run_opponent_outcomes),
             },
-            "league": league.describe(include_members=True),
+            "league": league.describe(),
             "updates": [],
         }
 
@@ -1492,7 +1480,11 @@ def train():
                     # The updated main policy enters the archive before opponent
                     # groups are resampled, making the new snapshot immediately
                     # eligible under the updated PFSP evidence.
-                    league.record_outcomes(update_opponent_outcomes, update=update)
+                    league.record_outcomes(
+                        update_opponent_outcomes,
+                        update=update,
+                        assignments=rollout_opponent_assignments,
+                    )
                     with cuda_model_execution(device):
                         league_maintenance = _maintain_league_after_update(
                             update=update,
@@ -1593,6 +1585,7 @@ def train():
                     update_first_tera_turns,
                     len(update_episode_rewards),
                 )
+                league_summary = league.describe(update=update)
                 update_summary = {
                     "update": update,
                     "global_step": trainer.global_step,
@@ -1649,7 +1642,9 @@ def train():
                     "checkpoint_sec": checkpoint_sec,
                     "league_update_sec": league_update_sec,
                     "league_checkpoint_added": league_maintenance.checkpoint_added,
-                    "league": league.describe(update=update, include_members=False),
+                    "league": {
+                        k: v for k, v in league_summary.items() if k != "members"
+                    },
                     "update_wall_sec": update_wall_sec,
                     "update_wall_steps_per_second": (
                         steps_per_update / update_wall_sec
@@ -1697,10 +1692,7 @@ def train():
                 )
                 # Keep the complete latest archive distribution once at top level;
                 # per-update rows retain only compact PFSP/cache diagnostics.
-                run_summary["league"] = league.describe(
-                    update=update,
-                    include_members=True,
-                )
+                run_summary["league"] = league_summary
                 run_summary["updates"].append(update_summary)
                 run_summary["status"] = "running"
                 run_summary["update_count"] = update

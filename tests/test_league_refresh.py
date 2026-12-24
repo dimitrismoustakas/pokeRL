@@ -1,11 +1,10 @@
-from itertools import permutations
 import random
 from types import SimpleNamespace
 
 import pytest
 
 from pokerl.config import TrainingConfig
-from pokerl.training.league import League, LeagueMember, _expected_group_counts
+from pokerl.training.league import AgeTrend, League, LeagueMember
 from scripts.train import (
     _maintain_league_after_update,
     _record_opponent_outcome,
@@ -31,6 +30,7 @@ def _league_state_stub(
         for index, path in enumerate(paths)
     }
     league._current_update = len(paths)
+    league.age_trend = AgeTrend()
     league._rng = random.Random(seed)
     league._inference = SimpleNamespace(
         prune_checkpoints=lambda paths: None,
@@ -151,11 +151,11 @@ def test_opponent_outcomes_include_draws_unknown_paths_and_totals() -> None:
     ]
 
 
-def test_discounted_payoff_treats_each_update_as_one_evidence_unit() -> None:
+def test_payoff_counts_a_full_group_once_and_weights_late_games_by_size() -> None:
     path = "step_a.pt"
     league = _league_state_stub(
         [path],
-        config=TrainingConfig(league_payoff_half_life_updates=20.0),
+        config=TrainingConfig(num_envs=100),
         seed=7,
     )
     league._current_update = 0
@@ -163,6 +163,7 @@ def test_discounted_payoff_treats_each_update_as_one_evidence_unit() -> None:
     league.record_outcomes(
         {path: {"wins": 800, "losses": 200, "draws": 0}},
         update=1,
+        assignments={0: path},
     )
 
     member = league._members[path]
@@ -174,8 +175,17 @@ def test_discounted_payoff_treats_each_update_as_one_evidence_unit() -> None:
     assert row["discounted_effective_update_equivalents"] == pytest.approx(1.0)
     assert row["current_policy_win_probability"] == pytest.approx(0.6)
 
+    league.record_outcomes(
+        {path: {"wins": 0, "losses": 4, "draws": 6}},
+        update=201,
+        assignments={0: path},
+    )
+    assert member.discounted_wins == pytest.approx(0.4 + 0.03)
+    assert member.discounted_losses == pytest.approx(0.1 + 0.07)
+    assert member.lifetime_draws == 6
 
-def test_stale_payoff_evidence_decays_toward_neutral() -> None:
+
+def test_stale_payoff_decays_toward_neutral_before_age_trend_is_known() -> None:
     path = "step_a.pt"
     league = _league_state_stub(
         [path],
@@ -186,6 +196,7 @@ def test_stale_payoff_evidence_decays_toward_neutral() -> None:
     league.record_outcomes(
         {path: {"wins": 0, "losses": 1000, "draws": 0}},
         update=1,
+        assignments={0: path},
     )
 
     fresh = league.sampling_distribution(update=1)[0]
@@ -196,7 +207,34 @@ def test_stale_payoff_evidence_decays_toward_neutral() -> None:
     assert stale["current_policy_win_probability"] == pytest.approx(0.4)
 
 
-def test_hard_pfsp_distribution_has_uniform_floor_and_compact_summary() -> None:
+def test_unseen_opponent_uses_age_trend_from_complete_first_group_scores() -> None:
+    paths = ["old", "second", "unseen", "recent"]
+    league = _league_state_stub(paths, config=TrainingConfig(num_envs=8), seed=7)
+    league.record_outcomes(
+        {
+            "old": {"wins": 4, "losses": 0, "draws": 0},
+            "second": {"wins": 0, "losses": 4, "draws": 0},
+        },
+        update=5,
+        assignments={0: "old", 1: "second"},
+    )
+    league.record_outcomes(
+        {
+            "old": {"wins": 2, "losses": 2, "draws": 0},
+            "recent": {"wins": 2, "losses": 2, "draws": 0},
+        },
+        update=6,
+        assignments={0: "recent", 1: "second"},
+    )
+    league.record_outcomes({}, update=7, assignments={0: "second", 1: "unseen"})
+
+    # Scores were 6/8 at relative age 1 and 2/4 at age 1/2. At the next
+    # rollout, the unseen snapshot from update 2 has relative age 6/8.
+    row = league.sampling_distribution()[2]
+    assert row["current_policy_win_probability"] == pytest.approx(0.625)
+
+
+def test_hard_pfsp_distribution_has_uniform_floor_and_favors_harder_opponents() -> None:
     paths = ["easy.pt", "neutral.pt", "hard.pt"]
     league = _league_state_stub(
         paths,
@@ -210,21 +248,21 @@ def test_hard_pfsp_distribution_has_uniform_floor_and_compact_summary() -> None:
             paths[2]: {"wins": 0, "losses": 100, "draws": 0},
         },
         update=1,
+        assignments={0: paths[0], 1: paths[2]},
     )
 
-    rows = league.sampling_distribution(update=1)
+    summary = league.describe(update=1)
     probabilities = {
-        row["checkpoint_path"]: row["first_draw_probability"] for row in rows
+        row["checkpoint_path"]: row["first_draw_probability"]
+        for row in summary["members"]
     }
 
     assert sum(probabilities.values()) == pytest.approx(1.0)
     assert all(probability >= 0.1 / 3 for probability in probabilities.values())
     assert probabilities["hard.pt"] > probabilities["neutral.pt"]
     assert probabilities["neutral.pt"] > probabilities["easy.pt"]
-    compact = league.describe(update=1, include_members=False)
-    assert "members" not in compact
-    assert compact["hardest_checkpoint_path"] == "hard.pt"
-    assert 1.0 <= compact["first_draw_effective_support"] <= 3.0
+    assert summary["hardest_checkpoint_path"] == "hard.pt"
+    assert 1.0 <= summary["first_draw_effective_support"] <= 3.0
 
 
 def test_second_group_draws_a_distinct_recent_opponent_when_available() -> None:
@@ -245,60 +283,27 @@ def test_second_group_draws_a_distinct_recent_opponent_when_available() -> None:
     assert single.sample_checkpoint_paths(2) == ["only.pt", "only.pt"]
 
 
-@pytest.mark.parametrize("sampler", ["random", "balanced"])
-def test_restore_preserves_league_draws_and_payoffs_with_smaller_cache(
-    tmp_path, sampler
-):
+def test_restore_preserves_league_draws_and_payoffs_with_smaller_cache(tmp_path):
     paths = [tmp_path / f"step_{i}.pt" for i in range(3)]
     for path in paths:
         path.touch()
     saved = _league_state_stub(
         list(map(str, paths)),
-        config=TrainingConfig(league_size=3, league_sampler=sampler),
+        config=TrainingConfig(league_size=3),
         seed=37,
     )
     saved.record_outcomes(
-        {str(paths[0]): {"wins": 3, "losses": 1, "draws": 0}}, update=5
+        {str(paths[0]): {"wins": 3, "losses": 1, "draws": 0}},
+        update=5,
+        assignments={0: str(paths[0]), 1: str(paths[1])},
     )
     saved.sample_checkpoint_paths(2)
     restored = _league_state_stub([], config=TrainingConfig(league_size=1), seed=999)
     restored.load_state_dict(saved.state_dict())
 
     assert restored.config.league_size == 1
+    assert restored.age_trend == saved.age_trend
     assert restored.sampling_distribution() == saved.sampling_distribution()
     assert [restored.sample_checkpoint_paths(2) for _ in range(12)] == [
         saved.sample_checkpoint_paths(2) for _ in range(12)
     ]
-
-
-@pytest.mark.parametrize("groups", [1, 2, 4, 6])
-def test_balanced_sampler_tracks_expected_weighted_draws(groups):
-    weights = [0.45, 0.25, 0.15, 0.10, 0.05]
-    expected = [max(0, groups - len(weights)) * p for p in weights]
-    for order in permutations(range(len(weights)), min(groups, len(weights))):
-        remaining = 1.0
-        probability = 1.0
-        for i in order:
-            probability *= weights[i] / remaining
-            remaining -= weights[i]
-        for i in order:
-            expected[i] += probability
-    assert _expected_group_counts(weights, groups) == pytest.approx(expected, abs=1e-11)
-
-    paths = [str(i) for i in range(len(weights))]
-    league = _league_state_stub(
-        paths, config=TrainingConfig(league_sampler="balanced"), seed=7
-    )
-    league.sampling_distribution = lambda **_: [
-        {"checkpoint_path": path, "first_draw_probability": p}
-        for path, p in zip(paths, weights, strict=True)
-    ]
-    counts = [0] * len(paths)
-    for _ in range(60):
-        picked = league.sample_checkpoint_paths(groups)
-        assert len(set(picked)) == min(groups, len(paths))
-        for path in picked:
-            counts[int(path)] += 1
-    assert (
-        max(abs(count - 60 * p) for count, p in zip(counts, expected, strict=True)) < 1
-    )

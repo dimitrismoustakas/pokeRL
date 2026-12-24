@@ -7,7 +7,7 @@ from collections import OrderedDict
 from collections.abc import Mapping
 from contextlib import nullcontext
 from concurrent.futures import Future, ThreadPoolExecutor
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -36,7 +36,6 @@ class LeagueMember:
     lifetime_wins: int = 0
     lifetime_losses: int = 0
     lifetime_draws: int = 0
-    assignment_balance: float = 0.0
 
     def payoff_evidence(
         self,
@@ -57,12 +56,11 @@ class LeagueMember:
         self,
         update: int,
         half_life_updates: float,
+        baseline: float,
     ) -> tuple[float, float]:
         wins, losses = self.payoff_evidence(update, half_life_updates)
         effective_games = wins + losses
-        # A symmetric Beta(1, 1) prior makes unseen and fully stale members
-        # neutral rather than spuriously easy or hard.
-        win_probability = (1.0 + wins) / (2.0 + effective_games)
+        win_probability = (2.0 * baseline + wins) / (2.0 + effective_games)
         return win_probability, effective_games
 
     def record_outcomes(
@@ -73,6 +71,7 @@ class LeagueMember:
         losses: int,
         draws: int,
         half_life_updates: float,
+        group_size: float,
     ) -> None:
         games = wins + losses + draws
         if games <= 0:
@@ -81,16 +80,75 @@ class LeagueMember:
             update,
             half_life_updates,
         )
-        # All games in a bucket share one learner version and assignment
-        # schedule, so they are clustered evidence rather than hundreds of
-        # independent policy observations. Each nonempty update contributes
-        # exactly one effective evidence unit.
-        self.discounted_wins = discounted_wins + (wins + 0.5 * draws) / games
-        self.discounted_losses = discounted_losses + (losses + 0.5 * draws) / games
+        # A full group provides one observation. Give the last few games
+        # finishing after a refresh proportionally less influence.
+        scale = 1.0 / max(games, group_size)
+        self.discounted_wins = discounted_wins + (wins + 0.5 * draws) * scale
+        self.discounted_losses = discounted_losses + (losses + 0.5 * draws) * scale
         self.last_payoff_update = update
         self.lifetime_wins += wins
         self.lifetime_losses += losses
         self.lifetime_draws += draws
+
+
+@dataclass
+class AgeTrend:
+    """Online least squares for learner score versus relative opponent age."""
+
+    n: int = 0
+    sx: float = 0.0
+    sy: float = 0.0
+    sxx: float = 0.0
+    sxy: float = 0.0
+    pending: dict[str, tuple[float, float, int]] = field(default_factory=dict)
+
+    def observe(
+        self,
+        update: int,
+        assignments: Mapping[int, str],
+        counts: Mapping[str | None, Mapping[str, int]],
+        members: Mapping[str, LeagueMember],
+    ) -> None:
+        # The unrestricted group provides the age range. Use one sample per
+        # assignment and include games that finish after its opponent changes.
+        # Overlapping assignments are ambiguous for this fit. Their games
+        # still contribute to the individual checkpoint scores.
+        for path in list(self.pending):
+            if path in assignments.values():
+                del self.pending[path]
+            elif path not in counts:
+                x, score, games = self.pending.pop(path)
+                y = score / games
+                self.n += 1
+                self.sx += x
+                self.sy += y
+                self.sxx += x * x
+                self.sxy += x * y
+
+        path = assignments[0]
+        member = members[path]
+        if (
+            path in counts
+            and member.last_payoff_update != update - 1
+            and sum(counts[path].values())
+        ):
+            self.pending[path] = ((update - member.created_update) / update, 0.0, 0)
+
+        for path, (x, score, games) in self.pending.items():
+            row = counts[path]
+            self.pending[path] = (
+                x,
+                score + row["wins"] + 0.5 * row["draws"],
+                games + row["wins"] + row["draws"] + row["losses"],
+            )
+
+    def coefficients(self) -> tuple[float, float]:
+        # A fresh league has no age information until two distinct ages finish.
+        denominator = self.n * self.sxx - self.sx * self.sx
+        if denominator <= 0:
+            return 0.5, 0.0
+        slope = (self.n * self.sxy - self.sx * self.sy) / denominator
+        return (self.sy - slope * self.sx) / self.n, slope
 
 
 HiddenState = tuple[torch.Tensor, torch.Tensor] | None
@@ -839,6 +897,7 @@ class League:
         )
         self.checkpoints: list[str] = []
         self._members: dict[str, LeagueMember] = {}
+        self.age_trend = AgeTrend()
         self._current_update = 0
         self._inference = _LeagueInferenceService(
             agent_template,
@@ -922,6 +981,7 @@ class League:
         counts: Mapping[str | None, Mapping[str, int]],
         *,
         update: int,
+        assignments: Mapping[int, str],
     ) -> None:
         """Update discounted current-policy payoffs before the next PFSP draw."""
         if update < self._current_update:
@@ -929,6 +989,8 @@ class League:
                 "League outcome update cannot move backwards: "
                 f"current={self._current_update}, requested={update}."
             )
+        self.age_trend.observe(update, assignments, counts, self._members)
+        group_size = self.config.num_envs / len(assignments)
         for checkpoint_path, bucket in counts.items():
             if checkpoint_path is None:
                 continue
@@ -957,6 +1019,7 @@ class League:
                 losses=losses,
                 draws=draws,
                 half_life_updates=self.config.league_payoff_half_life_updates,
+                group_size=group_size,
             )
         self._current_update = update
 
@@ -988,11 +1051,16 @@ class League:
 
         rows: list[dict[str, object]] = []
         hard_weights: list[float] = []
+        intercept, slope = self.age_trend.coefficients()
+        next_update = sample_update + 1
         for path in self.checkpoints:
             member = self._members[path]
+            age = (next_update - member.created_update) / next_update
+            baseline = min(1.0, max(0.0, intercept + slope * age))
             win_probability, effective_games = member.payoff_summary(
                 sample_update,
                 self.config.league_payoff_half_life_updates,
+                baseline,
             )
             hard_weight = (1.0 - win_probability) ** self.config.league_pfsp_exponent
             hard_weights.append(hard_weight)
@@ -1030,12 +1098,7 @@ class League:
             ) * hard_probability + uniform_fraction * uniform_probability
         return rows
 
-    def describe(
-        self,
-        *,
-        update: int | None = None,
-        include_members: bool = True,
-    ) -> dict[str, object]:
+    def describe(self, *, update: int | None = None) -> dict[str, object]:
         sample_update = self._resolve_sampling_update(update)
         services = self._inference_services()
         cache = {"action": services[0].cache_info()}
@@ -1056,7 +1119,7 @@ class League:
             if rows
             else None
         )
-        result: dict[str, object] = {
+        return {
             "archive_size": len(self.checkpoints),
             "resident_cache_capacity": self.config.league_size,
             "sampling_update": sample_update,
@@ -1074,14 +1137,13 @@ class League:
                 None if hardest is None else hardest["current_policy_win_probability"]
             ),
             "inference_cache": cache,
+            "members": rows,
         }
-        if include_members:
-            result["members"] = rows
-        return result
 
     def state_dict(self) -> dict:
         return {
             "members": [asdict(self._members[path]) for path in self.checkpoints],
+            "age_trend": asdict(self.age_trend),
             "current_update": self._current_update,
             "rng_state": self._rng.getstate(),
             "sampling_config": {
@@ -1090,7 +1152,6 @@ class League:
                     "league_update_interval",
                     "league_refresh_interval",
                     "league_payoff_half_life_updates",
-                    "league_sampler",
                     "league_pfsp_exponent",
                     "league_pfsp_uniform_fraction",
                 )
@@ -1098,6 +1159,7 @@ class League:
         }
 
     def load_state_dict(self, state: dict) -> None:
+        self.age_trend = AgeTrend(**state["age_trend"])
         members = [LeagueMember(**row) for row in state["members"]]
         for member in members:
             if not Path(member.path).is_file():
@@ -1147,24 +1209,6 @@ class League:
 
         available_paths = [str(row["checkpoint_path"]) for row in rows]
         available_weights = [float(row["first_draw_probability"]) for row in rows]
-        if self.config.league_sampler == "balanced":
-            members = [self._members[path] for path in available_paths]
-            for member, expected in zip(
-                members, _expected_group_counts(available_weights, count), strict=True
-            ):
-                member.assignment_balance += expected
-            selected = sorted(
-                members, key=lambda m: m.assignment_balance, reverse=True
-            )[:count]
-            for member in selected:
-                member.assignment_balance -= 1
-            while len(selected) < count:
-                member = max(members, key=lambda m: m.assignment_balance)
-                member.assignment_balance -= 1
-                selected.append(member)
-            self._rng.shuffle(selected)
-            return [member.path for member in selected]
-
         sampled: list[str] = []
 
         # First exhaust a weighted-without-replacement draw, guaranteeing
@@ -1204,63 +1248,3 @@ class League:
                 return index
         # Floating-point roundoff can place the threshold at the endpoint.
         return len(weights) - 1
-
-
-def _expected_group_counts(weights: list[float], count: int) -> list[float]:
-    """Marginal counts for the league's successive weighted draws."""
-    total = math.fsum(weights)
-    probabilities = [weight / total for weight in weights]
-    if count >= len(weights):
-        return [1 + (count - len(weights)) * p for p in probabilities]
-    if count == 1:
-        return probabilities
-    if count == 2:
-        # Sum the weights left after the likeliest opponent explicitly. Its
-        # probability can round to one while other opponents still have weight.
-        peak = max(probabilities)
-        others = probabilities.copy()
-        others.remove(peak)
-        remaining = math.fsum(others)
-        base = 1 + math.fsum(p / (1 - p) for p in others)
-        return [
-            peak * base
-            if p == peak
-            else p * (base - p / (1 - p)) + peak * (p / remaining)
-            for p in probabilities
-        ]
-
-    # A weighted draw orders independent exponential clocks. An opponent gets
-    # a slot when at most count-1 of the other clocks have rung at its arrival.
-    # Integrate on log time from the fastest clock's lower tail to the slowest's upper tail.
-    rates = np.asarray(probabilities)
-    positive = rates[rates > 0]
-    eps = np.finfo(float).eps
-    start = math.log(eps) - math.log(positive.max())
-    stop = math.log(-math.log(eps)) - math.log(positive.min())
-    edges = np.linspace(start, stop, math.ceil(stop - start) + 1)
-    nodes, weights_dt = np.polynomial.legendre.leggauss(12)
-    half = (edges[1] - edges[0]) / 2
-    log_time = (edges[:-1, None] + half * (1 + nodes)).ravel()
-    log_rates = np.log(rates, out=np.full_like(rates, -np.inf), where=rates > 0)
-    log_hazard = log_rates[:, None] + log_time
-    with np.errstate(over="ignore"):
-        hazard = np.exp(log_hazard)
-    early = -np.expm1(-hazard)
-    late = np.exp(-hazard)
-    density = np.exp(log_hazard - hazard)
-
-    # Combine counts on either side of each candidate, excluding its own clock.
-    before = np.zeros((len(rates) + 1, count, len(log_time)))
-    before[0, 0] = 1
-    for i in range(len(rates)):
-        before[i + 1] = before[i] * late[i]
-        before[i + 1, 1:] += before[i, :-1] * early[i]
-    after = np.ones((count, len(log_time)))  # cumulative counts in the suffix
-    expected = np.empty(len(rates))
-    dt = np.tile(half * weights_dt, len(edges) - 1)
-    for i in reversed(range(len(rates))):
-        available = (before[i] * after[::-1]).sum(axis=0)
-        expected[i] = (dt * density[i] * available).sum()
-        after[1:] = after[1:] * late[i] + after[:-1] * early[i]
-        after[0] *= late[i]
-    return expected.tolist()
