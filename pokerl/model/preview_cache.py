@@ -49,7 +49,8 @@ class TeamPreviewCache:
         if missing:
             indices = list(missing.values())
             obs = {
-                key: torch.from_numpy(batch[key][indices]).to(device) for key in columns
+                key: torch.from_numpy(batch[key][indices]).to(device, non_blocking=True)
+                for key in columns
             }
             reps, summaries = agent.spatial.encode_side(obs, side)
             cache.update(
@@ -82,7 +83,7 @@ class TeamPreviewCache:
         own, own_summary = self._encode_side(agent, device, batch, "own")
         foe, foe_summary = self._encode_side(agent, device, batch, "opp")
         obs = {
-            key: torch.from_numpy(batch[key]).to(device)
+            key: torch.from_numpy(batch[key]).to(device, non_blocking=True)
             for key in (*_CONTEXT_COLUMNS, "own_mask", "opp_mask")
         }
         context = agent.spatial.battle_context(

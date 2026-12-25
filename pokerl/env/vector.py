@@ -168,6 +168,9 @@ class PikaproVectorEnv:
         for side, orders in enumerate((picks, opponent_picks)):
             commands[lanes, side, 0] = self.actions.preview[tuple(orders.T)]
             commands[lanes, side, 1] = -1
+        source_slots = np.arange(self.obs["own_mask"].shape[1])
+        unselected = np.ones((len(lanes), len(source_slots)), dtype=bool)
+        np.put_along_axis(unselected, opponent_picks, False, axis=1)
         for i, lane in enumerate(lanes):
             # Private labels come from the other seat's own preview, in source-team order.
             opponent_row = 2 * lane + 1
@@ -175,8 +178,8 @@ class PikaproVectorEnv:
                 "opp_" + key: self.obs["own_" + key][opponent_row]
                 for key in ("moves", "types", "ability", "item", "continuous")
             }
-            labels["opp_source_index"] = np.arange(self.obs["own_mask"].shape[1])
-            labels["opp_mask"] = ~np.isin(labels["opp_source_index"], opponent_picks[i])
+            labels["opp_source_index"] = source_slots
+            labels["opp_mask"] = unselected[i]
             self.preview_starts.append(
                 (
                     int(lane),
@@ -288,7 +291,10 @@ class PikaproVectorEnv:
         )
 
     def _finish(self, lanes, rewards, infos):
-        for lane, turn in zip(lanes, self._turns(lanes), strict=True):
+        # Snapshot each column once before auto-reset overwrites these lanes.
+        rows = 2 * lanes
+        final = {key: values[rows] for key, values in self.obs.items()}
+        for i, (lane, turn) in enumerate(zip(lanes, self._turns(lanes), strict=True)):
             calls = self.opponent_turn_calls[lane]
             total = sum(calls.values())
             infos[lane].update(
@@ -303,7 +309,7 @@ class PikaproVectorEnv:
                 episode_opponent_choice_calls=total,
                 episode_opponent_repeated_turn_requests=total - len(calls),
                 episode_opponent_max_calls_same_turn=max(calls.values(), default=0),
-                final_observation={k: v[2 * lane].copy() for k, v in self.obs.items()},
+                final_observation=VectorInputRow(final, i),
             )
             self.pairs[lane] = self.team_pair_provider()
         self.env.set_pairs(lanes.tolist(), [self.pairs[i] for i in lanes])
