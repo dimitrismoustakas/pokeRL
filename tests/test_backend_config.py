@@ -149,14 +149,6 @@ def test_frozen_opponent_inference_runtime_overrides(monkeypatch) -> None:
     assert config.league_preview_device == "cpu"
 
 
-def test_frozen_opponent_inference_defaults_match_profiled_runtime() -> None:
-    config = TrainingConfig()
-
-    assert config.league_cuda_graph_batch_size == 16
-    assert config.league_cuda_graph_cache_size == 4
-    assert config.league_preview_device == "action"
-
-
 def test_resume_rejects_tera_schedule_overrides(monkeypatch) -> None:
     monkeypatch.setattr(
         "sys.argv",

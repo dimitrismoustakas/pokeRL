@@ -15,7 +15,7 @@ import torch
 
 from ..model.agent import PokeAgent, policy_weights
 from ..model.preview_cache import TeamPreviewCache
-from .inference_batch import BatchSchema, PackedInputs
+from .inference_batch import BatchSchema, InputTransfer, PackedInputs
 from ..config import TrainingConfig
 from ..env.actions import (
     NUM_TERA_CHOICES,
@@ -154,26 +154,24 @@ class AgeTrend:
 HiddenState = tuple[torch.Tensor, torch.Tensor] | None
 
 
+class _GraphInputs:
+    """Static buffers shared by the opponent graphs of one batch size."""
+
+    def __init__(self, agent, observations, masks, size, device):
+        self.obs = InputTransfer(observations, device, capacity=size)
+        self.masks = InputTransfer(masks, device, capacity=size, force_bool=True)
+        self.copied = torch.cuda.Event()
+        self.hidden = agent.initial_hidden(size)
+        actions = agent.action_head.num_actions
+        self.draws = tuple(
+            torch.ones(size, width, device=device)
+            for width in (actions, actions, NUM_TERA_CHOICES)
+        )
+
+
 @dataclass
 class _CudaGraphExecutor:
-    """One fixed-shape CUDA graph bound to a resident model's storage."""
-
-    obs_schema: BatchSchema
-    masks_schema: BatchSchema
-    obs_host: PackedInputs
-    masks_host: PackedInputs
-    obs_device: PackedInputs | None
-    masks_device: PackedInputs | None
-    hidden: tuple[torch.Tensor, torch.Tensor] | None
-    sampling_exponentials: (
-        tuple[
-            torch.Tensor,
-            torch.Tensor,
-            torch.Tensor,
-        ]
-        | None
-    )
-    graph: torch.cuda.CUDAGraph | None
+    graph: torch.cuda.CUDAGraph
     output: dict[str, object]
 
 
@@ -209,8 +207,6 @@ def _empty_action_batch_size_histogram() -> dict[str, int]:
 class _LeagueInferenceService:
     """Run vector decisions by frozen checkpoint and prefetch opponents on the same worker."""
 
-    _DEFAULT_CUDA_GRAPH_BATCH_SIZE = 16
-    _DEFAULT_CUDA_GRAPH_CACHE_SIZE = 4
     _CUDA_GRAPH_WARMUP_CALLS = 3
 
     def __init__(
@@ -221,8 +217,8 @@ class _LeagueInferenceService:
         max_models: int,
         greedy: bool = False,
         enable_cuda_graphs: bool = False,
-        cuda_graph_batch_size: int = _DEFAULT_CUDA_GRAPH_BATCH_SIZE,
-        cuda_graph_cache_size: int = _DEFAULT_CUDA_GRAPH_CACHE_SIZE,
+        cuda_graph_batch_size: int = TrainingConfig.league_cuda_graph_batch_size,
+        cuda_graph_cache_size: int = TrainingConfig.league_cuda_graph_cache_size,
     ):
         self._agent_template = copy.deepcopy(agent_template).to(torch.device("cpu"))
         self._agent_template.eval()
@@ -240,9 +236,15 @@ class _LeagueInferenceService:
         self._host_batch_buffers: dict[str, PackedInputs] = {}
         self._device_batch_buffers: dict[str, PackedInputs] = {}
         self._cuda_graphs_enabled = bool(enable_cuda_graphs and device.type == "cuda")
-        self._cuda_graph_batch_size = cuda_graph_batch_size
+        self._graph_widths = tuple(
+            width for width in (16, 48, 128) if width < cuda_graph_batch_size
+        ) + (cuda_graph_batch_size,)
         self._cuda_graph_cache_size = cuda_graph_cache_size
-        self._cuda_graphs: OrderedDict[str, _CudaGraphExecutor] = OrderedDict()
+        self._cuda_graphs: OrderedDict[str, dict[int, _CudaGraphExecutor]] = (
+            OrderedDict()
+        )
+        self._graph_inputs: dict[int, _GraphInputs] = {}
+        self._graph_pool = None
         self._cuda_graph_hits = 0
         self._cuda_graph_misses = 0
         self._cuda_graph_captures = 0
@@ -282,9 +284,10 @@ class _LeagueInferenceService:
             "evictions": self._cache_evictions,
             "action_batch_size_histogram": dict(self._action_batch_size_histogram),
             "cuda_graphs_enabled": self._cuda_graphs_enabled,
-            "cuda_graph_batch_size": self._cuda_graph_batch_size,
-            "cuda_graph_capacity": self._cuda_graph_cache_size,
-            "resident_cuda_graphs": len(self._cuda_graphs),
+            "cuda_graph_batch_size": self._graph_widths[-1],
+            "cuda_graph_capacity": len(self._graph_widths)
+            * min(self._max_models, self._cuda_graph_cache_size),
+            "resident_cuda_graphs": sum(map(len, self._cuda_graphs.values())),
             "cuda_graph_hits": self._cuda_graph_hits,
             "cuda_graph_misses": self._cuda_graph_misses,
             "cuda_graph_captures": self._cuda_graph_captures,
@@ -299,13 +302,17 @@ class _LeagueInferenceService:
     def run_grouped(self, paths, forward):
         """Run each checkpoint's batch on the inference worker and restore lane order."""
         self._finish_prefetches()
+        return self._worker.submit(self._run_grouped, paths, forward).result()
 
-        def run():
-            groups = {}
-            for lane, path in enumerate(paths):
-                groups.setdefault(path, []).append(lane)
-            results = [None] * len(paths)
-            remaining = {path: order for order, path in enumerate(groups)}
+    def _run_grouped(self, paths, forward):
+        groups = {}
+        for lane, path in enumerate(paths):
+            groups.setdefault(path, []).append(lane)
+        results = [None] * len(paths)
+        remaining = {path: order for order, path in enumerate(groups)}
+        # Keep all checkpoints on one stream. The outer guard waits for
+        # the action copies once, before the worker publishes the results.
+        with cuda_model_execution(self._device), self._device_execution_context():
             for path, lanes in groups.items():
                 del remaining[path]
                 if (
@@ -321,9 +328,7 @@ class _LeagueInferenceService:
                     self._models.move_to_end(victim, last=False)
                 for lane, result in zip(lanes, forward(path, lanes), strict=True):
                     results[lane] = result
-            return results
-
-        return self._worker.submit(run).result()
+        return results
 
     def close(self) -> None:
         self._worker.shutdown(wait=True)
@@ -420,6 +425,15 @@ class _LeagueInferenceService:
         if self._device.type == "cuda" and self._cuda_stream is not None:
             self._cuda_stream.synchronize()
 
+    def _graph_batch_sizes(self, count: int) -> tuple[int, ...]:
+        """Run full batches first, then avoid padding a short tail to full size."""
+        large = self._graph_widths[-1]
+        full, tail = divmod(count, large)
+        sizes = (large,) * full
+        if not tail:
+            return sizes
+        return sizes + (next(width for width in self._graph_widths if width >= tail),)
+
     def _run_cuda_graph_battle_batch(
         self,
         checkpoint_path: str,
@@ -429,52 +443,64 @@ class _LeagueInferenceService:
         indices: np.ndarray,
         states: list[HiddenState],
     ):
-        """Run one logical request batch through bounded fixed-shape graphs."""
-        chunk_size = self._cuda_graph_batch_size
-        chunks = range(0, len(states), chunk_size)
+        sizes = self._graph_batch_sizes(len(states))
         hidden_rows = []
-
-        saved_rng: torch.Tensor | None = None
+        saved_rng = None
         try:
-            with cuda_model_execution(self._device):
-                saved_rng = torch.cuda.get_rng_state(self._device).clone()
-                sampling_exponentials = self._make_sampling_exponentials(
-                    agent,
-                    len(states),
-                )
+            with (
+                cuda_model_execution(self._device),
+                self._device_execution_context(),
+                torch.inference_mode(),
+            ):
+                saved_rng = torch.cuda.get_rng_state(self._device)
+                # Draw for the entire request before splitting it. Padding never
+                # consumes random numbers or contributes recurrent state.
+                draws = self._make_sampling_exponentials(agent, len(states))
                 actions = torch.empty(
                     (len(states), 3), dtype=torch.long, device="cpu", pin_memory=True
                 )
-                inputs_copied = torch.cuda.Event() if len(chunks) > 1 else None
-                for start in chunks:
-                    if start:
-                        # The same pinned inputs are refilled for the next graph.
-                        inputs_copied.synchronize()
-                    stop = min(start + chunk_size, len(states))
-                    chunk = states[start:stop]
+                start = 0
+                for size in sizes:
+                    stop = min(start + size, len(states))
+                    count = stop - start
+                    inputs = self._graph_inputs.get(size)
+                    lanes = indices[start:stop]
+                    if inputs is None:
+                        inputs = _GraphInputs(
+                            agent, observations, masks, size, self._device
+                        )
+                        self._graph_inputs[size] = inputs
+                        # Give unused rows a legal input once. Later replays
+                        # can leave those rows unchanged.
+                        if count < size:
+                            lanes = np.pad(lanes, (0, size - count), mode="edge")
+                    # The pinned host buffers are reusable after their upload,
+                    # even while inference for the previous opponent is running.
+                    inputs.copied.synchronize()
+                    self._pack_input_rows(inputs.obs.host, observations, lanes)
+                    self._pack_input_rows(inputs.masks.host, masks, lanes)
+                    inputs.obs.upload()
+                    inputs.masks.upload()
+                    inputs.copied.record()
+                    self._stage_hidden(inputs.hidden, states[start:stop])
+                    if draws is not None:
+                        for dst, src in zip(inputs.draws, draws, strict=True):
+                            dst[:count].copy_(src[start:stop])
+
                     executor = self._prepare_cuda_graph_executor(
-                        checkpoint_path, observations, masks, indices[start:stop]
+                        checkpoint_path, agent, size, inputs
                     )
-
-                    if executor.graph is None:
-                        self._capture_cuda_graph(executor, agent, chunk)
-
-                    hidden_views = self._replay_cuda_graph(
-                        executor,
-                        chunk,
-                        actions[start:stop],
-                        inputs_copied,
-                        sampling_exponentials=(
-                            None
-                            if sampling_exponentials is None
-                            else tuple(
-                                values[start:stop] for values in sampling_exponentials
-                            )
-                        ),
+                    executor.graph.replay()
+                    actions[start:stop].copy_(
+                        executor.output["actions"][:count], non_blocking=True
                     )
-
-                    hidden_rows.extend(hidden_views)
-                self._cuda_stream.synchronize()
+                    # All graphs run serially and share a memory pool. Copy out
+                    # the live rows before the next replay can overwrite them.
+                    hidden = executor.output.get("hidden")
+                    if hidden is not None:
+                        hidden = tuple(h[:, :count].clone() for h in hidden)
+                    hidden_rows.extend(self._hidden_rows(hidden, count))
+                    start = stop
         except Exception as exc:
             # Capture is an optional execution optimization. Restore the exact
             # pre-attempt RNG state so eager fallback samples the same policy it
@@ -490,98 +516,34 @@ class _LeagueInferenceService:
                 self._clear_cuda_graphs()
             return None
 
-        self._cuda_graph_replays += len(chunks)
+        self._cuda_graph_replays += len(sizes)
         self._cuda_graph_real_rows += len(states)
-        self._cuda_graph_padded_rows += len(chunks) * chunk_size - len(states)
+        self._cuda_graph_padded_rows += sum(sizes) - len(states)
         return list(zip(actions.numpy(), hidden_rows, strict=True))
 
-    def _make_sampling_exponentials(
-        self,
-        agent: PokeAgent,
-        batch_size: int,
-    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor] | None:
+    def _make_sampling_exponentials(self, agent: PokeAgent, batch_size: int):
         if self._greedy:
             return None
-        if self._cuda_stream is None:
-            self._cuda_stream = torch.cuda.Stream(device=self._device)
-        num_actions = agent.action_head.num_actions
-        with torch.cuda.stream(self._cuda_stream):
-            return (
-                torch.empty(
-                    (batch_size, num_actions),
-                    device=self._device,
-                ).exponential_(),
-                torch.empty(
-                    (batch_size, num_actions),
-                    device=self._device,
-                ).exponential_(),
-                torch.empty(
-                    (batch_size, NUM_TERA_CHOICES),
-                    device=self._device,
-                ).exponential_(),
-            )
+        actions = agent.action_head.num_actions
+        return tuple(
+            torch.empty(batch_size, width, device=self._device).exponential_()
+            for width in (actions, actions, NUM_TERA_CHOICES)
+        )
 
-    def _prepare_cuda_graph_executor(
-        self,
-        checkpoint_path: str,
-        observations: Mapping[str, np.ndarray],
-        masks: Mapping[str, np.ndarray],
-        indices: np.ndarray,
-    ) -> _CudaGraphExecutor:
-        obs_schema = self._batch_schema(observations)
-        masks_schema = self._batch_schema(masks)
+    def _prepare_cuda_graph_executor(self, checkpoint_path, agent, size, inputs):
         graphs = self._cuda_graphs
-        executor = graphs.get(checkpoint_path)
-        if executor is not None and (
-            executor.obs_schema != obs_schema or executor.masks_schema != masks_schema
-        ):
-            self._evict_cuda_graph(checkpoint_path)
-            executor = None
-
-        if executor is None:
+        if checkpoint_path not in graphs:
+            if len(graphs) == self._cuda_graph_cache_size:
+                self._evict_cuda_graph(next(iter(graphs)))
+            graphs[checkpoint_path] = {}
+        graphs.move_to_end(checkpoint_path)
+        executors = graphs[checkpoint_path]
+        if size not in executors:
             self._cuda_graph_misses += 1
-            while len(graphs) >= self._cuda_graph_cache_size:
-                stale_path = next(iter(graphs))
-                self._evict_cuda_graph(stale_path)
-            obs_host = PackedInputs(
-                obs_schema,
-                self._cuda_graph_batch_size,
-                torch.device("cpu"),
-                pin_memory=True,
-            )
-            masks_host = PackedInputs(
-                masks_schema,
-                self._cuda_graph_batch_size,
-                torch.device("cpu"),
-                pin_memory=True,
-            )
-            executor = _CudaGraphExecutor(
-                obs_schema=obs_schema,
-                masks_schema=masks_schema,
-                obs_host=obs_host,
-                masks_host=masks_host,
-                obs_device=None,
-                masks_device=None,
-                hidden=None,
-                sampling_exponentials=None,
-                graph=None,
-                output={},
-            )
-            graphs[checkpoint_path] = executor
+            executors[size] = self._capture_cuda_graph(agent, inputs)
         else:
             self._cuda_graph_hits += 1
-            graphs.move_to_end(checkpoint_path)
-
-        # Duplicate the last legal input in the unused graph rows. Only the
-        # real rows consume random draws or return actions and recurrent state.
-        size = executor.obs_host.capacity
-        if len(indices) < size:
-            padded = np.full(size, indices[-1], dtype=np.intp)
-            padded[: len(indices)] = indices
-            indices = padded
-        self._pack_input_rows(executor.obs_host, observations, indices)
-        self._pack_input_rows(executor.masks_host, masks, indices)
-        return executor
+        return executors[size]
 
     @staticmethod
     def _pack_input_rows(
@@ -590,100 +552,27 @@ class _LeagueInferenceService:
         for key, array in columns.items():
             buffers.arrays[key][: len(indices)] = array[indices]
 
-    def _capture_cuda_graph(
-        self,
-        executor: _CudaGraphExecutor,
-        agent: PokeAgent,
-        states: list[HiddenState],
-    ) -> None:
-        if self._cuda_stream is None:
-            self._cuda_stream = torch.cuda.Stream(device=self._device)
-        obs_buffers = PackedInputs(
-            executor.obs_host.schema,
-            executor.obs_host.capacity,
-            self._device,
-            force_bool=False,
-        )
-        masks_buffers = PackedInputs(
-            executor.masks_host.schema,
-            executor.masks_host.capacity,
-            self._device,
-            force_bool=True,
-        )
-        if (
-            len(executor.masks_host.group_tensors) != 1
-            or next(iter(executor.masks_host.group_tensors.values())).dtype
-            != torch.bool
-        ):
-            raise RuntimeError("CUDA graph action masks must be boolean tensors.")
-        executor.obs_device = obs_buffers
-        executor.masks_device = masks_buffers
-        with torch.inference_mode():
-            executor.hidden = agent.initial_hidden(self._cuda_graph_batch_size)
-            executor.sampling_exponentials = (
-                torch.ones(
-                    (self._cuda_graph_batch_size, agent.action_head.num_actions),
-                    device=self._device,
-                ),
-                torch.ones(
-                    (self._cuda_graph_batch_size, agent.action_head.num_actions),
-                    device=self._device,
-                ),
-                torch.ones(
-                    (self._cuda_graph_batch_size, NUM_TERA_CHOICES),
-                    device=self._device,
-                ),
+    def _capture_cuda_graph(self, agent, inputs):
+        def forward():
+            return agent(
+                inputs.obs.target.tensors,
+                inputs.hidden,
+                action_masks=inputs.masks.target.tensors,
+                greedy=self._greedy,
+                include_value=False,
+                include_policy_stats=False,
+                sampling_exponentials=inputs.draws,
             )
 
-        saved_rng = torch.cuda.get_rng_state(self._device).clone()
-        try:
-            with torch.cuda.stream(self._cuda_stream), torch.inference_mode():
-                self._copy_cuda_graph_inputs(executor)
-                self._stage_hidden(executor.hidden, states)
-                for _ in range(self._CUDA_GRAPH_WARMUP_CALLS):
-                    agent(
-                        executor.obs_device.tensors,
-                        executor.hidden,
-                        action_masks=executor.masks_device.tensors,
-                        greedy=self._greedy,
-                        include_value=False,
-                        include_policy_stats=False,
-                        sampling_exponentials=executor.sampling_exponentials,
-                    )
-            self._cuda_stream.synchronize()
-
-            graph = torch.cuda.CUDAGraph()
-            with (
-                torch.cuda.graph(graph, stream=self._cuda_stream),
-                torch.inference_mode(),
-            ):
-                output = agent(
-                    executor.obs_device.tensors,
-                    executor.hidden,
-                    action_masks=executor.masks_device.tensors,
-                    greedy=self._greedy,
-                    include_value=False,
-                    include_policy_stats=False,
-                    sampling_exponentials=executor.sampling_exponentials,
-                )
-            self._cuda_stream.synchronize()
-            executor.graph = graph
-            executor.output = output
-            self._cuda_graph_captures += 1
-        finally:
-            torch.cuda.set_rng_state(saved_rng, self._device)
-            torch.cuda.synchronize(self._device)
-
-    def _copy_cuda_graph_inputs(self, executor: _CudaGraphExecutor) -> None:
-        if executor.obs_device is None or executor.masks_device is None:
-            raise RuntimeError("CUDA graph device inputs were not allocated.")
-        for group_key, source in executor.obs_host.group_tensors.items():
-            destination = executor.obs_device.group_tensors[group_key]
-            destination.copy_(source, non_blocking=True)
-        # Action masks are normalized to one packed bool allocation.
-        mask_destination = next(iter(executor.masks_device.group_tensors.values()))
-        mask_source = next(iter(executor.masks_host.group_tensors.values()))
-        mask_destination.copy_(mask_source, non_blocking=True)
+        for _ in range(self._CUDA_GRAPH_WARMUP_CALLS):
+            forward()
+        self._cuda_stream.synchronize()
+        graph = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(graph, stream=self._cuda_stream, pool=self._graph_pool):
+            output = forward()
+        self._graph_pool = graph.pool()
+        self._cuda_graph_captures += 1
+        return _CudaGraphExecutor(graph, output)
 
     def _stage_hidden(
         self, destination: HiddenState, states: list[HiddenState]
@@ -701,62 +590,14 @@ class _LeagueInferenceService:
             ]
             target[:, : len(states)].copy_(torch.cat(rows, dim=1))
 
-    def _replay_cuda_graph(
-        self,
-        executor: _CudaGraphExecutor,
-        states: list[HiddenState],
-        actions: torch.Tensor,
-        inputs_copied: torch.cuda.Event | None,
-        sampling_exponentials: tuple[
-            torch.Tensor,
-            torch.Tensor,
-            torch.Tensor,
-        ]
-        | None,
-    ) -> list[tuple[torch.Tensor, torch.Tensor] | None]:
-        if self._cuda_stream is None or executor.graph is None:
-            raise RuntimeError("CUDA graph executor was not captured.")
-        batch_size = len(states)
-        with torch.cuda.stream(self._cuda_stream), torch.inference_mode():
-            self._copy_cuda_graph_inputs(executor)
-            if inputs_copied is not None:
-                inputs_copied.record(self._cuda_stream)
-            self._stage_hidden(executor.hidden, states)
-            if executor.sampling_exponentials is None:
-                raise RuntimeError("CUDA graph sampling inputs were not allocated.")
-            for static_values in executor.sampling_exponentials:
-                static_values.fill_(1.0)
-            if sampling_exponentials is not None:
-                for static_values, source_values in zip(
-                    executor.sampling_exponentials,
-                    sampling_exponentials,
-                    strict=True,
-                ):
-                    static_values[:batch_size].copy_(source_values)
-            executor.graph.replay()
-            output_hidden = executor.output.get("hidden")
-            if output_hidden is None:
-                stable_hidden = None
-            else:
-                stable_hidden = (
-                    output_hidden[0][:, :batch_size].clone(),
-                    output_hidden[1][:, :batch_size].clone(),
-                )
-            actions_tensor = executor.output["actions"]
-            actions.copy_(actions_tensor[:batch_size], non_blocking=True)
-        return [self._slice_hidden(stable_hidden, index) for index in range(batch_size)]
-
     def _evict_cuda_graph(self, checkpoint_path: str) -> None:
-        executor = self._cuda_graphs.pop(checkpoint_path, None)
-        if executor is not None:
-            self._cuda_graph_evictions += 1
+        self._cuda_graph_evictions += len(self._cuda_graphs.pop(checkpoint_path, {}))
 
     def _clear_cuda_graphs(self) -> None:
-        graphs = self._cuda_graphs
-        if graphs is None:
-            return
-        self._cuda_graph_evictions += len(graphs)
-        graphs.clear()
+        self._cuda_graph_evictions += sum(map(len, self._cuda_graphs.values()))
+        self._cuda_graphs.clear()
+        self._graph_inputs.clear()
+        self._graph_pool = None
 
     def _run_battle_batch(self, checkpoint_path, observations, masks, indices, hidden):
         count = len(indices)
@@ -791,10 +632,9 @@ class _LeagueInferenceService:
                 )
             self._synchronize_device_execution()
             actions = out["actions"].cpu().numpy()
-            return [
-                (action, self._slice_hidden(out["hidden"], index))
-                for index, action in enumerate(actions)
-            ]
+            return list(
+                zip(actions, self._hidden_rows(out["hidden"], count), strict=True)
+            )
 
     def _run_preview_batch(self, checkpoint_path, observations, indices):
         agent = self._get_agent(checkpoint_path)
@@ -825,19 +665,19 @@ class _LeagueInferenceService:
 
     def _load_agent(self, checkpoint_path: str) -> PokeAgent:
         checkpoint = torch.load(checkpoint_path, map_location="cpu", weights_only=False)
-        graph = None
+        graphs = None
         with cuda_model_execution(self._device):
             if len(self._models) < self._max_models:
                 agent = copy.deepcopy(self._agent_template).to(self._device)
             else:
                 old_path, agent = self._models.popitem(last=False)
                 self._preview_encodings.pop(old_path, None)
-                graph = self._cuda_graphs.pop(old_path, None)
+                graphs = self._cuda_graphs.pop(old_path, None)
                 self._cache_evictions += 1
-            # Copy into the same parameter storage read by the captured graph.
+            # Copy into the same parameter storage read by the captured graphs.
             agent.load_state_dict(checkpoint["agent"])
-            if graph is not None:
-                self._cuda_graphs[checkpoint_path] = graph
+            if graphs is not None:
+                self._cuda_graphs[checkpoint_path] = graphs
         return agent
 
     def _to_inference_device(self, tensor: torch.Tensor) -> torch.Tensor:
@@ -848,23 +688,12 @@ class _LeagueInferenceService:
         return tensor.to(self._device, non_blocking=True)
 
     @staticmethod
-    def _slice_hidden(
-        hidden: tuple[torch.Tensor, torch.Tensor] | None,
-        index: int,
-    ) -> tuple[torch.Tensor, torch.Tensor] | None:
-        """Return a detached, read-only-by-convention view for one request.
-
-        The inference stream is synchronized before these views are created,
-        and the service never mutates a published hidden batch. Sharing the
-        backing batch avoids two CUDA clones per request. Each lane retains its current opponent state until the next decision.
-        """
+    def _hidden_rows(hidden: HiddenState, count: int):
+        """Split a published batch into read-only lane views without per-lane copies."""
         if hidden is None:
-            return None
+            return (None,) * count
         h, c = hidden
-        return (
-            h[:, index : index + 1].detach(),
-            c[:, index : index + 1].detach(),
-        )
+        return zip(h.detach().split(1, dim=1), c.detach().split(1, dim=1), strict=True)
 
 
 class League:

@@ -51,9 +51,11 @@ class PackedInputs:
 class InputTransfer:
     """Reusable host and device views for one rollout batch."""
 
-    def __init__(self, arrays, device, *, force_bool=False):
+    def __init__(self, arrays, device, *, force_bool=False, capacity=None):
         schema = tuple((k, a.shape[1:], a.dtype.str) for k, a in arrays.items())
-        count = next(iter(arrays.values())).shape[0]
+        count = (
+            capacity if capacity is not None else next(iter(arrays.values())).shape[0]
+        )
         self.host = PackedInputs(
             schema,
             count,

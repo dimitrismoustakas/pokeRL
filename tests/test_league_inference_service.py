@@ -22,15 +22,15 @@ def test_league_inference_sliced_hidden_reuses_one_bounded_batch_storage() -> No
     h = torch.arange(12, dtype=torch.float32).reshape(1, 3, 4)
     c = torch.arange(100, 112, dtype=torch.float32).reshape(1, 3, 4)
 
-    hidden_views = [
-        _LeagueInferenceService._slice_hidden((h, c), index) for index in range(3)
-    ]
+    h.requires_grad_()
+    c.requires_grad_()
+    hidden_views = list(_LeagueInferenceService._hidden_rows((h, c), 3))
     sliced_h, sliced_c = hidden_views[1]
 
     assert sliced_h.shape == (1, 1, 4)
     assert sliced_c.shape == (1, 1, 4)
-    assert sliced_h._base is None
-    assert sliced_c._base is None
+    assert not sliced_h.requires_grad
+    assert not sliced_c.requires_grad
     assert {view[0].untyped_storage().data_ptr() for view in hidden_views} == {
         h.untyped_storage().data_ptr()
     }
@@ -88,11 +88,6 @@ def test_league_battle_inference_synchronizes_before_publishing_device_samples(
     agent = _FakeAgent()
     service._get_agent = lambda _checkpoint_path: agent
     service._synchronize_device_execution = lambda: events.append(("sync", "cpu"))
-    slice_hidden = service._slice_hidden
-    service._slice_hidden = lambda hidden, index: (
-        events.append(("slice", str(index))),
-        slice_hidden(hidden, index),
-    )[1]
 
     results = service._run_battle_batch(
         "checkpoint.pt",
@@ -108,8 +103,6 @@ def test_league_battle_inference_synchronizes_before_publishing_device_samples(
     assert events == [
         ("enter", "cpu"),
         ("sync", "cpu"),
-        ("slice", "0"),
-        ("slice", "1"),
         ("exit", "cpu"),
     ]
     assert agent.kwargs == {

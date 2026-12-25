@@ -94,7 +94,7 @@ class TrainingConfig:
     # League. Every snapshot remains in the on-disk archive. ``league_size``
     # bounds only the number of frozen models resident in each inference
     # service; it no longer limits archive membership.
-    league_size: int = 12
+    league_size: int = 8
     league_update_interval: int = 10
     league_refresh_interval: int = 1
     # Online current-policy results form an exponentially discounted payoff
@@ -107,12 +107,9 @@ class TrainingConfig:
     # The graph path is inference-only and falls back to eager execution on
     # non-CUDA devices or when graph capture is unavailable.
     league_cuda_graphs: bool = True
-    # Production batches usually contain far fewer rows than one full opponent
-    # group.  A smaller fixed graph avoids evaluating padded observations, while
-    # four resident entries cover the two current and two draining checkpoints
-    # that commonly coexist across an update boundary.
-    league_cuda_graph_batch_size: int = 16
-    league_cuda_graph_cache_size: int = 4
+    # Each resident opponent can reuse smaller graphs for short requests.
+    league_cuda_graph_batch_size: int = 256
+    league_cuda_graph_cache_size: int = 8
     # ``action`` reuses the frozen battle-policy service/device for preview.
     league_preview_device: str = "action"
 

@@ -175,6 +175,32 @@ def test_cuda_graph_stochastic_replay_and_hidden_outputs_do_not_alias() -> None:
         service.close()
 
 
+def test_grouped_graphs_share_inputs_without_overwriting_other_opponents() -> None:
+    service = _service(greedy=True, cuda_graph_batch_size=48)
+    try:
+        paths = ["a.pt", "b.pt", "c.pt"] * 61
+        obs, masks, lanes, states = _requests(len(paths))
+        torch.cuda.synchronize()
+
+        def forward(path, group):
+            return service._run_battle_batch(path, obs, masks, lanes[group], states)
+
+        # All three opponents reuse both widths, including on the warm replay.
+        for _ in range(2):
+            results = service.run_grouped(paths, forward)
+            actions = np.stack([action for action, _ in results])
+            expected = np.maximum(lanes % 8, (lanes + 3) % 8)
+            np.testing.assert_array_equal(actions[:, 0], expected)
+            hidden = torch.cat([state[0] for _, state in results], dim=1)
+            np.testing.assert_allclose(
+                hidden.cpu().flatten(), lanes + obs["x"][lanes, 0]
+            )
+            lanes = lanes[::-1]
+        assert service.cache_info()["cuda_graph_fallbacks"] == 0
+    finally:
+        service.close()
+
+
 def test_cuda_graph_recapture_preserves_saved_rng_sequence() -> None:
     service = _service()
     try:
@@ -348,9 +374,17 @@ def test_full_agent_graph_matches_eager_across_batches_and_weight_swaps(
         torch.device("cuda"),
         max_models=1,
         enable_cuda_graphs=True,
+        cuda_graph_batch_size=256,
     )
     try:
-        for batch_size, path in ((1, first), (23, second), (36, first), (72, second)):
+        # Alternate weights and batch sizes, then reuse multiple graphs per request.
+        for batch_size, path in (
+            (1, first),
+            (123, second),
+            (36, first),
+            (315, second),
+            (257, first),
+        ):
             agent.load_state_dict(torch.load(path, map_location="cpu")["agent"])
             obs_np = {
                 key: np.repeat(value[None, ...], batch_size, axis=0)
@@ -421,7 +455,7 @@ def test_full_agent_graph_matches_eager_across_batches_and_weight_swaps(
             ).result()
             np.testing.assert_array_equal(actual_picks, expected_picks)
         info = service.cache_info()
-        assert info["cuda_graph_captures"] == 1
+        assert info["cuda_graph_captures"] == 4
         assert info["cuda_graph_fallbacks"] == 0
         assert info["cuda_graph_last_error"] is None
     finally:

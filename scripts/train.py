@@ -353,13 +353,13 @@ def parse_args() -> argparse.Namespace:
         "--league-cuda-graph-batch-size",
         type=int,
         default=None,
-        help="Fixed row capacity of each frozen-opponent CUDA graph replay.",
+        help="Maximum frozen-opponent CUDA batch size. Short requests use smaller graphs.",
     )
     parser.add_argument(
         "--league-cuda-graph-cache-size",
         type=int,
         default=None,
-        help="Maximum frozen-checkpoint CUDA graphs resident at once.",
+        help="Maximum number of frozen opponents with cached CUDA graphs.",
     )
     parser.add_argument(
         "--league-preview-device",

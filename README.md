@@ -29,10 +29,10 @@ On the local 4 GB Quadro T2000, use `--device cuda --opponent-groups 2`. Use 144
 | `--num-envs` | `--rollout-steps` | Decisions per update | `--num-minibatches` | Frozen inference batch | Cache size |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 576 | 32 | 18,432 | 8 | 72 | 5 |
-| 576 | 16 | 9,216 | 4 | 72 | 8 |
+| 576 | 16 | 9,216 | 4 | 256 | 8 |
 | 144 | 64 | 9,216 | 4 | 36 | 4 |
 
-Set the frozen inference batch with `--league-cuda-graph-batch-size`. Set both `--league-size` and `--league-cuda-graph-cache-size` to the cache size.
+The default 576 × 16 setup uses up to 256 rows per frozen opponent and caches eight models. Short requests use smaller CUDA graphs. For other configurations, set the maximum with `--league-cuda-graph-batch-size` and set both `--league-size` and `--league-cuda-graph-cache-size` to the cache size.
 
 A fresh run needs its own checkpoint directory. To continue, pass `--resume checkpoints/example/final.pt` with the same rollout settings and the number of additional updates. To train against one fixed policy, pass `--opponent-checkpoint PATH`. Use `--init-from PATH` to initialize a fresh learner from saved weights.
 
