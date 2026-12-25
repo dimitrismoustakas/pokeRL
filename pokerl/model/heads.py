@@ -1025,7 +1025,12 @@ class ActionHead(nn.Module):
         )
         legal_index = None
         if compact:
-            rows, choices = legal.nonzero(as_tuple=True)
+            # Keep moves first so the consequence decoder sees a contiguous
+            # slice, without looking up every move again in the score table.
+            move_rows, moves = legal[:, :SWITCH_OFFSET].nonzero(as_tuple=True)
+            other_rows, other = legal[:, SWITCH_OFFSET:].nonzero(as_tuple=True)
+            rows = torch.cat((move_rows, other_rows))
+            choices = torch.cat((moves, other + SWITCH_OFFSET))
             legal_index = torch.empty_like(legal, dtype=torch.long)
             legal_index[rows, choices] = torch.arange(rows.numel(), device=rows.device)
             query_scores = query_scores[rows]
@@ -1046,30 +1051,27 @@ class ActionHead(nn.Module):
             + move_scores
         )
         raw_logits = self.score[2](score_hidden).squeeze(-1)
-        if compact:
-            raw_logits = raw_logits.new_zeros(legal.shape).index_put(
-                (rows, choices), raw_logits
-            )
 
         # The adapter changes only move scores.
         all_logits = None
         with torch.no_grad():
             if compact:
-                rows, moves = legal[:, :SWITCH_OFFSET].nonzero(as_tuple=True)
-                hidden = score_hidden[legal_index[rows, moves]].unsqueeze(1)
+                hidden = score_hidden[: moves.numel()].unsqueeze(1)
                 persistence = (
-                    field_persistence[rows] if field_persistence is not None else None
+                    field_persistence[move_rows]
+                    if field_persistence is not None
+                    else None
                 )
                 decoded = self._public_consequence_action_logits(hidden, persistence)
                 decoded.update(
                     self._public_consequence_target_logits(
                         hidden,
-                        public_target_reps[rows],
-                        target_mechanics[rows, moves].unsqueeze(1),
+                        public_target_reps[move_rows],
+                        target_mechanics[move_rows, moves].unsqueeze(1),
                     )
                 )
                 predictions = self._public_consequence_adapter_predictions(
-                    decoded, matchup_features[rows, moves].unsqueeze(1)
+                    decoded, matchups[: moves.numel()].unsqueeze(1)
                 ).squeeze(1)
             else:
                 all_logits = self._all_public_consequence_logits(
@@ -1084,10 +1086,11 @@ class ActionHead(nn.Module):
 
         weights = self.public_consequence_policy_adapter(query)
         if compact:
-            residual = (weights[rows] * predictions).sum(-1) / math.sqrt(
+            residual = (weights[move_rows] * predictions).sum(-1) / math.sqrt(
                 predictions.shape[-1]
             )
-            logits = raw_logits.index_put((rows, moves), residual, accumulate=True)
+            scores = raw_logits + F.pad(residual, (0, other.numel()))
+            logits = scores.new_zeros(legal.shape).index_put((rows, choices), scores)
         else:
             residual = (weights.unsqueeze(1) * predictions).sum(-1) / math.sqrt(
                 predictions.shape[-1]
@@ -2199,67 +2202,50 @@ class TeamPreviewHead(nn.Module):
         context: torch.Tensor,
         opponent_mask: torch.Tensor | None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor]:
-        """Score every subset symmetrically and project opponent items once."""
-        subset_members = pokemon_reps[:, self._bring_subsets]
-        subset_sum = subset_members.sum(dim=2)
-        bring_summary = subset_sum / float(self.pick_size)
+        """Score each member with the other members of its proposed team."""
+        subsets = self._bring_subsets
+        subset_members = pokemon_reps[:, subsets]
+        bring_summary = subset_members.mean(dim=2)
 
-        # Score every member as a candidate conditioned on the other members in
-        # its proposed subset. Averaging the shared member score makes the subset
-        # logit invariant to the members' roster positions and ordering.
-        other_member_sum = subset_sum.unsqueeze(2) - subset_members
+        # Both the attention query and the scorer are linear in the context
+        # and the sum of the other members. Project each roster slot once.
         context_width = context.shape[-1]
         pokemon_width = pokemon_reps.shape[-1]
-        context_projection = self.context_proj
-        member_context = F.linear(
-            context[:, None, None, :],
-            context_projection.weight[:, :context_width],
-            context_projection.bias,
-        ) + F.linear(
-            other_member_sum,
-            context_projection.weight[:, context_width:],
-            None,
+        projection = self.context_proj
+        base = F.linear(context, projection.weight[:, :context_width], projection.bias)
+        contributions = F.linear(pokemon_reps, projection.weight[:, context_width:])
+        parts = torch.cat((base.unsqueeze(1), contributions), dim=1)
+
+        def with_teammates(projected, candidates):
+            base, members = projected[:, :1], projected[:, 1:]
+            total = base + members[:, subsets].sum(dim=2)
+            return total.unsqueeze(2) + (candidates - members)[:, subsets]
+
+        attention = self.bring_opponent_attention
+        keys, values = attention._project_items(opponent_reps)
+        keys = keys.transpose(1, 2)
+        query = attention.query_proj
+        context_queries = F.linear(parts, query.weight[:, :context_width])
+        member_queries = F.linear(
+            pokemon_reps, query.weight[:, context_width:], query.bias
         )
-        opponent_keys, opponent_values = self.bring_opponent_attention._project_items(
-            opponent_reps
+        scores = with_teammates(
+            torch.bmm(context_queries, keys), torch.bmm(member_queries, keys)
         )
-        attention_query = self.bring_opponent_attention.query_proj
-        projected_queries = F.linear(
-            member_context,
-            attention_query.weight[:, :context_width],
-            attention_query.bias,
-        ) + F.linear(
-            subset_members,
-            attention_query.weight[:, context_width:],
-            None,
+
+        layer = self.bring_score[0]
+        member_weight, context_weight, opponent_weight = layer.weight.split(
+            [pokemon_width, context_width, pokemon_width], dim=1
         )
-        candidate_opponent_summaries = (
-            self.bring_opponent_attention._pool_projected_queries(
-                projected_queries,
-                opponent_keys,
-                opponent_values,
-                opponent_mask,
-            )
+        bring_hidden = with_teammates(
+            F.linear(parts, context_weight),
+            F.linear(pokemon_reps, member_weight, layer.bias),
         )
-        bring_hidden_layer = self.bring_score[0]
-        bring_hidden = F.linear(
-            subset_members,
-            bring_hidden_layer.weight[:, :pokemon_width],
-            bring_hidden_layer.bias,
+        # The bias-free opponent projection commutes with attention pooling.
+        pooled = attention._pool_scores(
+            scores.flatten(1, 2), F.linear(values, opponent_weight), opponent_mask
         )
-        bring_hidden = bring_hidden + F.linear(
-            member_context,
-            bring_hidden_layer.weight[
-                :,
-                pokemon_width : pokemon_width + context_width,
-            ],
-            None,
-        )
-        bring_hidden = bring_hidden + F.linear(
-            candidate_opponent_summaries,
-            bring_hidden_layer.weight[:, pokemon_width + context_width :],
-            None,
-        )
+        bring_hidden = bring_hidden + pooled.unflatten(1, (-1, self.pick_size))
         member_scores = F.linear(
             F.relu(bring_hidden),
             self.bring_score[2].weight,

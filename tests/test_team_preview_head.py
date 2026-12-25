@@ -253,6 +253,37 @@ def test_team_preview_extreme_logits_cannot_resurrect_masked_actions() -> None:
     assert not (sampled["picks"] == 5).any()
 
 
+def test_bring_scores_and_gradients_match_per_member_attention() -> None:
+    torch.manual_seed(71)
+    head = TeamPreviewHead(pokemon_dim=4, context_dim=6).double()
+    own, foe, context = inputs = tuple(
+        torch.randn(shape, dtype=torch.float64, requires_grad=True)
+        for shape in ((3, 6, 4), (3, 6, 4), (3, 6))
+    )
+    mask = torch.arange(6)[None, :] >= torch.tensor([[6], [3], [0]])
+    actual, members, _ = head._score_bring_subsets(own, foe, context, mask)
+
+    teammates = members.sum(2, keepdim=True) - members
+    expanded = context[:, None, None].expand(*members.shape[:-1], -1)
+    condition = head.context_proj(torch.cat((expanded, teammates), dim=-1))
+    query = torch.cat((condition, members), dim=-1)
+    pooled = head.bring_opponent_attention(query, foe, mask)
+    expected = head.bring_score(torch.cat((members, condition, pooled), dim=-1))
+    expected = expected.squeeze(-1).mean(dim=2)
+    torch.testing.assert_close(actual, expected)
+    params = (
+        *inputs,
+        *head.context_proj.parameters(),
+        *head.bring_score.parameters(),
+        *head.bring_opponent_attention.parameters(),
+    )
+    weights = torch.randn_like(actual)
+    torch.testing.assert_close(
+        torch.autograd.grad(actual, params, weights, retain_graph=True),
+        torch.autograd.grad(expected, params, weights),
+    )
+
+
 def test_team_preview_fast_and_full_lead_scorers_are_equivalent() -> None:
     torch.manual_seed(17)
     head = TeamPreviewHead(

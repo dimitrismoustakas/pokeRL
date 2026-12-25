@@ -251,7 +251,10 @@ def test_action_head_inference_optimizations_match_scalar_reference() -> None:
 
     assert len(optimized_logits) == len(reference_logits) == 3
     for slot, mask in enumerate(legal):
-        torch.testing.assert_close(optimized_logits[slot], reference_logits[slot][mask])
+        dense = reference_logits[slot]
+        moves = dense[:, :SWITCH_OFFSET][mask[:, :SWITCH_OFFSET]]
+        others = dense[:, SWITCH_OFFSET:][mask[:, SWITCH_OFFSET:]]
+        torch.testing.assert_close(optimized_logits[slot], torch.cat([moves, others]))
     assert torch.equal(optimized_logits[2], reference_logits[2])
     assert torch.equal(optimized_out["actions"], reference_out["actions"])
     assert torch.equal(optimized_out["log_prob"], reference_out["log_prob"])
