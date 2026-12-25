@@ -677,17 +677,14 @@ def clone_hidden_state(
 def collect_synchronous_rollout(
     *,
     parallel_env: PikaproVectorEnv,
-    agent: PokeAgent,
+    policy: RolloutPolicy,
     buffer: RolloutBuffer,
     obs: dict[str, np.ndarray],
     action_masks: dict[str, np.ndarray],
     hidden: tuple[torch.Tensor, torch.Tensor] | None,
-    device: torch.device,
     num_steps: int,
     preview_policy_version: int,
-    tera_exploration_prob: float,
     collect_timing: bool,
-    capture_stream: torch.cuda.Stream | None = None,
 ) -> tuple[
     dict[str, np.ndarray],
     dict[str, np.ndarray],
@@ -701,9 +698,8 @@ def collect_synchronous_rollout(
     efficient on GPUs whose forward latency is nearly batch-size invariant and
     preserves the standard synchronous PPO trajectory layout.
     """
-    buffer.set_tera_behavior_policy(
-        exploration_prob=tera_exploration_prob,
-    )
+    device = policy.device
+    buffer.set_tera_behavior_policy(exploration_prob=policy.tera_exploration_prob)
     initial_preview_starts = parallel_env.drain_team_preview_starts()
     buffer.register_team_preview_starts(
         initial_preview_starts,
@@ -744,9 +740,6 @@ def collect_synchronous_rollout(
     public_consequence_np = {
         name: host[f"public_consequence_{name}"] for name in consequences
     }
-    policy = RolloutPolicy(
-        agent, obs, action_masks, device, tera_exploration_prob, capture_stream
-    )
     for _ in range(num_steps):
         with torch.no_grad(), cuda_model_execution(device):
             started = time.perf_counter() if collect_timing else 0.0
@@ -1331,6 +1324,7 @@ def train():
             capture_stream = (
                 torch.cuda.Stream(device=device) if device.type == "cuda" else None
             )
+            policy = None
             for update in range(updates_done + 1, num_updates + 1):
                 rollout_opponent_assignments = dict(current_opponent_assignments)
                 rollout_policy_version = parallel_env.policy_version
@@ -1359,20 +1353,23 @@ def train():
                 update_observed_opponents: set[str] = set()
 
                 # --- Collect rollout ---
+                # PPO updates weights in place. The exploration probability is
+                # a Python scalar, so changing it requires a new CUDA graph.
+                if policy is None or policy.tera_exploration_prob != tera_eps:
+                    policy = RolloutPolicy(
+                        agent, obs, masks, device, tera_eps, capture_stream
+                    )
                 obs, masks, hidden, rollout_infos, rollout_profile = (
                     collect_synchronous_rollout(
                         parallel_env=parallel_env,
-                        agent=agent,
+                        policy=policy,
                         buffer=buffer,
                         obs=obs,
                         action_masks=masks,
                         hidden=hidden,
-                        device=device,
                         num_steps=train_config.rollout_steps,
                         preview_policy_version=rollout_policy_version,
-                        tera_exploration_prob=tera_eps,
                         collect_timing=collect_timing,
-                        capture_stream=capture_stream,
                     )
                 )
 

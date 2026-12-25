@@ -23,6 +23,7 @@ from pokerl.public_consequence import (
 )
 from pokerl.training.rollout import RolloutBuffer
 from pokerl.training.preview import TeamPreviewEpisodeStart
+from pokerl.training.rollout_policy import RolloutPolicy
 
 
 def _batched_obs(states: list[int], *, aux: bool) -> dict[str, np.ndarray]:
@@ -228,15 +229,13 @@ def test_collect_synchronous_rollout_prefers_private_exact_labels_and_preserves_
     final_obs, _final_masks, final_hidden, infos, profile = (
         train_module.collect_synchronous_rollout(
             parallel_env=env,
-            agent=agent,
+            policy=RolloutPolicy(agent, obs, masks, buffer.device, 0.2),
             buffer=buffer,
             obs=obs,
             action_masks=masks,
             hidden=hidden,
-            device=torch.device("cpu"),
             num_steps=2,
             preview_policy_version=0,
-            tera_exploration_prob=0.2,
             collect_timing=True,
         )
     )
@@ -303,15 +302,13 @@ def test_collect_synchronous_rollout_requires_terminal_final_observation() -> No
     with pytest.raises(RuntimeError, match="omitted final_observation"):
         train_module.collect_synchronous_rollout(
             parallel_env=_MissingFinalObservationEnv(),
-            agent=_DeterministicAgent(),
+            policy=RolloutPolicy(_DeterministicAgent(), obs, masks, buffer.device, 0.0),
             buffer=buffer,
             obs=obs,
             action_masks=masks,
             hidden=None,
-            device=torch.device("cpu"),
             num_steps=1,
             preview_policy_version=0,
-            tera_exploration_prob=0.0,
             collect_timing=False,
         )
 
@@ -409,15 +406,13 @@ def test_public_consequences_align_next_and_terminal_observations_through_last_s
 
     train_module.collect_synchronous_rollout(
         parallel_env=_ConsequenceAlignmentEnv(),
-        agent=_DeterministicAgent(),
+        policy=RolloutPolicy(_DeterministicAgent(), initial, masks, buffer.device, 0.0),
         buffer=buffer,
         obs=initial,
         action_masks=masks,
         hidden=None,
-        device=torch.device("cpu"),
         num_steps=2,
         preview_policy_version=0,
-        tera_exploration_prob=0.0,
         collect_timing=False,
     )
     batch = buffer.compute_gae(torch.zeros(1))
@@ -464,15 +459,13 @@ def test_collect_synchronous_rollout_propagates_step_failure() -> None:
     with pytest.raises(RuntimeError, match="environment step failed"):
         train_module.collect_synchronous_rollout(
             parallel_env=_FailingParallelEnv(),
-            agent=_DeterministicAgent(),
+            policy=RolloutPolicy(_DeterministicAgent(), obs, masks, buffer.device, 0.0),
             buffer=buffer,
             obs=obs,
             action_masks=masks,
             hidden=None,
-            device=torch.device("cpu"),
             num_steps=1,
             preview_policy_version=0,
-            tera_exploration_prob=0.0,
             collect_timing=False,
         )
 

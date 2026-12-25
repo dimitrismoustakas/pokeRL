@@ -297,7 +297,7 @@ def test_feedback_buffer_reused_with_default_cuda_device() -> None:
 
 
 @torch.no_grad()
-def test_learner_graph_matches_eager_on_changing_inputs_and_hidden_state() -> None:
+def test_learner_graph_matches_eager_across_input_and_weight_updates() -> None:
     data, row, mask = _full_agent_inputs()
     device = torch.device("cuda")
     agent = PokeAgent(ModelConfig(), data).to(device).eval()
@@ -308,6 +308,10 @@ def test_learner_graph_matches_eager_on_changing_inputs_and_hidden_state() -> No
     )
     hidden = agent.initial_hidden(2)
     for move in (0, 5):
+        if move == 5:
+            # Like an optimizer step, change the parameters in place between rollouts.
+            for parameter in agent.parameters():
+                parameter.mul_(0.97)
         masks["joint"].fill(False)
         masks["joint"][:, 0, move : move + 2] = True
         masks["joint"][:, 1 + move : 3 + move, move : move + 2] = True

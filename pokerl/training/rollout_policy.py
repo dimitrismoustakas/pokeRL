@@ -1,4 +1,4 @@
-"""Sample learner decisions using stable inputs for one fixed-policy rollout."""
+"""Sample learner decisions from reusable input buffers and live model weights."""
 
 import torch
 
