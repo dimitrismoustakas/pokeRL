@@ -567,7 +567,7 @@ class ActionHead(nn.Module):
             public_target_reps,
             target_mechanics_1,
             field_persistence,
-            mask1,
+            legal=mask1,
         )
         logits1 = logits1.masked_fill(~mask1, -1e8)
         a1, log_prob1, entropy1 = self._categorical_choice(
@@ -625,7 +625,7 @@ class ActionHead(nn.Module):
             public_target_reps,
             target_mechanics_2,
             field_persistence,
-            mask2,
+            legal=mask2,
         )
         logits2 = logits2.masked_fill(~mask2, -1e8)
         a2, log_prob2, entropy2 = self._categorical_choice(
@@ -1018,9 +1018,11 @@ class ActionHead(nn.Module):
         action_scores = F.linear(action_features, w_action)
         entity_scores = F.linear(self.entity_proj(entities), w_entity)
         move_scores = F.linear(move_semantics, w_move)
-        # PPO needs gradients only for legal choices. Rollout CUDA graphs
-        # keep a fixed shape so they can be replayed with different masks.
-        compact = torch.is_grad_enabled() and legal is not None
+        # CPU inference and PPO can skip illegal choices. CUDA inference
+        # needs a fixed shape to replay the same graph with different masks.
+        compact = legal is not None and (
+            query.device.type == "cpu" or torch.is_grad_enabled()
+        )
         legal_index = None
         if compact:
             rows, choices = legal.nonzero(as_tuple=True)
@@ -1049,9 +1051,7 @@ class ActionHead(nn.Module):
                 (rows, choices), raw_logits
             )
 
-        # PPO already has each slot's legal mask. The adapter only changes
-        # move scores, so decode the legal move candidates in the minibatch.
-        # CUDA rollout graphs take the fixed-shape path.
+        # The adapter changes only move scores.
         all_logits = None
         with torch.no_grad():
             if compact:

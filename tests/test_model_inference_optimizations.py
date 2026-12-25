@@ -232,6 +232,11 @@ def test_action_head_inference_optimizations_match_scalar_reference() -> None:
     legal = (joint[:, 0], joint[rows, inputs["actions"][:, 0] + 1])
     reference = copy.deepcopy(optimized)
     _install_scalar_effectiveness_reference(reference)
+
+    def score_every_action(*args, legal):
+        return ActionHead._score_actions(reference, *args)
+
+    reference._score_actions = score_every_action
     optimized_logits, optimized_handles = _capture_head_logits(optimized)
     reference_logits, reference_handles = _capture_head_logits(reference)
 
@@ -246,7 +251,7 @@ def test_action_head_inference_optimizations_match_scalar_reference() -> None:
 
     assert len(optimized_logits) == len(reference_logits) == 3
     for slot, mask in enumerate(legal):
-        torch.testing.assert_close(optimized_logits[slot][mask], reference_logits[slot])
+        torch.testing.assert_close(optimized_logits[slot], reference_logits[slot][mask])
     assert torch.equal(optimized_logits[2], reference_logits[2])
     assert torch.equal(optimized_out["actions"], reference_out["actions"])
     assert torch.equal(optimized_out["log_prob"], reference_out["log_prob"])
