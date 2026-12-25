@@ -207,6 +207,7 @@ class PPOTrainer:
             lr=self.config.lr,
             betas=_ADAM_BETAS,
             eps=_ADAM_EPS,
+            fused=self.device.type == "cuda",
         )
 
     def update(self, batch: RolloutBatch) -> dict[str, float]:
@@ -2293,6 +2294,16 @@ class PPOTrainer:
             else "adam"
         )
         optimizer = self._make_optimizer(name)
+        # Kernel selection follows the current device. PyTorch also uses
+        # this setting to place the AdamW step counters when restoring them.
+        if name == "adamw":
+            optimizer_state = {
+                **optimizer_state,
+                "param_groups": [
+                    {**group, "fused": optimizer.defaults["fused"]}
+                    for group in optimizer_state["param_groups"]
+                ],
+            }
         optimizer.load_state_dict(optimizer_state)
         self.agent.load_state_dict(checkpoint["agent"])
         self.optimizer = optimizer
