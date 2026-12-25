@@ -79,9 +79,15 @@ class PikaproVectorEnv:
             self.env.close()
             raise
 
-    def _project(self):
+    def _project(self, stepped=None):
         started = perf_counter()
-        self.block = self.env._env.v6_player_inputs()
+        if stepped is None or stepped.all():
+            self.block = self.env._env.v6_player_inputs()
+        else:
+            # Held battles keep their views while other lanes reset or resolve switches.
+            lanes = np.flatnonzero(stepped)
+            for key, values in self.env._env.v6_player_inputs(lanes.tolist()).items():
+                self.block[key][lanes] = values
         self.obs = model_inputs(self.block, self.previous.reshape(-1, 2, 5))
         if self.collect_timing:
             self.timing["native_observation_sec"] += perf_counter() - started
@@ -117,7 +123,7 @@ class PikaproVectorEnv:
         if self.collect_timing:
             self.timing["native_step_and_checks_sec"] += perf_counter() - started
             self.timing["native_step_calls"] += 1
-        self._project()
+        self._project(stepped)
 
     @torch.no_grad()
     def _team_previews(self, lanes):
